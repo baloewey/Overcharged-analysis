@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""PRL Fig. 1 CANDIDATE (user request 2026-12-16: show an ellipse and a Cassini oval up front). Full page width. Run: figs/run.sh fig1_candidate_shapes.py
+Top row (a-d): snapshots at equal area (R_eq = 1.5 l_a) and similar wall defect density rho = 2k/P ~ 0.06, flow vorticity (flow smoothed over 2 cells),
+  flow arrows, +1/2 comets (red, dot = head), -1/2 tripods (blue):
+  (a) passive circle, k = 6, R = 1.43 l_a (runs/cavity/server_main/main_passive/rho0.06/k06/s01; no flow output: defects only)
+  (b) active circle, k = 6 (runs/shapes_server/circle/circle/Req1.5/k06)
+  (c) active ellipse, aspect 2, k = 7 (runs/shapes_server/ellipse/eps2.00/Req1.5/k07)
+  (d) active Cassini oval, b/a = 1.10 (aspect 2.46, with a neck), k = 7 (runs/shapes_server/oval/ba1.10/Req1.5/k07)
+  Wall +1/2 = within 4 cells of the wall; counts printed under each panel.
+Bottom: (e) lock schematic (fig1_observation.lock), (f) bulk charge and vacant fraction vs R/l_a (fig1_observation.sweepB)."""
+import os, sys, json, numpy as np
+from matplotlib.path import Path
+from scipy.ndimage import gaussian_filter
+from prlstyle import plt, PAGE, RED, BLUE, ROOT, label, save
+import fig1_observation as F1
+sys.path.insert(0, ROOT + "/reports/master/theory/energetics"); import energetics as En  # noqa
+from selfflow import load_flow  # noqa
+from edge_criteria import read_with_angle  # noqa
+SH = ROOT + "/runs/shapes_server"; 
+
+# frames picked as typical (scratchpad pick.py, last 25 flow frames of s01-s03): circle = exactly 2k-2 wall +1/2 and bulk +1 with no bulk pairs;
+# ellipse/oval = the median wall count (8 of 2k-2 = 12) with no bulk -1/2
+PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 0),
+          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s05", 9000),
+          ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s01", 9000),
+          ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s01", 8700)]
+
+
+def snap(ax, run, vm=None, TT=0):
+    bc = json.load(open(run + "/input.json"))["BC"][0]; Q = np.array(bc["Q"][:2], float); k = int(round(bc.get("customAnch", 0))) or None
+    W = En.wall_polyline(bc)[0]; P = np.sum(np.hypot(*np.diff(np.r_[W, W[:1]], axis=0).T)); pth = Path(W)
+    t, fr = read_with_angle(run, Q, 0.0); t = np.array(t); pm = None
+    if os.path.exists(run + "/flowfield.dat.gz") or os.path.exists(run + "/flowfield.dat"):
+        rows, ft, idx = load_flow(run); tt = ft[-1] if TT == 0 else ft[np.argmin(np.abs(ft - TT))]
+        nx, ny = rows[:, 1].astype(int).max() + 1, rows[:, 2].astype(int).max() + 1
+        xs, ys = np.arange(nx) + 0.5 - Q[0], np.arange(ny) + 0.5 - Q[1]; XX, YY = np.meshgrid(xs, ys, indexing="ij")
+        inside = pth.contains_points(np.c_[XX.ravel(), YY.ravel()]).reshape(XX.shape)
+        ii = idx[tt]; U = np.zeros((nx, ny)); V = np.zeros((nx, ny))
+        U[rows[ii, 1].astype(int), rows[ii, 2].astype(int)] = rows[ii, 4]; V[rows[ii, 1].astype(int), rows[ii, 2].astype(int)] = rows[ii, 5]
+        w8 = gaussian_filter(inside.astype(float), 2.0) + 1e-9; Us = gaussian_filter(np.where(inside, U, 0), 2.0) / w8; Vs = gaussian_filter(np.where(inside, V, 0), 2.0) / w8
+        om = np.gradient(Vs, axis=0) - np.gradient(Us, axis=1); om[~inside] = np.nan
+        vm = vm or np.nanpercentile(np.abs(om), 97)
+        pm = ax.pcolormesh(xs, ys, om.T, cmap="PuOr_r", vmin=-vm, vmax=vm, shading="nearest", rasterized=True)
+        dW = np.min(np.hypot(XX[..., None] - W[None, None, ::8, 0], YY[..., None] - W[None, None, ::8, 1]), axis=-1)
+        m = inside[2::4, 2::4] & (dW[2::4, 2::4] > 2)
+        ax.quiver(XX[2::4, 2::4][m], YY[2::4, 2::4][m], Us[2::4, 2::4][m], Vs[2::4, 2::4][m], color="0.25", scale=14, width=0.004, headwidth=3.5)
+    else:
+        tt = t[-1]
+    f = fr[int(np.argmin(np.abs(t - tt)))]; nwall = 0; nb = [0, 0]
+    for x, y, q, a in f:
+        dw = np.min(np.hypot(W[:, 0] - x, W[:, 1] - y))
+        if q > 0:
+            h = a + np.pi; ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=RED, lw=1.5); ax.plot(x, y, "o", ms=3.0, color=RED, mec="w", mew=0.4)
+            if dw < 4: nwall += 1
+            else: nb[0] += 1
+        else:
+            nb[1] += 1
+            for j in range(3): b = a + 2 * np.pi * j / 3; ax.plot([x, x + 2.0 * np.cos(b)], [y, y + 2.0 * np.sin(b)], color=BLUE, lw=1.2)
+    ax.plot(np.r_[W[:, 0], W[0, 0]], np.r_[W[:, 1], W[0, 1]], "k-", lw=1.0)
+    ax.set_aspect("equal"); ax.axis("off")
+    return pm, vm, W, nwall, nb, P, tt
+
+
+if __name__ == "__main__":
+    fig = plt.figure(figsize=(PAGE, 4.0))
+    top = fig.add_gridspec(1, 4, left=0.0, right=1.0, top=0.97, bottom=0.53, width_ratios=[1, 1, 1.5, 1.68], wspace=0.04)
+    axs = [fig.add_subplot(top[0, i]) for i in range(4)]; vm = None; pms = []
+    hy = 0
+    for i, (ax, (ttl, run, T0)) in enumerate(zip(axs, PANELS)):
+        pm, vm, W, nw, nb, P, tt = snap(ax, run, vm if i > 1 else None, T0); pms.append(pm)
+        k = abs(json.load(open(run + "/input.json"))["BC"][0].get("customAnch", 6))
+        hy = max(hy, np.ptp(W[:, 1]) / 2)
+        ax._ttl = (f"{ttl}, $k={k}$", f"{nw} wall $+\\frac{{1}}{{2}}$ of $2k-2={2*k-2}$")
+        print(f"{ttl}: k {k} P {P:.0f} rho {2*k/P:.3f} t {tt:.0f} wall+ {nw} bulk+ {nb[0]} bulk- {nb[1]}")
+    for ax in axs:
+        x0, x1 = ax.dataLim.x0, ax.dataLim.x1; ax.set_xlim(x0 - 1, x1 + 1); ax.set_ylim(-hy - 1.5, hy + 1.5)
+    fig.canvas.draw()
+    for i, ax in enumerate(axs):
+        bb = ax.get_position(); xc = 0.5 * (bb.x0 + bb.x1)
+        fig.text(xc + 0.012, 0.975, ax._ttl[0], ha="center", va="top", fontsize=6.8); fig.text(xc, 0.575, ax._ttl[1], ha="center", va="top", fontsize=6.2)
+        fig.text(bb.x0 + 0.005, 0.985, f"({'abcd'[i]})", ha="left", va="top", fontsize=8, fontweight="bold")
+    cax = fig.add_axes([0.35, 0.50, 0.30, 0.012]); cb = fig.colorbar([p for p in pms if p is not None][-1], cax=cax, orientation="horizontal")
+    cb.set_label("Flow vorticity (1/t.u.)", fontsize=6.5, labelpad=1); cb.ax.tick_params(labelsize=6)
+    bot = fig.add_gridspec(2, 2, left=0.0, right=0.99, top=0.39, bottom=0.085, width_ratios=[0.75, 1.6], hspace=0.12, wspace=0.22)
+    axl = fig.add_subplot(bot[:, 0]); F1.lock(axl); label(axl, "e", x=0.05, y=1.02)
+    S = F1.sweepB(); cols = plt.cm.viridis(np.linspace(0, 0.92, 9))
+    aq = fig.add_subplot(bot[0, 1]); aw = fig.add_subplot(bot[1, 1], sharex=aq)
+    for k, c in zip(range(2, 11), cols):
+        s = S[S[:, 0] == k]; s = s[np.argsort(s[:, 1])]
+        aq.errorbar(s[:, 1], s[:, 2], s[:, 3], fmt="o-", ms=2.0, lw=0.8, capsize=1, color=c, label=f"{k}")
+        aw.errorbar(s[:, 1], s[:, 4], s[:, 5], fmt="o-", ms=2.0, lw=0.8, capsize=1, color=c)
+    for a_ in (aq, aw): a_.axvspan(0.8, 2.2, color="0.92", lw=0, zorder=0)
+    aq.axhline(1, color="0.4", lw=0.6, ls="--"); aw.axhline(0, color="0.4", lw=0.6, ls="--")
+    aq.set_ylim(0.0, 4.4); aq.set_yticks([0, 1, 2, 3, 4]); aq.set_ylabel("Bulk charge\n$Q_b$", labelpad=2, fontsize=7, linespacing=1.0); plt.setp(aq.get_xticklabels(), visible=False)
+    aw.set_ylim(-1.08, 0.45); aw.set_ylabel("Vacant\nfraction", labelpad=2, fontsize=7, linespacing=1.0)
+    aw.set_xlabel("Circle radius $R/\\ell_a$"); aw.set_xlim(0.2, 2.95)
+    aq.legend(title="$k$", ncol=9, fontsize=6.3, title_fontsize=6.3, loc="upper center", bbox_to_anchor=(0.5, 1.04), handlelength=1.0, columnspacing=0.8, handletextpad=0.3)
+    fig.align_ylabels([aq, aw]); aq.yaxis.set_label_coords(-0.045, 0.5); aw.yaxis.set_label_coords(-0.045, 0.5)
+    label(aq, "f", x=-0.13, y=1.02)
+    save(fig, os.environ.get("F1_OUT", "fig1_candidate_shapes"))
