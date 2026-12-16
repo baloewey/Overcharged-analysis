@@ -1,0 +1,10 @@
+SHIELDING, positive vs mirror winding: range of the layer's field felt by a bulk +1/2 (kBT), inside the 0.6 / 0.8 levels; median [min-max] over measured frames.
+case | layers | wall defects | inside 0.6 | inside 0.8
+circle_ideal    |  1 | 10-10 |    2.2 [2.2-2.2] |   34.1 [34.1-34.1]
+circle_meas     | 16 | 9-11 |   21.6 [10.0-186.3] |   66.6 [50.0-296.5]
+ellipse_ideal   |  1 | 10-10 |   19.0 [19.0-19.0] |   80.5 [80.5-80.5]
+ellipse_meas    | 16 | 5-9 |  237.8 [73.5-498.9] |  366.1 [219.9-679.6]
+mcircle_ideal   |  1 | 14-14 |    0.4 [0.4-0.4] |   15.5 [15.5-15.5]
+mcircle_meas    | 24 | 12-15 |  156.9 [18.0-344.2] |  253.2 [48.3-495.1]
+mellipse_ideal  |  1 | 14-14 |    6.6 [6.6-6.6] |   47.3 [47.3-47.3]
+mellipse_meas   | 24 | 11-16 |  226.6 [81.1-689.9] |  348.6 [177.7-919.6]

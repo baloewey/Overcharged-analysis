@@ -46,3 +46,29 @@ Circle-sweep numbers (marked ⟳) were re-checked against the 10-seed tables on 
 | Steady state (added 2026-10-19; audit-fixed) | starts 4/7/10 → 7.2 ± 0.1 (aspect 2, k 6); 80–100 kBT; exits 0.068 → 0.028 per 20 t.u. | hysteresis: RESEARCH.md 2026-10-12 table (runs/hysteresis); exits: `T/provenance/dsqrts_exit.txt` (0.0676 → 0.0281; λ 2 only 0.065 → 0.026) | exits pooled over 49 elongated runs, aspect 1.4–2, λ 1.2/2/4 (perdef_ff36.npy); text says 'elongated cavities, aspect 1.4–2' |
 | Tilt (SI/reports, audit 2026-10-19) | d√s fits: passive 20.3 + 106.7 d√s (2.3° rms), active 24.0 + 59.5 d√s (3.0° rms); depths 1.7→1.2 / 1.9→1.3 | `T/provenance/dsqrts_exit.txt` | as tilt report Fig. 5 |
 | SI S10 wall-reaching swirl | eps1.5 A0.006: wall 9.5 both seeds, near-wall 0.43-0.50 v_rms, C 0.92-0.94, bulk +1.25; eps2 0.07-0.22, wall 7.5-7.8 | master/theory/robust/swirl_ellipse_wall.txt |
+
+## v3 (main_v3.tex and main_v3_tyler.tex, 16 Dec 2026): numbers changed or added after the 16 Dec audit
+T/ = reports/master/theory/. Full audit table: reports/audit_20261216/audit_prl.md. SI changes: reports/audit_20261216/si_v3_changes.md.
+
+| Number as quoted | Source | Conditions |
+|---|---|---|
+| K ≈ 44 kBT, isotropic static response; χ = 0.5 | reports/master/data/frank_coupling_summary.txt, runs/Kresponse (RESEARCH 21–22 Oct) | fluctuation K1/K3 ≈ 2 is produced by χ |
+| 2250 runs, 10 seeds (shapes) | runs/shapes_server/manifest_shape_sweep.tsv + manifest_seeds10.tsv; T/compare_3v10.txt | +k sweep |
+| tilt 63–65° at low wall density | T/tiltcrowd/tilt_crowding.txt (64.6, 63.0) | coherent frames, λ 2, χ 0.5 |
+| Fig. 1(c) window: Q_b = k − N_wall/2 mean 1.008 (0.87–1.13), vacant fraction +0.002 | T/crowd_protect/fig1c/bands_all.npz via fig1_observation.py sweepB() (printout) | 0.8 ≤ R/ℓa ≤ 2.2, ρ ≤ 0.15, 10 seeds, 51 points |
+| lock fluctuation slope 0.90–1.03 (driven passive), 0.8–0.9 (crowded active) of 2k−2 | T/chi1/lock_slope_subcell.txt | sub-cell cores; driven = shear in outer 3 cells, k 4–16; active k ≥ 10 |
+| ejection: ring 570–640 kBT (k 6), 320–690 (k 4–8); cost 245–255 (k 6) | T/ejection/ejection_K44.txt | one constant K 44, cores 1.5/2.5 |
+| crowded tilt ≈42° at 7 cells; drop continuous | T/tiltcrowd/crowd_onset.txt (65.0 − 93 e^{−a/5.03}) | λ 2, χ 0.5, 496 circles |
+| drop 3–4× smaller at χ = 1 | T/chi1/chi1_compare.txt (2.0 vs 7.3 deg, R/ℓa 1.43) | matched R/ℓa |
+| crowded layers lock to twice the field behind them | T/swirl_thin/test2.txt | passive imposed vortex, shear in outer 3 cells |
+| sparse overtilt 3–5° | T/tiltcrowd/tilt_crowding.txt (63–65 vs 60); chi1_compare | |
+| jet transmission 30–47 % within two cells | T/energetics/jetmap_ff12.txt (0.30, 0.33; circle + ε 1.4–2.0), jetmap_oval.txt (0.47, 0.43) | |
+| run-up: |τ| ≈ 80° → ≈ 45° over the last ≈ 25 t.u.; residents ≈ 65° | T/crowd_protect/runup/runup_v2.txt (81.3 at −40, 44.0 at 0; controls 64.5–71.5) | validated tracker, aspect ≥ 1.4, 162k escapes, 10 seeds |
+| escape probability 0.16 → 0.009 per 20 t.u., 18-fold, ρ 0.04 → 0.14 | T/compare_3v10.txt; T/crowd_protect/exchange/shape_esc2.csv | aspect ≥ 1.4, 10 seeds |
+| crowded cores barely follow inward flow | T/coreflow/coreflow.txt (OLS slope 0.61 vs 0.09 at depth 1–2) | aspect-2 ellipse, k 5 vs 14 |
+| refill would lower energy by 110–120 kBT | T/energetics/steadyE_A_K44.txt (−110.4 to −122.7) | λ 2, aspect 1.4–2 |
+| shielding (K 44): ideal ring ≈2, measured full ≈22, depleted ellipse 240–310, vacancy field ≈190 kBT | T/bulkdyn/shielding_layer.txt, review_ellipse.txt, vacancy_field.txt × 1.354; Fig. 4(f) printout 21.6 / 237.8 | r < 0.6 R level |
+| wall law c ≈ 0.012 at ρ ≈ 0.06; released 0.60 (ρ 0.04), 0.10 (ρ 0.14) | T/energetics/perlength.txt (10 seeds); T/channel/channel_bulk_series.txt (channels) | aspect ≥ 1.5 |
+| mirror escape ≈25× lower | T/crowd_protect/mirror10/mirror10_summary.txt (26.8 strict, 22 six-cell) | aspect ≥ 1.4, 10 seeds |
+| loops enclose +1 in 89–100 % of aligned frames (97 % circles) | T/curvature/loop_winding.txt (y = 3 cells) | 4169 runs |
+| aspect-2 ellipses (k 5) keep 2.0–2.8 vacancies, λ 2–6 | T/robust/robust_sets.txt | 2 seeds |

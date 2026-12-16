@@ -4,36 +4,36 @@ Engineering and code fixes live in `TODO.md`. This file holds the questions we'r
 
 ---
 
-## ▶ Current status (rewritten 2026-10-22; previous block in reports/status_archive_2026-10-22.md) — read this first after any interruption
+## ▶ Current status (rewritten 2026-12-16; previous block in reports/status_archive_2026-12-16.md) — read this first after any interruption
 
-Reference documents: reports/frank_findings (the 20–22 Oct revision, with methods), reports/frank_survey (claim-by-claim impact), reports/tilt_report (crowding drop, 14 pp), reports/theory_report (whole story, 33 pp). Details of every item are in the dated log entries below.
+**Phase: wrap-up.** Tyler visits the first week of Jan 2027; the paper (PRL + SI) should be ready to send by then. No new science lines unless a paper claim needs it.
 
-### 1. Paper core story (unchanged by the 20–22 Oct work)
-- Active circles (ζ 0.07, k 2–10, R/ℓa ≈ 0.8–2.2): exactly 2k−2 wall +½ and a bulk +1; passive keeps 2k at the wall.
-- Geometry: (2k−2)-fold anchoring symmetry; lock τ_j = (2k−2)φ_j + c; commensurate ring 2|k−1| for either sign.
-- Mechanism: coherent vortex imposes a common tilt; the 2k ring cannot follow and ejects two (energetics: forced tilt ≈ 2× ejection cost, ratios/signs robust; passive imposed vortex ejects; continuum active reproduces).
-- Tilt law: sparse layers at arccos(1/λ) within 3° for λ 2–6.
-- Shapes: single vortex breaks above aspect ≈ 1.3 (width sets it); layer leaks by escapes; wall law (bulk charge per wall length) in ellipses, ovals, channels. Wall-reaching swirl repairs aspect 1.5 when the wall flow reaches ≈ 0.5 v_rms (21 Oct).
-- Mirror (−k): wall gains −½, no leak.
+### 1. Paper files (reports/paper/prl/)
+- `main_v2.tex`, `si.tex`: original drafts (Oct), kept unchanged; figures in `figs/`.
+- `main_v3.tex`, `si_v3.tex`: corrected after the 16 Dec audit and updated with the Nov–Dec results (same style as v2). Figures in `figs/v3/` (main) and `figs/v3/si/` (SI; scripts in `figs/v3/si/scripts/`).
+- `main_v3_tyler.tex`, `si_v3_tyler.tex`: the same content rewritten in Tyler's style (`reports/paper/STYLE_TYLER.md`, from ~/Papers).
+- Audit: `reports/audit_20261216/` (SUPERSEDED.md, audit_prl/si/figs.md, si_v3_changes.md, si_figs_v3.md). Number ledger: `NUMBERS.md` (v3 section at the end).
+- References added 16 Dec to `reports/paper/refs.bib` are written from memory: VERIFY before submission.
 
-### 2. Revised 20–22 Oct
-- **Frank constants:** fluctuation anisotropy (42/23) is produced by the director–flow coupling (coupling off: K1 = K3 = 44; ratio follows λ, 0.49–1.97); static response isotropic (≈0.8–1); defects feel K ≈ 44; γ1 ≈ 60 unchanged.
-- **Site selection (replaces 'pinning by splay ≠ bend'):** flow fixes the tilt, lock fixes the positions. Evidence: IC independence; one-constant continuum same registry; switch-on (8 passive registries → same active registry, layer rebuilt); positions follow the tilt (slope 1.00, 1454 runs; +4–5° ≈ 0.1-cell offset real); lock valley flat along the lock, stiff across; fixed-tilt barriers 7–16 kBT at half a spacing. WITHDRAWN: 80–110 kBT barrier, 'elasticity alone 35°', '+2–3° from splay ≠ bend', elastic pull towards the untilted registry.
-- **ℓ_E** must include χ_HI = 0.5 and K = 44: 2.3–4.4 cells; MPCD d/ℓ_E 0.3–0.7; continuum no longer 'brackets' MPCD.
-- **Near-wall torque:** the boundary-layer ansatz fails three tests (band lags instead of leading in MPCD and continuum; overtilt ≈ 14° predicted vs 2–4°; spring ≈ 6× too stiff, passive control included). Overtilt = rotated neighbourhood of each defect relaxing over ℓ_E; MPCD core leads its 2–3-cell surroundings by 2–3°; melted core not the cause (core size ≤ 2°).
-- **Crowding drop (measured: solid; mechanism open):** core depth follows the one-constant elastic ring equilibrium (corr 0.94, exact when crowded) and orders the drop (d√s); the measured director lags the static texture of the same defects, more in sparse walls (robust: measured − static on the same cells). A 1D boundary-layer model with the measured shear (bl1d) gives 60° at every spacing; holding the measured tilts needs a torque on the layer growing with depth (−1.4 → +0.8 kBT/cell; band ansatz same size, corr 0.80, no sign change). CAUTION: splitting the tilt into 'near-wall field one cell inside' + 'excess' is NOT robust — the ring estimator jumps 10–20° between rings half a cell apart in sparse walls (locallock/fig_estimator); the 'field falls' (local_lock) vs 'field flat' (static_split) disagreement came from ring placement, NOT from incoherent frames (all vs coherent agree within 1–3° for most runs).
+### 2. Story (as in v3)
+- Active circles (ζ 0.07, λ 2, χ 0.5, k 2–10, R/ℓa 0.8–2.2): exactly 2k−2 wall +½, bulk +1; passive keeps 2k (k ≥ 2; k = 1 passive pair sits inside).
+- Geometry: tilt lock τ_j = (2k−2)φ_j + c (general dτ/ds = 2(dθ_w/ds − κ)); commensurate ring 2|k−1|; per-defect fluctuation slopes 0.90–1.03 (driven passive), 0.8–0.9 (crowded active), 0.37–0.68 (sparse active).
+- Mechanism: coherent vortex imposes a common tilt; the 2k ring ejects two (K = 44: 570–640 vs 245–255 kBT at k 6); passive imposed vortex and active continuum reproduce.
+- Tilt: sparse at arccos(1/λ) + 3–5° overtilt (hypothesis: rotated neighbourhood; grows with shear depth); crowded layers lock to twice the field behind them (Test 2, supported); drop continuous, 3–4× smaller at χ = 1. d/ℓ_E ordering NOT supported across χ.
+- Shapes: vortex breaks at aspect 1.25–1.37; escapers untilt (validated tracker: |τ| 80° → 45° in ≈25 t.u.); crowding suppresses escapes 18× (hold, not drive: coreflow); wall law Q_b/P = c(ρ), channels follow it.
+- Topological form: flow-aligned loops enclose exactly +1 (89–100 %).
+- Mirror: −½ layer does not leak (≈25× fewer escapes).
 
-### 3. Open (priority order)
-1. The source of the depth-dependent torque on the layer that the 1D shear model needs (band between wall and layer, defects' own flow, core structure); it would give the drop, the overtilt and the stiffness of the selected positions.
-2. (Old Q2 on the near-wall field falling is not decidable with ring estimators.) Fine-grid continuum (h 0.25) running as a resolution check of the continuum's crowded cores.
-3. Activity-scale shift since 2024 (old-code comparison, runs/oldcode_test).
-4. Small tilt-law residual changing sign near λ ≈ 4.
+### 3. Open before sending
+- User decisions on v3 wording; Tyler-style vs plain version.
+- Acknowledgments (Chilean funding, computing), experimental references, names for the discussions line.
+- Verify added references; final layout (PRL: abstract ≤ 600 characters ✓; length ≈3650–3800 word-equivalents).
+- SI items still on the old nearest-neighbour tracker are labelled "(not rechecked)"; fig_restoring and the fig_etsg escape events carry caveats.
+- Server data has no off-site backup (TODO.md); runs/channel_square analysed: no (not needed for the paper).
 
-### 4. Documents not yet updated to the revision
-PRL v1/v2 (~3 sentences: pinning, constants, 35° and +2–3°), SI S1, S5, S7, S8, briefing pinning item, master document, escape energetics (anisotropic model; one-constant K = 44 reruns queued: energetics/queue_K44.sh).
+### 4. Running
+Nothing (16 Dec).
 
-### 5. Running (22 Oct)
-Server: runs/switchon2 (switch-on at k 4/10/16 and ellipses ε 1.5/2), runs/oldcode_test (Jan-2024 code vs current), runs/Kcalib_lambda L64_susc0.25/1. Office: energetics/queue_K44.sh (nice 19). Shape 10-seed extension on the server continues.
 ### ▶ 2026-10-11 ~14:05 — energetics with resolved flow (runs/fineflow, flow every 2 t.u.; runs/actlayout)
 - fineflow (28 depleting escapes): elastic force -10.1/-11.3/-12.4 kBT/cell at 40/20/0 t.u. before (control -11.3); cost to 6 cells 69/73/65 (control 69); flow at the escaper inward
   +0.002/+0.053/+0.234 (control +0.063), |tangential| 0.09/0.12/0.24 (control 0.14) -> same picture with resolved flow: ordinary elastic barrier, local inward (and tangential) flow burst ~4x.
@@ -2529,3 +2529,7 @@ Paper text using these maps carries a red TODO pointing here (PRL shielding/vaca
 - Transcriptions mostly correct; the problems are STALE content: K1/K3 42/23 and splay-bend pinning (80-110 kBT, 35 deg), boundary-layer ansatz, d/l_E ordering (not supported across chi), lock 'mean resultant 0.99' (aliasing), 'breaks down below lambda 2', energies at K 32.5/anisotropic (K 44 values exist; shielding scales x1.354), old-tracker escape numbers in the SI, 675 runs/3 seeds -> 2250/10, q -> rho, mirror 30x -> ~25x, passive k = 1 exception, chi = 0.5 rationale missing.
 - Figures: PRL Figs 2/3 files still have the wrong comet direction (fixes only in candidates_20261127); Fig 2(a) anisotropic line; Fig 3(b) all-frame <|tau|>; Fig 4(c) q and 3-seed perlength.npy; Fig 4(e) escapers from the old tracker (re-pick ~6 h server); Fig 4(f) K 32.5. SI figures all predate the October revision (~11 stale).
 - Notes: RESEARCH status block dates from 22 Oct; RESULTS.md from 5 Oct; server data still not backed up off-site (TODO).
+
+### 2026-12-16 14:54 — (user) Six figure decisions applied, v3 drafts, Tyler style
+- Decisions (user: "do all 6"): Fig 1(c) option B (Q_b = k − N_wall/2 and vacant fraction, one partition); Fig 2(a) one constant K 44 (ejection_K44.txt); Fig 3(b) λ ≥ 2 only (inset keeps all); Fig 4(b) option D (validated escape probability vs aspect per ρ, log); Fig 4(c) ρ = 2k/P + channel series, perlength.npy rebuilt with 10 seeds (2250 runs; 3-seed copy kept); Fig 4(e) re-picked with the validated tracker (crowd_protect/runup/runup_v2.py → runup_v2.txt: aspect ≥ 1.4, 162k escapes, |τ| 81° at −40 t.u. → 44° at departure, residents ≈65°; crowded escapers stay MORE tilted (80–90°) until ≈ −10 t.u. — fits the 'squeezed out' hypothesis). Fig 4(f) K 44 (circle 21.6, ellipse 237.8 kBT). Fig 4(d) label corrected: the 'circle' curve is the fine-flow set (circle + ε 1.4–2.0).
+- New files: main_v3.tex, main_v3_tyler.tex, si_v3.tex (agent, from audit_si.md), SI figures figs/v3/si (agent, 14 regenerated), STYLE_TYLER.md (agent, from ~/Papers). Tyler-style SI in progress.
