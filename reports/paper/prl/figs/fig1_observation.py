@@ -38,6 +38,18 @@ def sweep():
     return np.array(out)
 
 
+def sweepB():
+    """Fig. 1(c) option B (user decision 2026-12-16): one partition of the charge, no knee. Wall = +1/2 within 4 cells of the wall (time-averaged counts per run,
+    crowd_protect/fig1c/bands_all.npz, 10-seed circle sweep, +k, rho <= 0.15). Q_b = k - N_wall/2 (charge outside the wall band, adds up with the wall by
+    construction) and f_vac = 1 - N_wall/(2k-2). Mean +- s.e. over seeds per (k, R/l_a). Rows: k, R/l_a, Q_b, se, f_vac, se."""
+    Z = np.load(ROOT + "/reports/master/theory/crowd_protect/fig1c/bands_all.npz"); E = Z["edges"]; dc = 0.5 * (E[:-1] + E[1:]); K, Rr, Hp = Z["k"], Z["R"], Z["Hp"]
+    keep = (Z["rho"] <= 0.151) & (K >= 2) & (K <= 10); nw = Hp[:, dc < 4].sum(1); qb = K - nw / 2; fv = 1 - nw / (2 * K - 2); G = {}
+    for i in np.flatnonzero(keep): G.setdefault((int(K[i]), round(float(Rr[i]), 2)), []).append((qb[i], fv[i]))
+    out = []
+    for (k, R), v in sorted(G.items()):
+        v = np.array(v); n = len(v); se = v.std(0, ddof=1) / np.sqrt(n) if n > 1 else np.zeros(2); out.append((k, R, v[:, 0].mean(), se[0], v[:, 1].mean(), se[1]))
+    return np.array(out)
+
 def maps(axs):
     items = [("Passive\n$R=1.43\\,\\ell_a$", "main_passive__rho0.06__k06__s01"), ("Active\n$R=0.86\\,\\ell_a$", "main_act0.07__rho0.10__k06__s01"),
              ("Active\n$R=1.43\\,\\ell_a$", "main_act0.07__rho0.06__k06__s01"), ("Active\n$R=2.15\\,\\ell_a$", "main_act0.07__rho0.04__k06__s01")]
@@ -99,7 +111,7 @@ if __name__ == "__main__":
     cb.set_label("Time-averaged $+\\frac{1}{2}$ density (defects per cell$^2$ per frame); $-\\frac{1}{2}$ in orange, same scale", fontsize=6.5, labelpad=1); cb.ax.tick_params(labelsize=6)
     axl = fig.add_subplot(top[0, 5]); lock(axl); label(axl, "b", x=0.05, y=1.13)
     bot = fig.add_gridspec(2, 2, left=0.08, right=1.0, top=0.47, bottom=0.07, width_ratios=[1.55, 1], hspace=0.12, wspace=0.12)
-    S = sweep(); cols = plt.cm.viridis(np.linspace(0, 0.92, 9))
+    MODE_B = os.environ.get("PRL_F1C", "B") == "B"; S = sweepB() if MODE_B else sweep(); cols = plt.cm.viridis(np.linspace(0, 0.92, 9))
     aq = fig.add_subplot(bot[0, 0]); aw = fig.add_subplot(bot[1, 0], sharex=aq)
     for k, c in zip(range(2, 11), cols):
         s = S[S[:, 0] == k]; s = s[np.argsort(s[:, 1])]
@@ -107,9 +119,14 @@ if __name__ == "__main__":
         aw.errorbar(s[:, 1], s[:, 4], s[:, 5], fmt="o-", ms=2.3, lw=0.8, capsize=1, color=c)
     for a_ in (aq, aw): a_.axvspan(0.8, 2.2, color="0.92", lw=0, zorder=0)
     aq.axhline(1, color="0.4", lw=0.6, ls="--"); aw.axhline(0, color="0.4", lw=0.6, ls="--")
-    aq.set_ylim(0.6, 2.2); aq.set_ylabel("Bulk charge $Q_b$", labelpad=2); plt.setp(aq.get_xticklabels(), visible=False)
-    aw.set_ylim(-3, 1.5); aw.set_ylabel("Wall $+\\frac{1}{2}$ $-(2k-2)$", labelpad=2); aw.set_xlabel("Cavity radius $R/\\ell_a$"); aw.set_xlim(0.2, 2.95)
-    aq.legend(title="$k$", ncol=9, fontsize=5.8, title_fontsize=6, loc="upper center", bbox_to_anchor=(0.5, 1.02), handlelength=1.0, columnspacing=0.8, handletextpad=0.3)
+    if MODE_B:
+        aq.set_ylim(0.0, 4.2); aq.set_ylabel("Bulk charge\n$Q_b=k-N_\\mathrm{wall}/2$", labelpad=2, fontsize=7); plt.setp(aq.get_xticklabels(), visible=False)
+        aw.set_ylim(-1.08, 0.45); aw.set_ylabel("Vacant fraction\n$1-N_\\mathrm{wall}/(2k-2)$", labelpad=2, fontsize=7)
+    else:
+        aq.set_ylim(0.6, 2.2); aq.set_ylabel("Bulk charge $Q_b$", labelpad=2); plt.setp(aq.get_xticklabels(), visible=False)
+        aw.set_ylim(-3, 1.5); aw.set_ylabel("Wall $+\\frac{1}{2}$ $-(2k-2)$", labelpad=2)
+    aw.set_xlabel("Cavity radius $R/\\ell_a$"); aw.set_xlim(0.2, 2.95)
+    aq.legend(title="$k$", ncol=9, fontsize=6.3, title_fontsize=6.3, loc="upper center", bbox_to_anchor=(0.5, 1.02), handlelength=1.0, columnspacing=0.8, handletextpad=0.3)
     label(aq, "c", x=-0.1, y=1.0)
     ad = fig.add_subplot(bot[:, 1]); pm, nw = snapshot(ad); label(ad, "d", x=0.05, y=1.0)
     cax2 = fig.add_axes([0.66, 0.05, 0.3, 0.012]); cb2 = fig.colorbar(pm, cax=cax2, orientation="horizontal"); cb2.set_label("Flow vorticity (1/t.u.)", fontsize=6.5, labelpad=1); cb2.ax.tick_params(labelsize=6)

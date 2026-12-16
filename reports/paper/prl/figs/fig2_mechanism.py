@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """PRL Fig. 2 (mechanism): flow-induced ejection. Single column. Run: figs/run.sh fig2_mechanism.py
 (a) Elastic energy (k = 6) above the 2k ring with its natural, winding tilts, when every wall defect is forced to a common tilt tau: the 2k ring itself
-    ("ring frustration") and the ejected structure (2k-2 ring + bulk pair; = frustration + E_B - E_A). Source master/theory/ejection/ejection_energetics.txt;
-    line = anisotropic K1/K3 = 1.82, core 1.5; band = both elasticities and cores 1.5/2.5. At tau = 0 the ejected value is the ejection cost without flow.
+    ("ring frustration") and the ejected structure (2k-2 ring + bulk pair; = frustration + E_B - E_A). Source master/theory/ejection/ejection_K44.txt
+    (one constant K = 44 kBT; audit 2026-12-16, the anisotropic K1/K3 = 1.82 version is withdrawn); line = core 1.5, band = cores 1.5/2.5. At tau = 0 the ejected value is the ejection cost without flow.
 (c) Passive MPCD cavity (k = 6) under an imposed vortex of amplitude A: wall +1/2 count and tilt coherence C vs time (runs/swirl_threshold, swirl_tumble;
     same reduction as theory_report/make_figs.py: wall = within 4 cells, every 5th frame, 10-point running mean).
 (b) Active continuum Q-tensor model with backflow (no imposed flow; zeta 0.3, lambda 2, k 6), final state from the passive 12-ring
@@ -31,7 +31,7 @@ def parse_ej(k):
     """ejection_energetics.txt: per (elasticity, core) the frustration of the 2k ring forced to a common tilt tau (relative to its natural tilts) and
     E_B - E_A; the ejected structure relative to the natural ring = frustration + (E_B - E_A)."""
     out = {}
-    for line in open(ROOT + "/reports/master/theory/ejection/ejection_energetics.txt"):
+    for line in open(ROOT + "/reports/master/theory/ejection/" + os.environ.get("PRL_EJ", "ejection_K44.txt")):
         m = re.match(r"k=(\d+) (\S+)\s+core ([\d.]+):", line)
         if not m or int(m.group(1)) != k: continue
         fr = [float(x) for x in re.findall(r"ring frustration ([+-]\d+)", line)]; ba = [float(x) for x in re.findall(r"B-A ([+-]\d+)", line)]
@@ -62,10 +62,10 @@ if __name__ == "__main__":
     # (a) energies relative to the 2k ring with its natural (winding) tilts, k = 6
     ax = fig.add_subplot(gs[0, 0]); D = parse_ej(6)
     for key, col, lab in (("ring", DARK, "$2k$ ring"), ("eject", RED, "Ejected ($2k-2$ + pair)")):
-        A = np.array([D[v][key] for v in D]); ref = D[("anisotropic", 1.5)][key]
+        A = np.array([D[v][key] for v in D]); ref = D[("one-constant", 1.5)][key]
         ax.fill_between(TAUS, A.min(0), A.max(0), color=col, alpha=0.18, lw=0)
         ax.plot(TAUS, ref, "-o", color=col, ms=2.5, label=lab)
-    ax.set_xlim(0, 90); ax.set_xticks([0, 30, 60, 90]); ax.set_ylim(0, 540); ax.set_yticks([0, 100, 200, 300, 400, 500])
+    ax.set_xlim(0, 90); ax.set_xticks([0, 30, 60, 90]); ax.set_ylim(0, 720); ax.set_yticks([0, 200, 400, 600])
     ax.set_xlabel(r"Imposed common tilt $\tau$ (deg)", labelpad=1); ax.set_ylabel("Energy above the natural\n$2k$ ring ($k_BT$)", labelpad=2)
     ax.legend(loc="lower left", bbox_to_anchor=(0.0, 0.0), fontsize=6, handlelength=1.4); label(ax, "a", x=-0.3)
     # (c)

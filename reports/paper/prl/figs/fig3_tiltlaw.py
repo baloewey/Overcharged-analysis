@@ -93,8 +93,8 @@ def tiltlaw(ax, mode="all", lammin=0.0):
         ls = sorted(l for (k_, l) in T if k_ == k)
         ins.plot(ls, [T[(k, l)][0] - (2 * k - 2) for l in ls], mk[k] + "-", color=KCOL[k], ms=2.2, lw=0.8)
     ins.axhline(0, color=GREY, lw=0.5); ins.set_xlim(0.6, 6.4); ins.set_ylim(-2.8, 0.4); ins.set_yticks([-2, -1, 0]); ins.set_xticks([2, 4, 6])
-    ins.tick_params(labelsize=5.5, length=1.5, pad=1); ins.set_xlabel(r"$\lambda$", fontsize=6, labelpad=0)
-    ins.set_title("Wall $+\\frac{1}{2}$ count\n$-\\,(2k-2)$", fontsize=5.5, pad=2); ins.patch.set_alpha(0.0)
+    ins.tick_params(labelsize=6, length=1.5, pad=1); ins.set_xlabel(r"$\lambda$", fontsize=6, labelpad=0)
+    ins.set_title("Wall $+\\frac{1}{2}$ count\n$-\\,(2k-2)$", fontsize=6, pad=2); ins.patch.set_alpha(0.0)
 
 
 def variants(ax):
@@ -119,7 +119,7 @@ if __name__ == "__main__":
     fig = plt.figure(figsize=(PAGE, 2.25))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.25, 1.0, 0.9], wspace=0.38, left=0.0, right=1.0, bottom=0.17, top=0.93)
     a0, a1, a2 = fig.add_subplot(gs[0]), fig.add_subplot(gs[1]), fig.add_subplot(gs[2])
-    schematic(a0); tiltlaw(a1); variants(a2)
+    schematic(a0); tiltlaw(a1, lammin=float(os.environ.get("PRL_LAMMIN", "2"))); variants(a2)   # audit 2026-12-16: lambda >= 2 only in the main panel
     label(a1, "b"); label(a2, "c")
     fig.canvas.draw(); y_lab = a1.get_position().y1 + 0.02 * a1.get_position().height
     fig.text(a0.get_position().x0 + 0.01, y_lab, "(a)", fontsize=9, fontweight="bold", va="bottom", ha="left", alpha=0.0 if os.environ.get("PRL_NOLABEL") else 1.0)

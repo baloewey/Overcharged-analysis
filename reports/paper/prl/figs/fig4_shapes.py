@@ -40,10 +40,14 @@ def gline(tag):
     pr = re.findall(r"([\d.]+):([\d.]+)", s.split("^2>:")[-1]); return np.array([[float(a), float(b)] for a, b in pr])
 
 
-E = np.load(T + "/energetics/etsg_shapes.npy", allow_pickle=True)
-kind = E[:, 1].astype(str); lag = E[:, 2].astype(int); ct = E[:, 6].astype(float); asp_e = np.round(E[:, 7].astype(float), 2)
+if os.environ.get("PRL_F4E", "v2") == "v2":   # validated tracker re-pick (audit 2026-12-16): crowd_protect/runup/runup_v2.npy (run, kind, lag, cos tau, |tau|, depth, aspect, R_eq, rho, family)
+    RU = np.load(T + "/crowd_protect/runup/runup_v2_compact.npz")["elongated_aspect_ge_1.4"]   # rows: t, esc mean, se, |tau|, depth, n, ctl mean, se, |tau|, depth, n
+    kind = lag = ct = asp_e = None
+else:                                          # old 2 t.u. chain (energetics/etsg_shapes.npy)
+    E = np.load(T + "/energetics/etsg_shapes.npy", allow_pickle=True)
+    kind = E[:, 1].astype(str); lag = E[:, 2].astype(int); ct = E[:, 6].astype(float); asp_e = np.round(E[:, 7].astype(float), 2)
 
-J = json.load(open(T + "/bulkdyn/shield_wl/layers.json")); A2, B2, R1 = J["A2"], J["B2"], J["R1"]; PIK = np.pi * 32.5
+J = json.load(open(T + "/bulkdyn/shield_wl/layers.json")); A2, B2, R1 = J["A2"], J["B2"], J["R1"]; PIK = np.pi * float(os.environ.get("PRL_K", "44"))   # one constant K = 44 kBT (audit 2026-12-16; was 32.5)
 
 
 def maps(name):
@@ -79,13 +83,29 @@ h += [Line2D([], [], color=DARK, ls="-", marker="o", ms=2.8, label="Ellipse"), L
 ax.legend(handles=h, loc="upper right", fontsize=6, ncol=1, borderaxespad=0.1)
 label(ax, "a")
 ax = fig.add_subplot(gt[0, 1]); rcol = ("#fdae6b", "#f98c3a", "#e6550d", "#a63603", "#4d1a02")
-for fam, ls, mk in (("ellipse", "-", "o"), ("oval", "--", "s")):
-    for i in range(len(RHO)):
-        ks = sorted(k for k in GR if k[0] == fam and k[2] == i)
-        ax.plot([1.0] + [k[1] for k in ks], [np.median(GR[("circle", 1.0, i)])] + [np.median(GR[k]) for k in ks], ls=ls, marker=mk, ms=2.8, color=rcol[i], lw=1.0)
-ax.set_xlabel("Aspect ratio"); ax.set_ylabel(r"Vacant fraction $f_\mathrm{vac}$"); ax.set_xticks([1.0, 1.5, 2.0, 2.5]); ax.set_ylim(-0.02, 0.8)
-ax.legend(handles=[Line2D([], [], color=rcol[i], lw=1.4, label=f"{r:.2f}") for i, r in enumerate(RHO)], title=r"$\rho=2k/P$", title_fontsize=6,
-          loc="upper left", fontsize=6, borderaxespad=0.1, handlelength=1.2, ncol=3, columnspacing=0.8)
+if os.environ.get("PRL_F4B", "D") == "D":     # option D (user decision 2026-12-16): escape probability per wall defect per 20 t.u. vs aspect, per rho
+    # validated predictive tracker (crowd_protect/exchange/shape_esc2.csv, 10 seeds); medians over R_eq and seeds
+    E2 = {r["run"]: float(r["p_esc"]) for r in csv.DictReader(open(T + "/crowd_protect/exchange/shape_esc2.csv"))}
+    GE = defaultdict(list)
+    for r in rows:
+        GE[(r["family"], round(float(r["aspect"]), 2), int(np.argmin(np.abs(float(r["rho"]) - np.array(RHO)))))].append(E2[r["run"]])
+    for fam, ls, mk in (("ellipse", "-", "o"), ("oval", "--", "s")):
+        for i in range(len(RHO)):
+            ks = sorted(k for k in GE if k[0] == fam and k[2] == i)
+            ys = [np.median(GE[("circle", 1.0, i)])] + [np.median(GE[k]) for k in ks]
+            ax.plot([1.0] + [k[1] for k in ks], np.maximum(ys, 3e-4), ls=ls, marker=mk, ms=2.8, color=rcol[i], lw=1.0)
+    ax.set_yscale("log"); ax.set_ylim(5e-4, 0.5); ax.set_ylabel(r"Escape probability $p_\mathrm{esc}$")
+    ax.set_xlabel("Aspect ratio"); ax.set_xticks([1.0, 1.5, 2.0, 2.5])
+    ax.legend(handles=[Line2D([], [], color=rcol[i], lw=1.4, label=f"{r:.2f}") for i, r in enumerate(RHO)], title=r"$\rho=2k/P$", title_fontsize=6,
+              loc="lower right", fontsize=6, borderaxespad=0.1, handlelength=1.2, ncol=3, columnspacing=0.8)
+else:
+    for fam, ls, mk in (("ellipse", "-", "o"), ("oval", "--", "s")):
+        for i in range(len(RHO)):
+            ks = sorted(k for k in GR if k[0] == fam and k[2] == i)
+            ax.plot([1.0] + [k[1] for k in ks], [np.median(GR[("circle", 1.0, i)])] + [np.median(GR[k]) for k in ks], ls=ls, marker=mk, ms=2.8, color=rcol[i], lw=1.0)
+    ax.set_xlabel("Aspect ratio"); ax.set_ylabel(r"Vacant fraction $f_\mathrm{vac}$"); ax.set_xticks([1.0, 1.5, 2.0, 2.5]); ax.set_ylim(-0.02, 0.8)
+    ax.legend(handles=[Line2D([], [], color=rcol[i], lw=1.4, label=f"{r:.2f}") for i, r in enumerate(RHO)], title=r"$\rho=2k/P$", title_fontsize=6,
+              loc="upper left", fontsize=6, borderaxespad=0.1, handlelength=1.2, ncol=3, columnspacing=0.8)
 label(ax, "b")
 
 # (c) wall law
@@ -94,7 +114,7 @@ q = np.array([a[4] / a[3] for a in A]); qb = np.array([a[6] / a[3] for a in A]);
 el = asp >= 1.5
 ax.scatter(q[~el], qb[~el], s=5, color="0.75", lw=0, label="Aspect $<1.5$", rasterized=True)
 ax.scatter(q[el], qb[el], s=5, color=BLUE, lw=0, alpha=0.8, label="Aspect $\\geq1.5$", rasterized=True)
-CAND = bool(os.environ.get("PRL_F4C_CANDIDATE"))     # candidate (user 2026-11-26): x = wall defect density rho = 2k/P, channel series m 3-12 (channel/channel_bulk_series.npy)
+CAND = os.environ.get("PRL_F4C", "rho") == "rho"     # candidate (user 2026-11-26): x = wall defect density rho = 2k/P, channel series m 3-12 (channel/channel_bulk_series.npy)
 if CAND:
     ax.cla(); ax.scatter(2 * q[~el], qb[~el], s=5, color="0.75", lw=0, label="Aspect $<1.5$", rasterized=True)
     ax.scatter(2 * q[el], qb[el], s=5, color=BLUE, lw=0, alpha=0.8, label="Aspect $\\geq1.5$", rasterized=True)
@@ -111,7 +131,7 @@ label(ax, "c")
 
 # (d) jet transmission
 ax = fig.add_subplot(gb[0, 0])
-for tag, col, lab in (("ff12", RED, "Circle"), ("oval", BLUE, "Ovals")):
+for tag, col, lab in (("ff12", RED, "Circle + ellipses"), ("oval", BLUE, "Ovals")):
     g = gline(tag); ax.plot(g[:, 0], g[:, 1], "-o", ms=2.8, color=col, label=lab)
 ax.axhline(1, color="0.8", lw=0.6); ax.axvspan(0, 2, color="0.92", lw=0, zorder=0)
 ax.set_xlabel("Depth $d$ (cells)"); ax.set_ylabel("Inward jet transmitted $g(d)$"); ax.set_ylim(0, 1.15); ax.set_xlim(0, 12.5)
@@ -119,10 +139,15 @@ ax.legend(loc="lower right", fontsize=6); label(ax, "d")
 
 # (e) run-up
 ax = fig.add_subplot(gb[0, 1])
-for kd, col, mk, lab in (("esc", RED, "o", "Escaper"), ("ctl", GREY, "s", "Control")):
-    sel = (kind == kd) & (asp_e >= 1.4); ls_ = sorted(set(lag[sel]))
-    m = [np.nanmean(ct[sel & (lag == l)]) for l in ls_]; e = [np.nanstd(ct[sel & (lag == l)]) / np.sqrt(np.isfinite(ct[sel & (lag == l)]).sum()) for l in ls_]
-    ax.errorbar(2 * np.array(ls_), m, e, color=col, marker=mk, ms=2.8, capsize=1.5, lw=1.0, ls="-" if kd == "esc" else "--", label=lab)
+if "RU" in globals():
+    for c0, col, mk, lab, ls_ in ((1, RED, "o", "Escaper", "-"), (6, GREY, "s", "Resident control", "--")):
+        ax.errorbar(RU[:, 0], RU[:, c0], RU[:, c0 + 1], color=col, marker=mk, ms=2.2, capsize=1.0, lw=1.0, ls=ls_, label=lab)
+    ax.set_xlim(-42, 6)
+else:
+    for kd, col, mk, lab in (("esc", RED, "o", "Escaper"), ("ctl", GREY, "s", "Control")):
+        sel = (kind == kd) & (asp_e >= 1.4); ls_ = sorted(set(lag[sel]))
+        m = [np.nanmean(ct[sel & (lag == l)]) for l in ls_]; e = [np.nanstd(ct[sel & (lag == l)]) / np.sqrt(np.isfinite(ct[sel & (lag == l)]).sum()) for l in ls_]
+        ax.errorbar(2 * np.array(ls_), m, e, color=col, marker=mk, ms=2.8, capsize=1.5, lw=1.0, ls="-" if kd == "esc" else "--", label=lab)
 ax.axvline(0, color="0.7", lw=0.6, ls=":")
 ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$"); ax.legend(loc="upper left", fontsize=6)
 label(ax, "e")
@@ -130,12 +155,12 @@ label(ax, "e")
 # (f) shielding maps
 Mc, Me = maps("circle_meas"), maps("ellipse_meas")
 ic, rc = median_layer(Mc, lambda x, y: np.hypot(x, y) / R1); ie, re_ = median_layer(Me, lambda x, y: np.hypot(x / A2, y / B2))
-th = np.linspace(0, 2 * np.pi, 400); VM = 300; norm = PowerNorm(0.5, vmin=0, vmax=VM)
+th = np.linspace(0, 2 * np.pi, 400); VM = 400; norm = PowerNorm(0.5, vmin=0, vmax=VM)
 sub = gb[0, 2].subgridspec(1, 2, width_ratios=[1.0, 1.42], wspace=0.05)
 for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1, "Circle"), (Me, ie, J["ellipse_meas"], A2, B2, "Ellipse 2"))):
     ax = fig.add_subplot(sub[0, i]); x, y, v, _ = Mm[k]; xs, ys, Gr = grid(x, y, v - np.nanmin(v))
     im = ax.pcolormesh(xs, ys, np.minimum(Gr, VM).T, cmap="magma_r", shading="nearest", norm=norm, rasterized=True)
-    ax.contour(xs, ys, Gr.T, levels=np.arange(20, VM, 20), colors="w", linewidths=0.3, alpha=0.7)
+    ax.contour(xs, ys, Gr.T, levels=np.arange(25, VM, 25), colors="w", linewidths=0.3, alpha=0.7)
     ax.plot(A_ * np.cos(th), B_ * np.sin(th), "k-", lw=0.8); z = np.array(lay[k]); ax.plot(z[:, 0], z[:, 1], "o", ms=2.6, color=BLUE, mec="w", mew=0.4)
     ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-A2 * 1.05, A2 * 1.05) if i else ax.set_xlim(-R1 * 1.08, R1 * 1.08)
     ax.set_title(f"{ttl}\n{len(lay[k])} wall $+1/2$", fontsize=6, pad=1, linespacing=1.1)
@@ -143,7 +168,7 @@ for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1
 cax = fig.add_axes([0, 0, 1, 1]); fig.canvas.draw()
 p0 = fig.axes[-3].get_position(); p1 = fig.axes[-2].get_position()
 cax.set_position([p0.x0 + 0.01, p0.y0 - 0.03, p1.x1 - p0.x0 - 0.02, 0.014])
-cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 20, 80, 180, 300]); cb.ax.tick_params(labelsize=6, length=2)
+cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 25, 100, 225, 400]); cb.ax.tick_params(labelsize=6, length=2)
 cb.set_label("Layer potential on a bulk $+1/2$ ($k_BT$)", fontsize=6.5, labelpad=1)
 
 # (g) mirror control
@@ -161,5 +186,5 @@ ax.set_xlabel("Aspect ratio"); ax.set_ylabel(r"Wall defects lost, $-\Delta N_\ma
 ax.legend(handles=[Line2D([], [], color=DARK, ls="-", marker="o", ms=2.4, label=r"$+k$ (wall $+1/2$)"), Line2D([], [], color=DARK, ls=":", marker="o", ms=2.4, mfc="w", label=r"$-k$ (wall $-1/2$)")],
           loc="upper left", fontsize=5.5, borderaxespad=0.1, handlelength=1.6)
 label(ax, "g")
-save(fig, "fig4_shapes_candidate_rho" if CAND else "fig4_shapes")
+save(fig, "fig4_shapes")
 print(f"shielding: circle layer {ic} range0.6 {rc:.1f} kBT (n wall {len(J['circle_meas'][ic])}); ellipse layer {ie} range0.6 {re_:.1f} kBT (n wall {len(J['ellipse_meas'][ie])})")

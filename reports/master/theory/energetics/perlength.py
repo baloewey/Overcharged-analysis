@@ -23,6 +23,11 @@ if __name__ == "__main__":
         A = [tuple(a) for a in np.load(os.path.join(H, "perlength.npy"), allow_pickle=True)]
     else:
         man = {r["dir"]: r for r in csv.DictReader(open(SW + "/manifest_shape_sweep.tsv"), delimiter="\t")}
+        # seeds s04-s10 (audit 2026-12-16): same cavities, metadata copied from the s01 entry of the same parent directory
+        par = {os.path.dirname(d): r for d, r in man.items()}
+        for r in csv.DictReader(open(SW + "/manifest_seeds10.tsv"), delimiter="\t"):
+            p = par.get(os.path.dirname(r["dir"]))
+            if p is not None: man[r["dir"]] = dict(p, dir=r["dir"])
         rels = [r for r in man if os.path.exists(os.path.join(SW, r, "DONE"))]
         with Pool(8) as pool: res = [r for r in pool.map(one, rels, chunksize=4) if r[1] is not None]
         A = [(man[r[0]]["family"], float(man[r[0]]["aspect"]), float(man[r[0]]["Req_la"]), r[1], r[2], r[3], r[4]) for r in res]
