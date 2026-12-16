@@ -37,17 +37,20 @@ two defects. Our results reveal how geometry, rather than topology, places charg
 \maketitle
 
 % --------------------------------------------------------------------------------------------
-Topological defects organize biological nematics. Examples include cell extrusion at comet-like defects in epithelia \cite{Saw2017}, mound formation in neural
-progenitor cultures \cite{Kawaguchi2017} and the body axis of regenerating \emph{Hydra} \cite{MaroudasSacks2021}. These defects are sites of biological function, and active
-stresses make them self-motile: $+\half$ defects swim, $-\half$ defects do not, and pairs unbind continually in active turbulence
-\cite{Sanchez2012,Giomi2013,Marchetti2013,Doostmohammadi2018}. Confinement tames this turbulence into coherent flows---circulating vortices in disks
-\cite{Wioland2013,Opathalage2019}, laminar and dancing states in channels \cite{Shendruk2017,Hardouin2019}, and active boundary layers at walls \cite{Hardouin2022,Thijssen2021}.
+Topological defects organize biological nematics. Examples include cell extrusion at comet-like defects in epithelia \cite{Saw2017}, mound formation in neural progenitor cultures \cite{Kawaguchi2017}, layer formation in bacterial colonies \cite{Copenhagen2021,Meacock2021}, tissue protrusion at
+integer defects in confined myoblasts \cite{Guillamat2022} and the body axis of regenerating \emph{Hydra} \cite{MaroudasSacks2021}. These defects are sites of biological function, and active
+stresses make them self-motile \cite{Giomi2014,Pismen2013}: $+\half$ defects swim, $-\half$ defects do not, and pairs unbind continually in active turbulence
+\cite{Sanchez2012,Giomi2013,Thampi2014,Giomi2015,BlanchMercader2018,Shankar2018,Marchetti2013,Doostmohammadi2018,Alert2022}. Confinement tames this turbulence into coherent flows---circulating vortices in disks \cite{Woodhouse2012,Wioland2013,Wu2017,Opathalage2019}, vortex lattices and
+shape-selected circulation \cite{Theillard2017,Beppu2017}, laminar and dancing states in channels \cite{Ravnik2013,Shendruk2017,Hardouin2019,Chandragiri2020,Keogh2022},
+and active boundary layers at walls \cite{Hardouin2022,Thijssen2021}. Curved and patterned interfaces further steer the defects \cite{Keber2014,Ellis2018,Guillamat2017,Peng2016}.
 
 Walls also fix the topology. In passive liquid crystals, strong anchoring to a boundary that winds $k$ times imposes a net charge $k$, which a nematic in a disk
-satisfies by placing $2k$ $+\half$ defects at the wall for $k\geq2$ \cite{deGennes1993}. Norton \emph{et al.}\ imposed boundary charges $-1$, $0$ and $+1$
+satisfies by placing $2k$ $+\half$ defects at the wall for $k\geq2$ \cite{deGennes1993,Alexander2012}; boundaries likewise place defects in confined
+colloidal and granular rods \cite{Galanis2006,Lewis2014,Garlea2016} and in cell monolayers \cite{Duclos2017,Endresen2021}. Norton \emph{et al.}\ imposed boundary charges $-1$, $0$ and $+1$
 on continuum active nematics in disks and found the turbulent dynamics insensitive to topology, the charge being held in a thin boundary layer around a neutral interior
 \cite{Norton2018}. Klein \emph{et al.}\ imposed windings up to $q=5$ below the threshold for pair creation, where the defects braid near the boundary \cite{Klein2026}.
-In confined microtubule nematics, $+\half$ defects are instead ejected from the wall into the bulk \cite{Hardouin2022}. However, where an active nematic places
+In confined microtubule nematics, $+\half$ defects are instead ejected from the wall into the bulk \cite{Hardouin2022}, and around strongly
+anchored colloids the bound companion defects interact with the active ones to drive colloidal motion \cite{Loewe2022,Kozhukhov2025}. However, where an active nematic places
 an imposed charge, and why, remains unexplained.
 
 In this Letter, we investigate active nematic cavities with patterned anchoring of winding up to $k=10$, deep in the regime of continual pair creation. We uncover
@@ -67,7 +70,7 @@ a single vortex and a tilted wall layer.}\label{fig:obs}
 \end{figure*}
 
 The coarse-grained mesoscale simulation technique multi-particle collision dynamics (MPCD; Sec.~S1 of the Supplemental Material [SM]) is used to model the nematic
-in the one-elastic-constant limit, $K\simeq44\,\kT$ \cite{Shendruk2015,Gompper2009}, with tumbling parameter $\lambda=2$ (flow aligning) unless stated and hydrodynamic
+in the one-elastic-constant limit, $K\simeq44\,\kT$ \cite{Shendruk2015,Gompper2009,LeeMazza2015,MandalMazza2019}, with tumbling parameter $\lambda=2$ (flow aligning \cite{Edwards2009,Thijssen2020b}) unless stated and hydrodynamic
 susceptibility $\chi=0.5$. The fluid is given extensile activity $\zeta=0.07$ by a local active stress \cite{Kozhukhov2022,Kozhukhov2024}, resulting in an active length
 $\la\simeq22$ cells that sets the spacing of bulk defects \cite{Hemingway2016}. No-slip walls impose strong anchoring $\theta=k\phi$, uniform in arclength on non-circular
 walls. We simulate circles of radius $R=0.2$--$2.9\,\la$ with $k=2$--10, and ellipses and Cassini ovals of aspect ratio 1.1--2.5 at three sizes, each over ten realizations.
@@ -148,7 +151,7 @@ labeled. Self-propelled wall defects leak; $-\half$ do not.}\label{fig:shapes}
 \end{figure*}
 
 Elongating the cavity breaks the single vortex at aspect ratio $1.25$--$1.37$, for ellipses and ovals alike and at every size [Fig.~\ref{fig:shapes}(a); Movie S3]. The
-layer then loses defects one at a time. Each wall $+\half$ is self-propelled along its head, but its tilt turns its active jet along the wall, where the no-slip boundary
+layer then loses defects one at a time. Each wall $+\half$ is self-propelled along its head \cite{Giomi2014}, but its tilt turns its active jet along the wall, where the no-slip boundary
 transmits only $30$--$47\%$ of the inward component [Fig.~\ref{fig:shapes}(d)]. It is by this very mechanism that the coherent vortex protects the layer: an escaping
 defect first untilts, from $|\tau|\simeq80^\circ$ to $\simeq45^\circ$ within $\simeq25$ time units, while residents remain near $65^\circ$; its jet turns inward, and it leaves against an intact elastic barrier [Fig.~\ref{fig:shapes}(e); Movie S4].
 Stronger flow alignment cannot prevent this, since without a coherent vortex there is no common tilt to align. Crowding, in contrast, protects the layer: the escape
@@ -167,8 +170,9 @@ $-\half$ layer does not leak: at aspect $\geq1.4$ it loses $0.05$ defects relati
 less often [Fig.~\ref{fig:shapes}(g)]. Thus, losing the vortex is not enough; the leak requires the wall defects' own jets.
 
 % --------------------------------------------------------------------------------------------
-There is a rich history of research on how boundaries place defects in passive and living nematics \cite{deGennes1993,Duclos2017}, and of confinement organizing active flows
-\cite{Wioland2013,Opathalage2019,Shendruk2017,Doostmohammadi2018}. Our results begin to extend this understanding to where active nematics place an imposed charge:
+There is a rich history of research on how boundaries place defects in passive and living nematics \cite{deGennes1993,Galanis2006,Garlea2016,Duclos2017,Endresen2021}, of
+confinement organizing active flows \cite{Woodhouse2012,Wioland2013,Norton2018,Opathalage2019,Shendruk2017,Doostmohammadi2018}, and of active defects binding into
+integer structures \cite{Thijssen2020,Guillamat2022}. Our results begin to extend this understanding to where active nematics place an imposed charge:
 topology fixes how much charge a cavity holds, while geometry decides where it goes. The wall count is the largest ring that can tilt as a whole, $2|k-1|$. Equivalently,
 wherever the director keeps a flow-aligned angle to a closed streamline, its winding along that loop equals the loop's turning number, $+1$; flow-aligned loops just inside
 the wall enclose exactly $+1$ in 89--100\% of frames in every cavity class, and the excess charge of elongated cavities appears when such loops are lost (Sec.~S9).
@@ -176,8 +180,9 @@ Crucially, activity enters twice: by driving the coherent flow that makes the ge
 
 This study focused on strong anchoring and flow-aligning nematics, and the mechanism that sets the director field behind crowded layers remains open. Nonetheless,
 the same physics should apply to any flow-aligning active nematic in a well whose walls impose a winding---microtubule--kinesin nematics or cell monolayers should
-hold $2k-2$ tilted wall defects in disks and leak in elongated wells, while a negative winding should not. Patterned confinement thus opens the door to placing, and
-releasing, topological charge on demand in active materials. \todo{Benjamin: experimental references (patterned anchoring in wells)}
+hold $2k-2$ tilted wall defects in disks and leak in elongated wells, while a negative winding should not. Anchoring of prescribed winding is
+already realized with photopatterned and elastomer substrates \cite{Peng2016,Turiv2020,Endresen2021} and patterned soft interfaces \cite{Guillamat2017}. Patterned confinement thus opens the door to placing, and
+releasing, topological charge on demand in active materials. 
 
 \begin{acknowledgments}
 We acknowledge useful discussions with \todo{names}. This research has received funding from the European Research Council (ERC) under the European Union's Horizon
