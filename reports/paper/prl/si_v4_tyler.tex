@@ -1,0 +1,980 @@
+%% v4 (17 Dec 2026): trimmed from si_v3_tyler.tex; the full version remains as the alternative. Cut list in SI_V4_CUTS.md.
+% ============================================================================================
+% SUPPLEMENTAL MATERIAL, VERSION 3, TYLER STYLE (2026-12-16), companion of prl/main_v3_tyler.tex. Same content, numbers, equations, figures and
+% labels as si_v3.tex, rewritten following reports/paper/STYLE_TYLER.md: topic-named claim-sentence section titles, each section opening "In the main text,
+% we ...", bold run-in heads for methods paragraphs, Commun. Phys. AN-MPCD methods wording, bold claim-sentence captions, Movie Captions list, coined names
+% of the main text ("tilt lock", "commensurate ring", "flow-induced ejection", "overcharging"), physical names (chi, not chi_HI), American spelling.
+% File names, internal tags and the open TODO box of si_v3.tex are kept only as % comments.
+% ============================================================================================
+% SUPPLEMENTAL MATERIAL, VERSION 3 (2026-12-16), companion of prl/main_v3.tex. si.tex is kept unchanged as the original.
+% Built from si.tex with every fix of reports/audit_20261216/audit_si.md (MISMATCH/STALE rows, P1/P2 list), SUPERSEDED.md and
+% DRAFT_CHANGES_20261027.md (A1, A2, A4, A8, A9, A10, A11) applied, plus the 22 Oct - 10 Dec results. Change list: reports/audit_20261216/si_v3_changes.md.
+% Conventions changed against si.tex: one Frank constant K = 44 kBT (all energies x1.354 against K = 32.5); wall defect density rho = 2k/P
+% (not q = k/P); shape sweeps 10 seeds (2250 runs); escape rates from the validated tracker unless labelled "(nearest-neighbour tracker; not rechecked)".
+% T/ = reports/master/theory/.  Figures: figs/v3/si/ (regenerated, same base names) first, then the old theory-report figures.
+% ============================================================================================
+\documentclass[aps,prl,onecolumn,superscriptaddress,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figs/v3/si/}{figs/v3/}{figs/}{../../theory_report/figs/}}
+\DeclareGraphicsExtensions{.pdf,.png}
+\newcommand{\half}{\tfrac12}
+\newcommand{\la}{\ell_a}
+\newcommand{\kT}{k_BT}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\runin}[1]{\par\smallskip\noindent\textbf{#1}\enspace}% bold run-in head ending in a full stop (Tyler SI/methods style)
+% S-numbering for figures, tables, equations and sections
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+\setcounter{secnumdepth}{3}   % revtex prl style turns section numbers off; the SI cross-references need them
+
+\begin{document}
+\title{Supplemental Material: Geometry, not topology, places the charge of active nematic cavities}
+%% neutral title until the framing (PRL v1 'Flow alignment sets...' vs v2 'Geometry, not topology, ...') is decided with Tyler
+\author{Benjamin Loewe}
+\affiliation{Facultad de F\'isica, Pontificia Universidad Cat\'olica de Chile, Santiago 7820436, Chile}
+\author{Tyler N. Shendruk}
+\affiliation{School of Physics and Astronomy, The University of Edinburgh, Peter Guthrie Tait Road, Edinburgh EH9 3FD, United Kingdom}
+\maketitle
+\tableofcontents
+
+% ============================================================================================
+\section{Active nematic multi-particle collision dynamics}\label{si:methods}
+In the main text, we simulate two-dimensional active nematics confined to cavities whose walls impose a winding $k$. Here, we summarize the method and every
+parameter that enters this work; the algorithm itself is used as published \cite{Shendruk2015,Kozhukhov2022,Kozhukhov2024}.
+
+\runin{Multi-particle collision dynamics.} Multi-Particle Collision Dynamics (MPCD) discretizes a continuous fluid into point-like particles with no steric
+repulsion, which propagate through streaming and collision steps \cite{Gompper2009}. We employ the nematic MPCD solver NIAMH-MPCD \cite{Shendruk2015,Kozhukhov2022,Kozhukhov2024}.
+Particles stream ballistically and then collide within square cells whose grid is shifted randomly every step. The velocity collision is the Andersen-thermostatted,
+angular-momentum-conserving rule plus an active force dipole: every particle in a cell receives a kick $\pm\delta t\,f(N_c)\sum_{j\in c}\zeta_j\,\hat{\mathbf n}_c$ along the cell
+director $\hat{\mathbf n}_c$ (time step $\delta t$, activity $\zeta_j$ of particle $j$, $N_c$ particles in cell $c$), of opposite sign on either side of a plane through the cell's center of mass, with the cell average removed such that momentum is conserved (extensile for $\zeta>0$).
+%% velocity collision = operator 21 of the solver (named in si_v3.tex: '(operator 21)').
+The prefactor sums the particle activities in the cell and is switched off smoothly in cells with more than about twice the mean occupancy,
+$f(N_c)=\tfrac12[1-\tanh((N_c-2\bar n)/\bar n)]$, with $\bar n$ the mean number of particles per cell. Orientations are redrawn about the local director from a locally equilibrated Maier--Saupe distribution with
+mean field potential $U=10\,\kT$, which puts the system deep in the nematic phase \cite{Shendruk2015} (local scalar order parameter $S_c$). Additionally, the orientations
+rotate in the flow through Jeffery's equation with tumbling parameter $\lambda$---also called the flow-alignment or Bretherton parameter---which is $\lambda=2$ for a
+flow-aligning nematic unless stated ($\lambda<1$ is tumbling), and the rotational friction coefficient is $\gamma_R=0.01$. The activity is $\zeta=0.07$ throughout,
+except for the robustness checks below.
+
+\runin{Simulation units.} Results are reported in MPCD units. The unit of length is the MPCD cell size $a=1$, the unit of energy is the thermal energy $\kT=1$ and the
+unit of mass is the particle mass $m=1$, such that the unit of time is $\tau_0=a\sqrt{m/\kT}$ (written t.u.). The time step is $\delta t=0.1$ and the mean density is
+20 particles per cell.
+
+\runin{Hydrodynamic susceptibility.} The director--flow coupling is set by the hydrodynamic susceptibility $\chi=0.5$, the fraction of the Jeffery rotation applied per
+step \cite{Shendruk2015}. With $\chi=1$, the thermal noise in the local velocity gradient enters the orientations in full and lowers the nematic order; as such,
+$\chi=0.5$ trades full co-rotation for order \cite{Shendruk2015}. This choice has three consequences here: (i) $\chi$ drops out of the flat-wall tilt law
+(Sec.~\ref{si:continuum}), which depends only on $\lambda$; (ii) on curved streamlines it under-rotates the director, which produces the size- and depth-dependent
+director deficit in circles (Sec.~\ref{si:tilt}); and (iii) it produces the splay--bend anisotropy of the director fluctuations (see Material constants below).
+%% Tyler (via user), RESEARCH 2026-11-23 14:36: the 2015 paper used 0, 0.5 and 1; with 1 thermal noise in the shear lowers the order.
+
+\runin{Walls and anchoring.} Each cavity wall is an implicit surface. Particles crossing it are returned to the crossing point with reversed velocity (bounce-back, no
+slip), and cells cut by the wall are filled with phantom particles whose velocities are drawn about zero. Anchoring is strong: every particle in a cut cell, and every
+particle hitting the wall, has its orientation projected onto the local anchoring axis. With the imposed winding, the anchoring angle turns by $\theta_w=2\pi k\,s/P$ along
+the wall (arclength $s$, perimeter $P$; on a circle $\theta_w=k\phi$, with $\phi$ the azimuth about the cavity center), such that the cavity carries total charge $k$. We call the
+anchoring homeotropic where its axis is normal to the wall and tangential where it is parallel to it. In passive cavities this charge is held for $|k|\geq2$
+by $2|k|$ wall defects of charge $\operatorname{sgn}(k)\,\half$ (at $k=1$ the two passive $+\half$ defects sit inside the cavity, Sec.~\ref{si:circles}). For ellipses, the
+arclength is computed from the ellipse parameter; for Cassini ovals, whose normal angle is not monotonic along a concave neck, it is computed from the polar angle about the
+center. Arclength-uniform anchoring keeps the local density of imposed defects uniform along non-circular walls. In passive validation runs, the wall director follows the
+imposed axis (alignment $\langle\cos2(\theta-\theta_w)\rangle$ over cells within 1.5 cells of the wall: 0.96--0.99), the tracker finds exactly $2|k|$ defects with net charge $k$ in every frame, and $-k$ runs are exact mirror images. However, the
+anchoring is imposed cell by cell and fails when neighboring imposed defects come closer than about 6--7 cells; all results therefore use imposed densities
+$\rho=2|k|/P\le0.15$ (alignment $\approx0.90$ at 0.15, 0.93--0.97 at 0.10).
+
+\runin{Cavities.} We consider circles of radius $R=|k|/(\pi\rho)$ for winding $k$ and imposed density $\rho$, as well as ellipses of aspect ratio $\varepsilon$ and Cassini
+ovals (curves on which the product of the distances to two foci, a distance $2a_C$ apart, is a constant $b^2$; shape parameter $\beta_C=b/a_C$) at fixed area, with equivalent radius $R_\mathrm{eq}=\sqrt{\mathrm{area}/\pi}$. The aspect ratio of a shape
+is the ratio of its overall extents along and across its long axis (major over minor axis for ellipses; measured on the outline for Cassini ovals). Each cavity sits in the smallest box of odd side lengths that contains it, and the number of particles
+is set to 20 times the cavity area. Sizes are given in units of the active length $\la$.
+
+\runin{Active length.} We use $\la=22.2\pm0.3$ cells at $\zeta=0.07$, measured as $\sqrt{\mathcal A/\langle N\rangle}$, where $\langle N\rangle$ is the mean number of defects in a periodic box of area $\mathcal A$ (here a
+$200\times200$ box), as in Ref.~\cite{Kozhukhov2024} (stationary part chosen automatically, errors from the integrated autocorrelation time). A $100\times100$ box
+gives $21.4\pm0.5$. For the activity checks, the cavity sizes are scaled with $\la\propto\zeta^{-1/2}$. The active length depends weakly on the tumbling parameter:
+$\la=26.9$, 24.8, 23.6, 22.6, 21.7, 19.8 and 16.7 cells at $\lambda=0.8$, 1.2, 1.5, 2, 3, 4 and 6 ($200\times200$ boxes, 2 seeds each, agreeing within 1.4 cells). Sets at
+$\lambda\neq2$ are labeled with $\la(\lambda=2)$; with the measured $\la(\lambda)$, the circles of area 2500 used for the $\lambda$ scans sit at $R/\la=1.05$--1.69, inside
+the window of the overcharged state (Sec.~\ref{si:circles}).
+%% source: runs/lamscan_aL/la_lambda.txt (lambda 2 batch gives 22.6, reference 22.2); R/l_a of runs/lambda_circle (R 28.21): RESEARCH 2026-11-27 08:05.
+%% user decision 2026-09-29: the paper does not report the l_a(zeta) scaling (published work covers it); only the calibration enters.
+
+\runin{Material constants.} We use a single Frank constant, $K\approx44\,\kT$. It comes from the equilibrium director fluctuations of passive, defect-free periodic boxes
+($\kT\mathcal A/\langle|\theta_{\mathbf q}|^2\rangle=K_1q_\perp^2+K_3q_\parallel^2$, with $\theta_{\mathbf q}$ the Fourier mode of the director-angle fluctuation at wavevector $\mathbf q$, $q_\parallel$ and $q_\perp$ its
+components along and across the mean director, and $K_1$ and $K_3$ the splay and bend constants) with the director--flow coupling switched off, which give $K_1=43.7$--44.0 and $K_3=43.5$--43.9\,$\kT$
+($64^2$). With the production coupling, the fluctuations appear anisotropic ($K_1\approx43$, $K_3\approx22\,\kT$ in $64^2$ and $96^2$), and the ratio follows the coupling:
+$K_1/K_3=1.00$, 1.24, 1.98 and 4.3 at $\chi=0$, 0.25, 0.5 and 1. However, the static response to an imposed distortion is isotropic (response ratio $0.8$--1), such that
+defects feel a single constant, and every elastic energy below uses $K=44\,\kT$. The order parameter is $\langle S\rangle=0.876$. The rotational viscosity
+$\gamma_1\approx60\,\kT\tau_0/a^2$ comes from the decay of director modes (splay $61.9\pm2.3$, bend $56.0\pm2.0$; 4 seeds). The mobility of free $\pm\half$ defects in the bulk
+is $0.0040\,a^2/(\kT\tau_0)$, from the approach of annihilating pairs ($r^2=b_a(t_a-t)$, with $r$ the pair separation, $t_a$ the annihilation time and $b_a$ a fit constant; $\mu=b_a/2\pi K$ with $K=44$).
+%% sources: reports/master/data/frank_constants.txt (refit 21 Oct: 42.79/21.72, 43.13/21.96 at 64^2; 43.52/21.91 at 96^2), frank_vs_susc.txt,
+%% frank_coupling_summary.txt (coupling off 43.7/43.5, 44.0/43.9; K1/K3 vs chi); kresponse/kresponse2_blocks.txt (static response, RESEARCH 2026-10-22);
+%% gamma_1: RESEARCH l.236 (no separate .txt); mobility: T/mobility/pair_mobility.txt (0.0054 at K 32.5 -> 0.0040 at K 44).
+
+\runin{Compressibility.} MPCD is weakly compressible. In periodic boxes at $\zeta=0.07$, the particle number per cell fluctuates with standard deviation 8.1 (Poisson value
+4.5) and the rms Mach number is 0.84. In cavities, the circulating flow stratifies the density radially (denser at the wall than at the center), and since the active force
+sums over the particles in a cell, the active stress follows this stratification. This is a generic finite-Mach effect of particle-based solvers; we state it rather than
+remove it.
+%% source: runs/activeLength/compressibility/compressibility_results.txt. The k = 8 wall/centre numbers (25/14) of si.tex had no output file and were dropped.
+
+\runin{Imposed flows.} Passive cavities under an imposed vortex receive an azimuthal body acceleration (force per unit mass) $A$, in cells/t.u.$^2$, about the cavity center, within a disk of given radius
+(production steps only). Pressure-driven channels receive a uniform body force per unit mass $f_b$ (cells/t.u.$^2$) along the channel. Both are applied to every particle in the region, before the
+collision step.
+
+\runin{Seeded starts.} To start from prescribed defect configurations (unique-steady-state tests, Sec.~\ref{si:steady}; negative layers, Sec.~\ref{si:mirror}), the initial
+director is the relaxed Frank director of the prescribed defects with the imposed anchoring on the wall (computed with the fluctuation ratio $K_1/K_3\approx1.8$, which only
+sets $t=0$), sampled at the cell centers and used to orient the particles at $t=0$ (no warm-up).
+
+\runin{Runs and reproducibility.} Runs of one parameter set differ only by the random seed. The first three seeds of the circle sweep were made with a build that did not
+honor the input seed; they are independent but not bit-wise reproducible, whereas all later runs reproduce byte for byte. Defects are written every 2\,t.u., and director
+and flow fields every 2--100\,t.u.\ depending on the set; the analysis uses the second half of each run unless stated. Table~\ref{tab:s_runs} lists the data sets.
+
+\runin{Robustness to activity.} The main results hold at $\zeta=0.06$ and 0.08 with the cavity size scaled by $\la\propto\zeta^{-1/2}$ (3 seeds each, 6000\,t.u.):
+the circle with $k=6$ and $R=1.43\,\la$ keeps $9.88$--$9.97$ of 10 wall $+\half$ defects, a bulk charge $Q_b$ (Sec.~\ref{si:observables}) of $+1.01$ to $+1.06$ and a tilt coherence
+of 0.97, and the aspect-2 ellipse ($R_\mathrm{eq}=1.5\,\la$, $k=7$) stays within $\approx5\%$ of the wall law (Sec.~\ref{si:steady}).
+%% sources: master/theory/robust/robust_sets.txt (act_robust), zeta_ref.txt (zeta 0.07 partners: main sweep rho0.06/k06 10 seeds, shapes ellipse eps2 Req1.5 k07 3 seeds).
+\begin{table*}[t]\centering\footnotesize
+\caption{\textbf{Data sets.} MPCD; $\zeta=0.07$, $\lambda=2$ unless stated; durations in t.u.\ after a warm-up of $10^3$\,t.u.\ unless stated; numbers of finished runs. Channels: period $L$ along the walls, width $W$, $2m$ imposed $+\half$ defects per wall and period.}\label{tab:s_runs}
+\begin{tabular}{p{4.1cm}p{8.6cm}p{3.6cm}}\hline
+Set & Parameters & Runs, duration\\\hline
+Circles, $+k$ & $k=1$--20, $\rho=0.03$--0.50 (analyzed $\rho\le0.15$), $R=5$--64; 3 seeds, 10 seeds for $\rho\le0.15$ & 1919, $10^4$\\
+Circles, $-k$ (mirror) & as above with $k\to-k$, $\rho\le0.20$ & 1655, $10^4$\\
+Circles, passive & $\pm k$, same grid & 468, $3\times10^3$\\
+Shapes, $+k$ & circles, ellipses ($\varepsilon=1.2$--2.5) and Cassini ovals (aspect 1.12--2.46); $R_\mathrm{eq}=1$, 1.5, $2\,\la$; $\rho=0.04$--0.14; 10 seeds & 2250, $10^4$\\
+Shapes, $-k$ (mirror) & the same cavities with $k\to-k$; 10 seeds & 2250, $10^4$\\
+Tumbling parameter & circles of area 2500, $k=6$ ($\lambda=0.8$--6, 3 seeds), $k=4$, 8 ($\lambda=1.5$, 3, 6; 2 seeds), $k=14$ ($\lambda=2$--6, 3 seeds); aspect-2 ellipses, $k=5$, $\lambda=2$--6 (6 seeds at $\lambda=2$, 6; 2 at 3, 4) & 33 + 12 + 16, $3\times10^3$\\
+Tumbling parameter and size & circles $R_\mathrm{eq}=0.5$--$2\,\la$ (in units of $\la(\lambda=2)$), $k=6$, $\lambda=1.5$--3, 5 seeds & 85, $3\times10^3$\\
+Active length vs $\lambda$ & periodic $200^2$, $\lambda=0.8$--6, 2 seeds & 14, 2500\\
+Hydrodynamic susceptibility & circles $R=31.83$, $k=4$, 8, 12, $\chi=0.25$, 0.5, 1, 3 seeds; $\chi=1$ circles at matched $R/\la$ (1.0, 1.43, 2.0; $\la=15.1$), $k=3$--12, 3--4 seeds & 27 + 40, $10^4$\\
+Passive rest pinning & circle $R=31.83$, no flow, seeded $2k-2$ ring at a common tilt $\tau_\mathrm{seed}=0$, 30, $60^\circ$, $k=4$--16, 3 seeds & 63, $10^3$, no warm-up\\
+Shear confined to the wall & passive circle $R=31.83$, annular forcing in the outer 3 or 7 cells, $k=4$--16, 2 seeds & 26, $3\times10^3$\\
+Flow at wall cores & aspect-2 ellipses, $k=5$ and 14, flow and defects every 2\,t.u., 5 seeds & 10, $5\times10^3$\\
+$k=1$ cavity & circle $R=1.5\,\la$, passive and active & 2, $2\times10^3$\\
+Passive, imposed vortex & circle $R=1.43\,\la$, $k=6$, $A=0.0005$--0.01, $\lambda=0.5$--4; $k=4$--16 at $A=0.01$, 0.03; shear scan $k=6$, 13, $A=0.005$--0.1 & 10 + 5 + 22 + 10, $3\times10^3$\\
+Imposed vortex, ellipses & aspect 1.5, 2; passive and active; $A=0.01$--0.1 (central disk); active, $A=0.0005$--0.006 (whole cavity, 2 seeds) & 12 + 16, $3$--$4\times10^3$\\
+Escape dynamics & circles and ellipses (aspect 1.4--2), $k=6$, flow every 2\,t.u. & 36, $3$--$6\times10^3$\\
+Seeded starts & aspect-2 ellipse and circle, $k=6$, starts 4/7/10 and 6/12 wall $+\half$; $k=-6$ starts 12/14 wall $-\half$; $-k$ starts $2|k|$ and $2|k|+2$ in four cavities & 16 + 14 + 16, $4$--$6\times10^3$, no warm-up\\
+Activity robustness & $\zeta=0.06$, 0.08: circle $k=6$, $R=1.43\,\la$; aspect-2 ellipse $k=7$, $R_\mathrm{eq}=1.5\,\la$; sizes scaled with $\la$; 3 seeds & 12, $6\times10^3$\\
+Periodic channel (flat limit) & $L=192$, $W=20$, 40, 60, wall density $\rho=2m/L=0.0625$ ($m=6$; 12 $+\half$ per wall); homeotropic controls & 8, $4\times10^3$, no warm-up\\
+Channel density series & $L=192$, $W=40$, $m=3$--12 ($\rho=0.031$--0.125), 2--4 seeds & 18, $4\times10^3$\\
+Narrow channels & $L=192$, $W=10$--26, $m=6$ and homeotropic controls, 2 seeds & 16, $4\times10^3$\\
+Calibration & periodic boxes $200^2$ and $100^2$ ($\la$); passive $64^2$, $96^2$ (Frank constants) & 16 + 3\\\hline
+\end{tabular}
+\end{table*}
+%% Table S1 (l_a vs zeta) dropped: user decision 2026-09-29 (only the calibration l_a(0.07) is reported).
+
+% ============================================================================================
+\section{Defect detection, tracking and observables}\label{si:observables}
+%% ---- TODO box of si_v3.tex, kept as a comment (internal; not for the text body) ----
+%% TODO (user, 22 Oct 2026) --- measurement figures and the diffusive layer
+%% (1) No figure illustrates how we measure. This section explains the wall/bulk split (4-cell band, 6-cell escape depth), the knee of the enclosed charge, tilt and
+%% coherence, but shows none of it. Candidate panels (classification snapshot with the bands, depth histograms, enclosed charge with the knee, tilt definition):
+%% figs/si_alternatives/fig_si_measure_alternatives.pdf.
+%% (2) We do not discuss the qualitative change of the layer outside the small-circle limit. In large circles (R >~ 2.2 l_a) and in elongated cavities the layer is no longer
+%% a pinned ring: it becomes diffuse (wall ``vacancies'' sit 4--12 cells from the wall, so Q_knee stays 1 while the 4-cell count drops; Fig. 1(c) candidates in figs/fig1c_alternatives.pdf), its static fraction falls (0.04--0.3 in sparse
+%% elongated cavities vs 0.95--0.99 in circles), defects slide and kink. Crowding partly restores it. This affects every band-based count (PRL Fig. 1c, vacancies, Q_b) and the
+%% statement below that Q_b agrees with the knee (false at large R). Candidate plots (kymographs along the wall, static fraction vs R and aspect, along-wall MSD, layer thickness):
+%% figs/si_alternatives/fig_si_layer_alternatives.pdf. Background: reports/crowding_report (Secs. 5--6).
+%% ---- end of TODO box ----
+In the main text, we characterize each cavity by the number of defects in its wall layer, the net charge of its bulk, and the tilt and coherence of the wall layer. Here,
+we define these observables and describe how defects are detected and tracked.
+
+\runin{Defect detection.} Defects are found by the solver every 2\,t.u.\ from the cell directors. The charge $z_c$ of a cell is the winding of the director around its eight
+neighbors (head--tail symmetric); cells with $\big||z_c|-\half\big|<0.01$ are clustered into defects of one sign, whose position is the mean of the cells' centers. The
+orientation $\psi$ of a defect is the direction of $\nabla\!\cdot Q$ (centered differences of the cell tensor order parameter $Q=S(\mathbf{nn}-\mathbb I/2)$, with $S$ the scalar order parameter and $\mathbf n$ the director), defined modulo $2\pi$ for $+\half$ and $2\pi/3$ for
+$-\half$ defects. For a $+\half$ defect, this is the direction of its \emph{tail}; its head points along $\psi+\pi$. Indeed, bulk $+\half$ defects move toward their head in
+66--72\% of steps, as expected for an extensile nematic. Positions are measured from the cavity center.
+
+\runin{Charge audit.} With $N_\pm$ the numbers of defects of the sign of $k$ and of the opposite sign, a frame is consistent when $\tfrac12\operatorname{sgn}(k)(N_+-N_-)=k$,
+all $2|k|$ imposed defects are present ($N_+\ge2|k|$), and the dynamical defects come in pairs. Passive validation runs pass in every frame, and active runs at
+$R=1.43\,\la$ in at least 98\% of frames; the anchoring itself fails (fewer than 30\% of frames consistent) only for $\rho\gtrsim0.25$.
+
+\runin{Wall layer, wall count, vacancies and bulk charge.} The distance of a defect from the wall is measured to the nearest point of the wall polyline. A defect of the
+sign of $k$ within 4 cells of the wall belongs to the wall layer (in channels, moving the cut to 3 or 5 cells changes the wall $+\half$ count by
+$\approx0.8$--1.2 per wall). $N_\mathrm{wall}$ is the mean number of wall-layer defects per frame, the vacancies are $2k-2-N_\mathrm{wall}$ (positive winding; for negative
+winding we report $N_\mathrm{wall}-2|k|$), and the bulk charge $Q_b$ is the mean net charge of all defects farther than 4 cells from the wall. In circles with
+$R\lesssim2.2\,\la$, $Q_b$ agrees with the plateau---or ``knee''---of the mean charge enclosed by a circle of radius $r$, $Q_\mathrm{enc}(r)$, which rises from a negative dip at the center to $+1$
+just inside the layer and jumps to $k$ at the wall; in larger circles the layer becomes diffuse and the two measures part. The bulk charge per unit wall length, $Q_b/P$, is
+compared with the wall defect density $\rho=2k/P$, the number of imposed $+\half$ defects per unit wall length.
+%% rho = 2k/P throughout (user decision 2026-11-26); si.tex used q = k/P. Cut sensitivity: T/channel/layer_profile.txt (3-4 bin 2.22/2.47, 4-5 bin 1.53/1.55 per frame, both walls).
+
+\runin{Tilt and coherence.} The tilt of a wall defect is the angle between its tail and the outward wall normal at the nearest wall point,
+$\tau_j=\arg e^{i(\psi_j-\phi_{\perp,j})}$, with $\phi_{\perp,j}$ the direction of that normal, for $+\half$ defects (for $-\half$ defects, $\tau_j=\frac13\arg e^{3i(\psi_j-\phi_{\perp,j})}$, such that $\tau_j=0$ means one arm into the
+wall). The tilt coherence of a frame is $C=|\langle e^{i\tau_j}\rangle_j|$ over its wall-layer defects ($e^{3i\tau_j}$ for $-\half$ defects), averaged over frames; $C=1$
+when all wall defects share one tilt. The common tilt of a frame is $\arg\langle e^{i\tau_j}\rangle_j$. We quote either the mean $|\tau_j|$ over all wall defects or the tilt
+of the coherent layer, which is the median $|\arg\langle e^{i\tau_j}\rangle_j|$ over frames with $C>0.9$; the latter is used wherever the layer is not always coherent. Signed
+tilts are signed with the circulation at the same time. The tilt lock (Sec.~\ref{si:lock}) is tested per defect, by regressing each defect's tilt fluctuation $\delta\tau_j$
+on the displacement $\delta\phi_j$ of its angular position $\phi_j$ (azimuth about the center) from the frame's regular ring, with sub-cell core positions (below).
+
+\runin{Flow.} Flow fields are averages over the output interval (2--100\,t.u., depending on the set). Over the cells inside the cavity, we compute the mean azimuthal
+velocity about the center (counter-clockwise positive), its modulus per frame $|\langle v_\phi\rangle|$, the rms speed $v_\mathrm{rms}$, the mean tangential velocity $|v_t|$
+in the band 1--5 cells from the wall, and the fraction of frames in which the circulation keeps its sign. The (normalized) circulation is $\langle v_\phi\rangle/v_\mathrm{rms}$; where a raw value is meant, we write
+mean azimuthal speed $\langle v_\phi\rangle$. In elongated cavities, a frame has two vortices when the two halves
+along the long axis rotate in opposite senses, each measured about its own centroid.
+
+\runin{Tracking.} Defects are linked frame to frame (2\,t.u.) per sign, by global assignment (Hungarian algorithm) against the smaller of the distances to each
+track's last and predicted positions (prediction: the last displacement), with a 9-cell gate and up to two missed frames. Nearest-neighbor linking without prediction drops fast
+defects (crowded escapers move at $\approx0.7$ cells/t.u.) and undercounts escapes. We validate the tracker on synthetic trajectories (escape probability recovered to 0.96 and
+0.99 of the truth, against 0.61--0.63 for nearest-neighbor linking), by exact closure (the tracked net charge crossing closed curves inside the wall reproduces the change of the
+enclosed charge within 1.5 charges rms), by dropping every second frame (escape probability changed by a factor 0.94--1.06) and by the gate (6- and 9-cell gates agree). Every
+escape, exit and entry rate below comes from this validated tracker, unless it is labeled ``(nearest-neighbor tracker; not rechecked)''.
+%% sources: T/crowd_protect/tracker_validation/README.md, synth.txt, real_tests.txt (DRAFT_CHANGES A9).
+
+\runin{Escapes.} A wall-layer defect escapes when it is in the 4-cell band and is found deeper than 6 cells 20\,t.u.\ later (start frames every 10\,t.u.; a track lost before
+then counts as no escape). The escape probability is the number of escapes per wall defect per 20\,t.u.
+%% definition: T/crowd_protect/exchange/shape_esc2.py (validated tracker), as the shape_runs.csv definition.
+A \emph{depleting} escape takes a resident wall defect (in the band for the previous 40\,t.u.) out of a layer at or below $2k-2$, without another $+\half$ defect entering
+nearby, and leaves the smoothed wall count lower for the next 10--50\,t.u. Controls are wall defects at the same time and of the same run that do not escape.
+
+\runin{Averaging.} Unless stated otherwise, time averages use the second half of each run (the sweep tables drop the first 20\%), and values for a parameter set are means
+over seeds with standard errors.
+
+\runin{Tracker limitation.} The tracker does not report defects whose core lies in the first fluid row next to a flat wall whose inward normal points along $+y$. In cavities
+this changes no count (for example, $18.03$ of $18$ wall defects at $k=10$, $R_\mathrm{eq}=\la$), but cores facing the bottom of the cavity are placed up to half a cell deeper
+than those facing the top. Only crowded periodic channels ($m\geq18$), which are not used here, lose defects. The tracker also rounds core positions to the cell grid. Where
+sub-cell precision matters (the lock fluctuation test, Sec.~\ref{si:lock}), we place each $+\half$ core at the zero of the bilinear interpolant of $Q$ in its plaquette, with the
+cells just outside the wall filled with the imposed anchoring; this refines every wall core and removes the rounding variance ($\approx0.07$ cell$^2$).
+%% source: T/chi1/lock_slope_subcell.py/.txt (100 % refined); RESEARCH 2026-11-27 10:10.
+%% sources: master/sections/02_methods_charge.tex, 03_methods_dynamics.tex (tracker, audit, knee); energetics/tiltlaw.py, robust/robust_sets.py (C, coherent-layer tilt,
+%% |wall v_t|); shapes/shape_sweep_analysis.py (escapes, two-vortex criterion); RESEARCH 2026-10-19 item 3 (tracker blind spot).
+
+% ============================================================================================
+\section{Circular cavities overcharge within a window of sizes}\label{si:circles}
+In the main text, we show that active circles of a few active lengths hold exactly $2k-2$ wall defects and expel a net $+1$ into the bulk. Here, we map out the window of
+cavity sizes over which this overcharging holds and what happens at its edges. Active circles ($\zeta=0.07$, $\lambda=2$, $+k$, $\rho\le0.15$, $k=2$--10, 10 seeds) hold
+exactly $2k-2$ wall defects and a bulk charge $+1$ for $0.8\lesssim R/\la\lesssim2.2$. Over the 510 runs in this window (edges rounded to two decimals), the wall occupancy
+$N_\mathrm{wall}/(2k-2)$ is 0.997 and the bulk charge from the knee of the enclosed charge is 1.01, with a knee in 97\% of runs. Table~\ref{tab:s_circles} gives the size
+dependence.
+\begin{table}[!htbp]\centering\small
+\caption{\textbf{Circles overcharge only between $0.8$ and $2.2$ active lengths.} Active circles against size (all $k=2$--10 pooled, $\rho\le0.15$, 10 seeds). Knee: plateau of
+the mean enclosed charge $Q_\mathrm{enc}(r)$ (bulk charge; defined only when $Q_\mathrm{enc}(r)$ has a plateau). Density edge: net charge inside the minimum of the defect density.}\label{tab:s_circles}
+\begin{tabular}{lccccc}\hline
+$R/\la$ & runs & $N_\mathrm{wall}-(2k-2)$ & runs with a knee & knee bulk charge & density-edge bulk charge\\\hline
+0.2--0.4 & 80 & $+1.95$ & 31\% & 2.16 & 0.01\\
+0.4--0.6 & 130 & $+0.88$ & 32\% & 1.00 & 0.07\\
+0.6--0.8 & 120 & $+0.26$ & 62\% & 0.92 & 0.33\\
+0.8--1.2 & 240 & $+0.04$ & 95\% & 1.01 & 0.97\\
+1.2--1.6 & 130 & $-0.04$ & 100\% & 1.03 & 1.04\\
+1.6--2.0 & 90 & $-0.09$ & 99\% & 1.00 & 1.03\\
+2.0--2.2 & 40 & $-0.21$ & 100\% & 1.01 & 1.02\\
+2.2--2.6 & 50 & $-1.13$ & 64\% & 1.00 & 1.23\\
+2.6--3.0 & 30 & $-4.05$ & 0\% & -- & 1.45\\\hline
+\end{tabular}\end{table}
+
+\runin{Below the window.} Small cavities cannot impose a common tilt. They keep nearly the passive ring of $2k$ ($+1.95$ extra wall defects at $R<0.4\,\la$), their bulk is
+nearly neutral, and the enclosed charge has no plateau. Tilt and circulation set in at $R/\la\approx0.4$--0.6, and the full $2k-2$ layer at $\approx0.8$ (Sec.~\ref{si:hydro}).
+The edges depend on $k$: the wall count is within 0.25 of $2k-2$ from $R/\la=0.72$ ($k=2$, 5, 6), 0.61--0.64 ($k=3$, 4) and 0.82--0.96 ($k=7$--10; for $k=9$, 10 the sweep
+starts there), up to 2.0--2.3 for $k\ge6$.
+
+\runin{Above the window.} Large cavities leak. At $R/\la=2.2$--2.6 the layer loses about one defect and the bulk charge rises to 1.2; by 2.6--3.0 it has lost four, and the
+layer is no longer a sharp step---it becomes diffuse, with its vacancies 4--12 cells from the wall.
+%% si.tex quoted circle escape rates 0.13/0.6/0.7/4.6 per 10^3 t.u. (circles10_summary.txt, old 10 t.u. chain); dropped, not rechecked with the validated tracker.
+
+\runin{Unit winding.} The anchoring with $k=1$ is fully rotationally symmetric and has no homeotropic sites to spare ($2k-2=0$). As the commensurate count predicts, the
+active cavity ($R=1.5\,\la$) holds no wall defect (0.00 wall $+\half$) and a bulk net charge $+1.00$ (2.21 $+\half$ and 0.21 $-\half$ defects per frame). The passive cavity is
+the exception to the passive rule of $2|k|$ wall defects: its two $+\half$ defects rest inside the cavity (2.00 in the bulk, none at the wall).
+%% source: reports/talk_workshop_20261127/assets/k1_census.txt (runs/talk_intro/k1_active, k1_passive; R 33.3, 2000 t.u.); RESEARCH 2026-11-23 13:10.
+
+Negative winding is the subject of Sec.~\ref{si:mirror}.
+%% sources: master/theory/si_circles/circles_size.py -> circles_size.txt (Table, edges, window: 500 runs with strict 0.8-2.2, 510 with two-decimal rounding);
+%% circles10/circles10_summary.txt (escape rates); theory report Sec. 1-3 (onset 0.4-0.6, half-integer k).
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{maps_circles}
+\caption{\textbf{Activity expels charge from the wall of circular cavities.} Time-averaged defect density in circles, $k=6$ ($+\half$ blue, $-\half$ orange; log scale, the
+same in every panel). (a) Passive: all 12 $+\half$ defects at the wall. (b)--(f) Active, increasing $R/\la$ (each title gives the mean number of $\pm\half$ defects per frame).
+Wall count and bulk charge against $R/\la$ for $k=2$--10 are in main-text Fig.~1(f). Above $R\approx0.8\,\la$, the wall holds 10 sharp sites and the bulk a net
+$+1$.}\label{fig:s_maps}
+\end{figure}
+
+% ============================================================================================
+\section{Anchoring geometry locks tilt to position and selects the sites}\label{si:lock}
+In the main text, we introduce the tilt lock and the commensurate ring. Here, we derive the tilt lock on walls of any shape, test it on the fluctuations of the wall layer,
+and show that the flow---not a static pinning---selects the sites of the commensurate ring.
+
+\runin{Discrete symmetry.} On a circle, the anchored director makes the angle $(k-1)\phi$ with the local normal; it is homeotropic where $(k-1)\phi\equiv0$ (mod $\pi$) and
+tangential halfway. Rotating the cavity by $\beta$ leaves the pattern unchanged only if $(k-1)\beta\equiv0$ (mod $\pi$), such that the boundary has a $(2k-2)$-fold symmetry,
+with homeotropic points at $\phi^h_n=2\pi n/(2k-2)$ [Fig.~\ref{fig:s_lock}(a)]. Only $k=1$ is fully rotationally symmetric.
+
+\runin{The tilt lock.} A $+\half$ defect near the wall has the director field $\theta=\half\alpha+\theta_0$ around it ($\alpha$ the angle about the core, $\theta_0$ a constant); its radial arm (the tail) lies where $\theta=\alpha$,
+and the arm pointing at the nearest wall point must carry the wall director. Hence, the tail makes the angle $\tau=2\psi_\mathrm{rel}$ with the outward normal, where
+$\psi_\mathrm{rel}$ is the anchoring angle relative to the normal at that point; on a circle,
+\begin{equation}
+\tau_j=(2k-2)\phi_j+c\pmod{2\pi},
+\end{equation}
+with $c$ a constant common to all defects of the ring.
+The tail points straight at the wall only at a homeotropic point, and tilt and position are one degree of freedom: a common tilt $\tau$ of the ring is a rigid shift of its
+registry by $\tau/(2k-2)$. On arbitrary walls, $\psi_\mathrm{rel}(s)=2\pi ks/P-\phi_\perp(s)$, with $\phi_\perp(s)$ the direction of the outward normal at arclength $s$. For a defect of
+charge $s_d$, the same argument gives $\tau=\psi_\mathrm{rel}/(1-s_d)$, i.e.\ $3\tau=2\psi_\mathrm{rel}$ for $-\half$ defects (Sec.~\ref{si:mirror}). Differentiating along an
+arbitrary wall gives the general form of the tilt lock,
+\begin{equation}
+\frac{d\tau}{ds}=2\left(\frac{d\theta_w}{ds}-\kappa\right),\label{eq:s_lockgeneral}
+\end{equation}
+where $\theta_w$ is the anchoring angle and $\kappa=d\phi_\perp/ds$ the wall curvature; on a circle $d\theta_w/ds=k/R$ and $\kappa=1/R$, which recovers the slope $2k-2$ per unit
+$\phi$.
+
+\runin{Testing the tilt lock.} One might suppose that a concentration test, $|\langle e^{i(\tau_j-p\phi_j)}\rangle_j|$ scanned in $p$, suffices. It does peak at $p=2k-2$
+(0.95--0.99 in active circles), but also at $p=0$: on an evenly spaced ring of $2k-2$ defects, $(2k-2)\phi_j$ is the same at every site, so the scan aliases and only reveals a
+common tilt on a regular ring. The discriminating test uses the fluctuations instead. In frames with exactly $2k-2$ wall $+\half$ defects, we regress each defect's tilt deviation
+$\delta\tau_j$ on its angular displacement $\delta\phi_j$ from the frame's best-fitting regular ring, with sub-cell core positions (Sec.~\ref{si:observables}). In units of
+$2k-2$, the slope is 0.90--1.03 in driven passive layers with the shear confined to the outer 3 cells ($k=4$--16; correlation 0.81--0.94) and 0.80--0.96 under a disk-driven
+vortex ($k=6$--13); 0.80--0.86 in crowded active circles ($k\geq10$, $R=31.83$; correlation 0.78--0.88); and 0.37--0.68 in sparse active circles ($k=3$--6; correlation
+0.48--0.83). For comparison, the static one-constant field gives exactly 1 for a rigid shift of the whole ring (the zero mode) and, for one defect displaced with its neighbors
+held fixed, 0.97 falling to 0.75 of $2k-2$ from $k=3$ to 20. Thus, driven passive layers follow the full tilt lock (their fluctuations are collective), crowded active layers
+sit at the single-defect value, and sparse active layers keep a deficit. Rounding the cores to the grid biased the crowded slopes low by 0.06--0.14 and the sparse ones by at
+most 0.05. The collective tilt lock is confirmed independently by the registry: across 1454 active runs, the shift of the ring from the homeotropic points, $\arg Z_{2k-2}$ with $Z_m=\langle e^{im\phi_j}\rangle_j$ over the wall defects of a frame,
+follows the common tilt with slope 1.00.
+%% sources: T/chi1/lock_slope_check.txt (scan, aliasing), lock_slope_subcell.txt (slopes, grid -> sub-cell), lock_slope_driven.txt; static single-defect values: RESEARCH 2026-11-27 09:59
+%% (no .txt; SUPERSEDED.md quotes 0.97 -> 0.57 'with d/a', not found in any output; RESEARCH gives 0.97 -> 0.75 for k 3 -> 20); T/lockshift/lock_shift.txt (1454 runs, slope 1.00).
+%% HYPOTHESIS (RESEARCH): the sparse deficit is set by the turbulent near-wall flow holding the tilt of a sparse defect independently of its exact position.
+%% Withdrawn (SUPERSEDED #4): 'mean resultant 0.99 in ~150 000 frames' and the shape/mirror concentrations 0.91-0.97 / 0.96 (same aliasing).
+
+\runin{Commensurability.} A ring of $2k-2$ defects---the commensurate ring---can sit untilted, one defect on each homeotropic point [Fig.~\ref{fig:s_lock}(b)]. In contrast, a
+ring of $N$ evenly spaced defects has consecutive tilts differing by $2(k-1)\,2\pi/N$; for $N=2k$ the step is $-2\pi/k$, so the tilts wind twice around the ring and can never
+all vanish or coincide [Fig.~\ref{fig:s_lock}(c)]. Indeed, passive circles with $k=6$ show $+41^\circ$, $-20^\circ$, $-91^\circ$, \dots, steps of $-60^\circ$. The ring that can
+take a common tilt by a rigid shift has $2|k-1|$ defects for either sign of the winding.
+
+\runin{Site selection.} With one Frank constant, a uniform rotation of the director costs nothing (rotate the defects by $\beta$ and add $(k-1)\beta$ to the director, and the
+boundary condition is restored); as such, the registry of the commensurate ring is a free sliding mode with no static preference. The flow fixes the tilt
+(Secs.~\ref{si:continuum} and \ref{si:tilt}), and the tilt lock fixes the positions: the defects sit where their tilt is the flow-selected one. Four observations support
+this. First, \emph{active circles} end on the same registry from any start: six initial directors (random $\times3$, along $x$, at $45^\circ$, along $y$) and two production
+seeds all reach it (mean offset from the homeotropic points after removing the common tilt, $+0.03\pm0.07$ site spacings, 8 runs); only the sense of the vortex is chosen
+spontaneously. Second, positions follow the tilt: the registry shift of the ring follows the common tilt with slope 1.00 over 1454 active runs (above). Third, with a
+sine-modulated winding, which displaces the homeotropic points, the active sites follow the displaced points (rms 0.21--0.27 cells, against 2.2--4.5 for an even lattice).
+Fourth, there is \emph{no pinning at rest}. Passive rings seeded with $2k-2$ defects at a common tilt of 0, 30 or $60^\circ$ and no flow do not relax toward zero tilt
+(spacings 6.7--33 cells; 63 runs): $30^\circ$ rings hold or drift up (to 35--$51^\circ$; only the sparsest, $k=4$, falls to $18^\circ$ after 250\,t.u.), $60^\circ$ rings hold or
+drift up (to 56--$85^\circ$), and untilted rings stay within $\pm7^\circ$ over the first 250\,t.u. Cell-scale pinning toward the homeotropic points at crowded spacings is
+therefore ruled out. Passive $2k$ rings keep the registry of their initial condition and only creep.
+%% sources: T/fluct/pinning/ic_test_active.txt (IC test, D +0.03, 8 runs); anchmod_results.txt; T/lockshift/lock_shift.txt; runs/rest_pinning2/summary.txt (RESEARCH 2026-11-24).
+%% WITHDRAWN (SUPERSEDED #2, DRAFT A2): 'site pinning needs splay != bend', barrier 80-110 kBT, registry stiffness 19/4/1.7/0.2-0.4 kBT/rad^2 (anisotropic model).
+
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{fig_lock}
+\caption{\textbf{Only the commensurate ring can tilt as a whole.} Schematic for $k=4$. (a) Anchoring and its $2k-2=6$ homeotropic points. (b) The commensurate ring: one
+$+\half$ defect per site, tails (arrows) at the wall, no tilt. (c) A ring of $2k=8$: by the tilt lock, the tilts step by $-2\pi/k$ and wind twice, whatever the
+registry.}\label{fig:s_lock}
+\end{figure}
+
+% ============================================================================================
+\section{A common tilt makes ejection elastically favorable}\label{si:energy}
+In the main text, we argue that the flow-induced ejection of two wall defects is elastically favorable once the flow imposes a common tilt. Here, we compute the elastic
+energies behind this argument.
+
+\runin{Model.} We compare, in the anchored disk ($R=31.83$, $k=4$, 6, 8), two structures with the same $2k$ defects of charge $+\half$, such that core energies cancel:
+(A) all $2k$ on a ring at the wall, the passive state; and (B) $2k-2$ on the ring and two in the bulk at $\pm x_p$ on a diameter ($x_p=0.3$, 0.45, $0.6R$), the active state. Each
+core is a rigid disk of radius $r_c$ (1.5 or 2.5 cells) whose director is the one-constant field of the defects plus a constant rotation. Outside the cores, the director
+correction (zero on the wall, so the anchoring is exact) is relaxed under the one-constant Frank energy with $K=44\,\kT$. A common tilt $\tau$ is imposed by rotating every
+wall core to $\tau$. Ring B is first shifted along the wall by the registry $\tau/(2k-2)$ given by the tilt lock, so its cores need almost no rotation. In contrast, ring A has
+natural tilts that wind around the ring ($150^\circ$, $90^\circ$, $30^\circ$, \dots\ at $k=6$), so every core must be rotated. The bulk pair keeps its natural orientation. As a
+validation, the unrelaxed one-constant energy difference at $\tau=0$ agrees with the image construction within 0.2\% ($+183.7$ against $+184.0\,\kT$, computed with $K=32.5\,\kT$; $+248.7$ against $+249.1\,\kT$ at $K=44\,\kT$).
+
+\runin{Energies.} Figure~\ref{fig:s_energy} shows the energies; below, ranges are over core size, imposed tilt and pair position, with $k=6$ first and $k=4$--8 in brackets
+($K=44\,\kT$). \emph{Ejection without flow}, from the natural $2k$ ring to an untilted B, costs $+245$ to $+255\,\kT$ ($+210$ to $+257$); the passive state is stable.
+\emph{Forcing a common tilt on the $2k$ ring}, from its natural winding tilts, costs $+565$ to $+645\,\kT$ ($+320$ to $+690$), nearly independent of $\tau$---this is the
+frustration. \emph{Tilting the ejected structure}, however, costs essentially nothing: $-8$ to $+4\,\kT$ between $\tau=0$ and $90^\circ$. Consequently, \emph{under a common
+tilt} the ejected structure is cheaper than the forced $2k$ ring by 300--410\,$\kT$ (105--450), and the sign is robust to core size, tilt and pair position. Forcing a common
+tilt thus costs about twice (2.2--2.6 times at $k=6$) what ejection costs, and the ejected structure---the largest ring that can tilt as a whole plus a bulk $+1$---wins as soon
+as the flow imposes a common tilt. One-constant energies are linear in $K$, so these are the $K=32.5$ values of earlier versions times 1.354.
+
+%% sources: T/ejection/ejection_K44.txt (one-constant K 44 = K 32.5 x 1.3538; anisotropic rows dropped), from ejection_energetics.txt, tilted_structures.txt, ejection_neg.txt.
+%% Tilting B, -8 to +4 at K 44: audit_si.md l.280 (tilted_structures one-constant -6...+3 x 1.354).
+\begin{figure}[!htbp]
+\includegraphics[width=0.6\textwidth]{tilted_structures}
+\caption{\textbf{Under a common tilt, the ejected structure is elastically favored.} Energy of the ejected structure ($2k-2$ ring plus a bulk pair) minus the $2k$ ring, both
+with every wall core forced to the same uniform tilt $\tau$, $k=6$, for three positions of the bulk pair; one Frank constant, $K=44\,\kT$. Negative: ejection favored. Without
+flow (natural, winding tilts of the $2k$ ring), the difference is $\approx+245\,\kT$.}\label{fig:s_energy}
+\end{figure}
+%% figure regenerated with K = 44, one panel (figs/v3/si/tilted_structures.pdf); the anisotropic panel (b) of si.tex is withdrawn.
+
+% ============================================================================================
+\section{An imposed vortex ejects defects from passive cavities}\label{si:swirl}
+In the main text, we show that a passive cavity under an imposed vortex ejects exactly two wall defects. Here, we separate the role of the flow from that of activity by
+driving passive cavities ($\zeta=0$; circle $R=1.43\,\la$, $k=6$) with an azimuthal body acceleration $A$ applied to every particle within $0.6R$ of the center
+(Sec.~\ref{si:methods}). With the force switched off, the solver branch reproduces the production solver bit for bit.
+
+\runin{Ejection requires a common tilt.} At $\lambda=2$, the ring of 12 keeps all its defects up to $A=0.003$, while its tilt coherence rises with the forcing (0.21 to 0.52;
+Table~\ref{tab:s_swirl}, Fig.~\ref{fig:s_swirl}). At $A=0.01$, both seeds eject exactly two: the wall holds 10.0--10.3, the bulk $+0.84$ to $+0.99$, and the layer tilts
+coherently ($C=0.90$--0.96). The threshold for a constant swirl lies between $A=0.003$ and 0.01; a reversing swirl ejects already at 0.003, suggesting that transients help.
+
+\runin{Ejection requires flow alignment.} A tumbling nematic ($\lambda=0.5$) never ejects and never tilts coherently ($C=0.21$ at $A=0.01$). At $\lambda=1.2$, the ejection is
+partial (11.5 of 12, bulk $+0.24$, $C=0.50$ at $A=0.01$). At $\lambda=4$, the ring ejects already at $A=0.003$ (10.0, bulk $+1.00$, $C=0.96$); stronger alignment lowers the
+threshold. The tilt of the layer grows with $\lambda$ and barely with the forcing: $28$--$36^\circ$ ($\lambda=0.5$), 57--65$^\circ$ (1.2), 57--68$^\circ$ (2) and
+75--83$^\circ$ (4). The passive layer is not pinned and slides with the imposed flow (40--44 cells over a run).
+\begin{table}[!htbp]\centering\small
+\caption{\textbf{A constant imposed vortex ejects two defects once the layer tilts coherently.} Passive circle ($k=6$, $R=1.43\,\la$) under a constant imposed vortex: wall
+$+\half$ defects, bulk net charge and tilt coherence $C$ of the wall layer (second half of each run).}\label{tab:s_swirl}
+\begin{tabular}{lccccc}\hline
+$\lambda$ & $A$ & runs & wall $+\half$ & bulk charge & $C$\\\hline
+2 & 0.0005 & 2 & 11.94--11.96 & $+0.02$, $+0.03$ & 0.21--0.22\\
+2 & 0.001 & 2 & 11.94--11.95 & $+0.03$ & 0.36--0.37\\
+2 & 0.002 & 2 & 11.93--11.94 & $+0.03$ & 0.44--0.46\\
+2 & 0.003 & 2 & 11.86--11.89 & $+0.05$, $+0.07$ & 0.50--0.52\\
+2 & 0.01 & 2 & 10.02--10.32 & $+0.84$, $+0.99$ & 0.90--0.96\\
+0.5 & 0.01 & 1 & 11.97 & $+0.02$ & 0.21\\
+1.2 & 0.003, 0.01 & 1, 1 & 11.95, 11.51 & $+0.02$, $+0.24$ & 0.35, 0.50\\
+4 & 0.003, 0.01 & 1, 1 & 9.99, 9.99 & $+1.00$, $+1.01$ & 0.96, 0.98\\\hline
+\end{tabular}\end{table}
+
+%% sources: master/theory/provenance/swirl_summary.txt (Table; runs/swirl_threshold, swirl_tumble), RESEARCH 2026-10-08 (swirl_tumble.txt tilts; swirl_response.txt
+%% stick-slip; swirl_validation; reversing swirl at 0.003 in runs/swirl_test).
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{fig_ejection}
+\caption{\textbf{Flow-induced ejection in a passive cavity.} Passive circle, $k=6$, constant imposed swirl $A$ and tumbling parameter $\lambda$. (a) Wall $+\half$ count
+(smoothed). (b) Tilt coherence of the wall layer. Ejection to 10 occurs only when the flow is strong enough, and aligning enough, to impose a common tilt.}\label{fig:s_swirl}
+\end{figure}
+
+% ============================================================================================
+\section{Continuum models reproduce flow-induced ejection}\label{si:continuum}
+In the main text, we argue that flow-induced ejection and the tilt law are generic to flow-aligning nematics rather than particular to MPCD. Here, we test this with a passive
+Q-tensor model under the measured flow, an active Q-tensor model with Stokes backflow, and a flat-wall theory.
+
+\subsection{A passive Q-tensor model under the measured flow ejects without fitting}
+We solve two-dimensional Beris--Edwards dynamics for $Q=S(\mathbf{nn}-\mathbb I/2)$ in the anchored disk,
+\begin{equation}
+\partial_tQ+\mathbf v\cdot\nabla Q=\lambda_c\mathbf E+(\boldsymbol\Omega Q-Q\boldsymbol\Omega)+\Gamma\mathbf H,\qquad \mathbf H=L_Q\nabla^2Q+A_LQ-C_L\,\mathrm{tr}(Q^2)\,Q,
+\end{equation}
+where $\mathbf E$ and $\boldsymbol\Omega$ are the strain-rate and vorticity tensors, $\lambda_c$ the flow-alignment parameter of the model, $\Gamma$ the rotational mobility, $\mathbf H$ the
+molecular field, $L_Q$ the single elastic constant and $A_L$, $C_L$ the Landau coefficients. We use units $L_Q=A_L=\Gamma=1$ (core size about one cell), equilibrium order
+$S_\mathrm{eq}=0.876$ as in MPCD, grid spacing 0.5, $R=31.83$ and $k=6$; the anchoring $\theta=k\phi$ is held on a ghost ring $r\geq R$. In simple shear of rate $\dot\gamma$, the director obeys
+$\dot\theta=-\dot\gamma/2+(\lambda_c/2S)\dot\gamma\cos2\theta$, such that $\lambda_c=\lambda S_\mathrm{eq}$ gives the MPCD Leslie angle $\theta_L$, $\cos2\theta_L=1/\lambda$. The flow is
+imposed (no backflow), $v_\phi(r)=v_\mathrm{max}h(r)$, with $h$ the azimuthal profile measured in a passive MPCD swirl run (normalized to a maximum of 1, so $v_\mathrm{max}$ is the peak speed). Runs
+start from the passive ring of 12, relaxed without flow.
+
+Without any fitting, the model reproduces the passive MPCD results (Fig.~\ref{fig:s_qtensor}). Above a flow threshold, the ring ejects two defects (wall 10, bulk $+1$); below
+it, the tilt coherence rises gradually (0.07 to 0.56) and jumps to 1.00 at ejection, as in MPCD (0.2--0.5, then 0.9--0.96); $\lambda=1.2$ ejects only at the strongest flow
+and $\lambda=0.5$ never. After ejection, the tilt is 65--67$^\circ$ at $\lambda=2$ over a sevenfold range of $v_\mathrm{max}$, 78--79$^\circ$ at $\lambda=4$ and 46$^\circ$ at $\lambda=1.2$,
+and the bulk director sits at the Leslie angle (29.1, 36.7, 16.5$^\circ$ against 30, 37.8, 16.8$^\circ$). Changing only the flow profile isolates the role of the no-slip shear.
+Shear confined to the band next to the wall (rigid rotation inside) gives the same tilt (67.7 against $66.7^\circ$ at $\lambda=2$; 79 against $78^\circ$ at $\lambda=4$).
+Removing the shear in that band (rigid rotation there, i.e.\ a slipping wall) gives 96--101$^\circ$ and a higher ejection threshold. Thus, the angle is set by the shear next to
+the wall.
+
+\subsection{An active Q-tensor model with backflow overcharges spontaneously}
+We solve the same Q dynamics with the flow obtained from Stokes' equation with no slip, $\eta\nabla^4\Psi=\partial_xf_y-\partial_yf_x$, $\mathbf v=(\partial_y\Psi,-\partial_x\Psi)$,
+$\mathbf f=\nabla\!\cdot\boldsymbol\sigma$, $\boldsymbol\sigma=-\zeta Q-\lambda_c\mathbf H+(Q\mathbf H-\mathbf HQ)$ (extensile for $\zeta>0$, backflow included), with $\Psi$ the stream function, $\mathbf f$ the force density, $\boldsymbol\sigma$ the active and elastic stress and the viscosity $\eta=1$
+(rotational viscosity $\gamma_1=2S^2/\Gamma=1.53$, $K=2L_QS^2=1.535$, active length $\sqrt{K/\zeta}$). As a validation, a uniform azimuthal force density $f$ in the disk gives the analytic
+$v_\phi=fr(R-r)/3\eta$. No flow is imposed.
+
+\runin{Disk.} For $k=6$, started from the passive ring of 12, a single vortex forms at $\zeta=0.1$ (circulation $\langle v_\phi\rangle/v_\mathrm{rms}=0.92$), but the ring keeps 12
+(tilt coherence 0.47). At $\zeta=0.3$ and 1.0, the vortex ejects two defects (wall 10, bulk $+1$) and the layer tilts coherently by 61.7--62.1$^\circ$ at $\lambda=2$,
+independent of the activity; 76.5$^\circ$ at $\lambda=4$ and 37.1$^\circ$ at $\lambda=1.2$. The chain activity $\to$ vortex $\to$ ejection $\to$ $2k-2$ wall defects and a bulk
+$+1$ $\to$ flow-aligned tilt therefore appears in a continuum active nematic, not only in MPCD.
+
+\runin{Ellipses.} In ellipses of the circle's area with arclength-uniform anchoring ($k=6$, $\lambda=2$), the cavity is circle-like for
+$\varepsilon\leq1.2$ (10 wall defects, bulk $+1$); above $\varepsilon\approx1.4$--1.6, the single vortex breaks into two, the tilt coherence drops to $\approx0.5$ and the wall
+loses defects. With activity only in a 4-cell band at the wall, an aspect-2 ellipse keeps a single vortex and 10.7 wall defects, as in MPCD: the elongation instability is a
+bulk-activity effect.
+
+\subsection{A flat-wall theory derives the tilt lock and the tilt law}
+The local limit of the cavity is a wall at $y=0$ in simple shear $v_x=\dot\gamma y$ (shear rate $\dot\gamma$, no slip), periodic along the wall with one site spacing $\ell_s$, with anchoring
+$\theta(x,0)=\pi/2+q_wx$, where $q_w=d\theta_w/ds=\pi/\ell_s$ is the winding rate of the anchoring, screened by one $+\half$ defect per period at depth $d$. With $\theta$ the director angle from the wall and one Frank
+constant $K$, Ericksen--Leslie theory gives
+\begin{equation}
+\gamma_1(\partial_t+\mathbf v\cdot\nabla)\theta=K\nabla^2\theta+\gamma_1\frac{\dot\gamma}2(\lambda\cos2\theta-1).
+\end{equation}
+Three results follow. (i) \emph{The layer is a zero mode.} If $\theta_0(x,y)$ is a static solution with the defect at $x=0$, so is $\theta_0(x-D,y)+q_wD$, with the same
+anchoring and energy. Sliding the defect by a distance $D$ rotates the far field by $q_wD$ and the defect by $2q_wD$: this is the tilt lock (Sec.~\ref{si:lock}), now derived.
+(ii) \emph{Leading order.} Beyond the screening length $\ell_s/2\pi$, the texture is uniform along the wall and the only stable state is the Leslie angle. If the near-wall region
+passes on no torque, the layer slides along its zero mode until the far field is aligned,
+\begin{equation}\tau_\infty=2\theta_L=\arccos(1/\lambda),\label{eq:s_tilt}\end{equation}
+independent of $\dot\gamma$, $K$, $\gamma_1$ and of the hydrodynamic susceptibility (in MPCD, $\gamma_1\to\chi\gamma_1$ multiplies both terms of the rotation, so the aligned angle is
+unchanged); only the ratio of strain to vorticity enters, and the no-slip wall fixes it. (iii) \emph{Alignment length.} Linearizing about $\theta_L$ gives the alignment length
+$\ell_E=\sqrt{K/(\chi\gamma_1\dot\gamma\sqrt{\lambda^2-1})}$, over which a distortion of the aligned director relaxes; in MPCD ($K=44\,\kT$, $\chi=0.5$, $\gamma_1\approx60$, measured wall
+shear), $\ell_E=2.3$--4.4 cells, and wall cores sit at $d/\ell_E=0.3$--0.7.
+
+The natural ansatz that only the vorticity acts in the anchored band between wall and defects predicts an overtilt of $\approx14^\circ$ at $\lambda=2$ in MPCD, but it fails
+direct tests (the measured overtilt is 2--4$^\circ$); the overtilt is instead carried by the rotated neighborhood of each defect (Sec.~\ref{si:tilt}).
+Flat-wall Q-tensor simulations confirm results (i) and (ii) (Fig.~\ref{fig:s_flatwall}): the far field aligns at $\theta_L$ within $1^\circ$, the registry shift equals the tilt,
+and the tilt tends to $\arccos(1/\lambda)$ at weak shear (35 runs: $\lambda=1.1$--4, shear rates $\dot\gamma=0.001$--0.1, $\ell_s=10$--40). At stronger shear, the continuum
+tilt rises above $\arccos(1/\lambda)$, most at small $\lambda$.
+%% sources: theory report Sec. 5; T/shear_tilt/flatwall_scan.txt. l_E and d/l_E with chi and K 44: RESEARCH status block (22 Oct, item 2). Ansatz tests: DRAFT_CHANGES A8,
+%% RESEARCH 2026-10-2x (band lags in MPCD and continuum; overtilt 2-4 deg; spring ~6x too stiff incl. passive control).
+%% WITHDRAWN (SUPERSEDED #3): Eq. s_tiltcorr (boundary-layer ansatz) as a working correction; the 'ratio 0.97, correlation 0.98' fit; MPCD d/l_E 0.5-1.2.
+%% sources: theory report Sec. 5 (passive model, active model, flat-wall theory) and Sec. 6 (continuum ellipses, band-only activity); shear_tilt.py, active_bf.py headers
+%% (equations, parameters, validation); shear_tilt/zeta_scan_summary.txt (activity regimes).
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{shear_tilt}
+\caption{\textbf{The no-slip shear next to the wall sets the tilt.} Q-tensor model with the measured no-slip flow, $v_\phi(r)=v_\mathrm{max}h(r)$ ($h$ the measured profile of a passive
+MPCD swirl run, maximum 1; model units). (a) Tilt after ejection against $\lambda$: model, MPCD passive swirl, and $\arccos(1/\lambda)$. (b) $\lambda=2$: tilt coherence and wall
+count against $v_\mathrm{max}$; the ring ejects two defects between $v_\mathrm{max}=0.2$ and 0.3. (c) Tilt at $v_\mathrm{max}=1$ for $\lambda=2$ and 4 with three flow profiles: measured; rigid rotation inside
+$r<R-6$ (all shear in the wall band); and rigid rotation of the wall band (no shear next to the wall).}\label{fig:s_qtensor}
+\end{figure}
+\begin{figure}[!htbp]
+\includegraphics[width=0.6\textwidth]{fig_flatwall}
+\caption{\textbf{A flat no-slip wall tilts its screening defects to $\arccos(1/\lambda)$ at weak shear.} Flat no-slip wall in simple shear (Q-tensor, model units): tilt of the
+screening $+\half$ defect against $\lambda$ for several shear rates $\dot\gamma$ ($\ell_s=20$); dashed: $\arccos(1/\lambda)$, the weak-shear limit, Eq.~\eqref{eq:s_tilt}.}\label{fig:s_flatwall}
+%% regenerated in figs/v3/si/fig_flatwall.pdf without the withdrawn panel (b) (tilt vs the Eq. s_tiltcorr term).
+\end{figure}
+
+% ============================================================================================
+\section{Flow alignment sets the tilt of sparse layers, and crowding lowers it}\label{si:tilt}
+In the main text, we show that the wall layer tilts by $\arccos(1/\lambda)$ and that crowded layers tilt less. Here, we examine the mechanism behind the flow-aligned tilt in
+MPCD, its dependence on $\lambda$ and cavity size, and the crowding drop.
+
+\subsection{Sparse layers take the flow-aligned tilt}
+\runin{Mechanism.} MPCD rotates each particle by Jeffery's equation with tumbling parameter $\lambda$, scaled by $\chi$, so the flat-wall argument (Sec.~\ref{si:continuum})
+applies directly: in simple shear, the aligned angle does not depend on $\chi$. Indeed, in passive circles under an imposed vortex, the director at the defects' depth is rotated
+by 26--33$^\circ$ (Leslie angle $\theta_L=30^\circ$ at $\lambda=2$), and the tilt equals twice that rotation (65.5 against 63.7$^\circ$, 61.6 against 61.0$^\circ$).
+
+\runin{Curved streamlines under-rotate the director.} Behind the layer, the ring-averaged director of active circles lies below $\theta_L$, by an amount that grows
+with depth and falls with the cavity size. This deficit is an effect of $\chi=0.5$ on curved streamlines. Without elasticity, the aligned angle from the streamline obeys
+$\cos2\vartheta_J=[1+(1/\chi-1)(1-\Lambda)]/\lambda$, with $\Lambda$ the ratio of rotation to strain ($\Lambda=1$ in simple shear): for $\chi=1$, $\vartheta_J=\theta_L$ on
+any streamline, whereas for $\chi=0.5$ the director is under-rotated wherever the flow rotates more than it strains. With elasticity and the advection of the director
+pattern included, and solved in the annulus behind the layer with the measured flow and the measured director at 8 cells depth (nothing fitted), this reproduces the
+ring-averaged director profiles of 979 circles within 1--$3^\circ$, including their size dependence; MPCD circles at $\chi=1$ keep the director at 27--$29.5^\circ$ to 6 cells depth.
+%% sources: T/curvature/curvature_theory.md (correction 2026-11-23), annulus_b2.py/.txt, chi_test.py/.txt; RESEARCH 2026-11-23 13:04.
+
+\runin{Across the tumbling parameter.} In active circles (area 2500, $\zeta=0.07$, no imposed flow; Fig.~\ref{fig:s_tiltlaw}) with $\lambda\geq2$, the overcharged state holds
+exactly (wall $2k-2$, bulk $+1$, tilt coherence 0.96--0.99, the circulation never reverses) and the tilt follows $\arccos(1/\lambda)$ within $3^\circ$: 63.0, 71.7, 74.8 and
+$77.9^\circ$ at $\lambda=2$, 3, 4, 6 against 60.0, 70.5, 75.5, $80.4^\circ$ ($k=6$, 3 seeds); 71.6 and $78.1^\circ$ at $\lambda=3$ and 6 for $k=4$; 69.8 and $77.5^\circ$ for
+$k=8$ (2 seeds each). Below $\lambda\approx2$, occupancy and coherence fall gradually, but a partial common tilt remains: at $k=6$, $\lambda=1.5$ gives 8.9 wall defects (bulk
+$+1.6$, coherence 0.75), $\lambda=1.2$ gives 8.2 ($+1.9$, 0.61) and the tumbling $\lambda=0.8$ gives 7.5 ($+2.3$, 0.42, reversing circulation); $k=4$ and 8 behave alike at
+$\lambda=1.5$. In coherent frames
+($C>0.9$), the tilt moves toward $\arccos(1/\lambda)$: $53.1^\circ$ at $\lambda=1.5$ (against $48.2^\circ$) and $47.1^\circ$ at $\lambda=1.2$ (against $33.6^\circ$) for $k=6$,
+and $59.6^\circ$ at $\lambda=1.5$ for $k=4$. However, such frames are rare (30\% and 8\% of frames at $k=6$), so this is suggestive rather than a test. The mean $|\tau|$ over all frames
+[Fig.~\ref{fig:s_tiltlaw}(a)] stays at 58--$67^\circ$ below $\lambda=2$ because it mixes incoherent frames with tilts of both signs. With the measured $\la(\lambda)$, these
+circles sit at $R/\la=1.05$--1.25 for $\lambda\leq2$, inside the window, so the change is not an effective-size artifact.
+%% sources: T/energetics/tiltlaw_coherent.txt (coherent-frame tilts, frac |tau| < 15: 0.046-0.102 for k 6/8 at lambda < 2), robust/robust_sets.txt; runs/lamscan_aL/la_lambda.txt.
+%% Fine-output depleting-escape rates 0.03/0.21/0.39 (lowlam_fine, old chain) dropped: not rechecked with the validated tracker.
+
+\runin{The threshold depends on size.} In circles with $R_\mathrm{eq}=0.5$--$2\,\la$ ($k=6$, 5 seeds, $\lambda=1.5$--3), small cavities under-eject: the ring stays
+close to the passive 12 because the flow cannot impose a common tilt (at $R_\mathrm{eq}=0.5\,\la$, 11.9, 11.6 and 11.3 wall defects with coherence 0.35, 0.41 and 0.52 at
+$\lambda=1.5$, 1.75 and 2), and stronger alignment rescues them ($R_\mathrm{eq}=0.5\,\la$ needs $\lambda=3$: 10.0 wall defects, bulk $+0.97$, coherence 0.90). Large cavities
+over-eject: they stay coherent but lose wall defects at low $\lambda$ ($R_\mathrm{eq}=1.5\,\la$, $\lambda=1.5$: 8.8, bulk $+1.62$, coherence 0.86), consistent with the jet
+route of Sec.~\ref{si:escape} ($\cos\tau=1/\lambda$ points more of each jet inward) and their stronger flow. The overcharged state thus lives in a window in $(\lambda,R/\la)$,
+with its lower edge set by coherence and its upper edge by the leak.
+
+\runin{Residuals.} The residual of the tilt against $\arccos(1/\lambda)$ falls from $+3.0^\circ$ at $\lambda=2$ through $+1.2$ and $-0.7$ to $-2.5^\circ$ at
+$\lambda=6$ ($k=6$): the layer overtilts at $\lambda=2$ and undertilts at $\lambda=6$. Order-dependent alignment can shift $2\theta_L$ from $\arccos(1/\lambda)$ by up to $\pm3^\circ$, but the trend of
+the residual with $\lambda$ remains unexplained.
+
+\subsection{Crowded layers tilt less}
+\runin{Observation.} Across the circle sweep ($\lambda=2$; Fig.~\ref{fig:s_crowdobs}), the coherent-layer tilt falls from $64.6^\circ$ at wall density
+$\rho=2k/P=k/\pi R\approx0.04$ to $44.2^\circ$ at 0.14, and it collapses on the wall-defect spacing $\ell_s=2\pi R/(2k-2)$ ($1.7^\circ$ rms against a raw $7^\circ$): it is
+$\approx64^\circ$ for $\ell_s\gtrsim20$ cells, $60^\circ$ at $\ell_s\approx15$ and $\approx42^\circ$ at 7. The fall is continuous and saturating, without a threshold
+($\tau\approx65.0^\circ-93^\circ e^{-\ell_s/\ell_0}$ with $\ell_0\approx5$ cells, $2.1^\circ$ rms over 496 circles). Ellipses and ovals show the same fall in their local tilt,
+and passive layers under an imposed vortex fall as steeply ($69\to54^\circ$ between $\ell_s=20$ and 7.7), so activity is not needed. $\arccos(1/\lambda)$ is therefore the
+limit reached by sparse layers. The drop vanishes at large $\lambda$: sparse ($k=6$) and crowded ($k=14$) coherent-layer tilts in circles of area 2500 are $62.5/47.6^\circ$
+($\lambda=2$), $71.9/65.7^\circ$ (3), $74.9/71.2^\circ$ (4) and $78.0/77.4^\circ$ (6), with the full layer and bulk $+1$ throughout.
+%% sources: T/tiltcrowd/crowd_onset.txt (fit, bins), tiltlaw/robust sets for the lambda pairs; theory report Sec. 5.1.
+
+\runin{What the crowding drop is not.} The drop is not a measurement effect (the tracker angle is checked on seeded and real frames, and the drop survives in
+fully coherent frames), not a weaker mean shear (band shear and circulation do not depend on $k$ at fixed $R$), not weak anchoring (the wall-cell director deviates by only
+2.4--5$^\circ$ between defects at every spacing), not thermal noise (at twice the MPCD density, the crowded tilt of coherent frames is unchanged, $50.4^\circ$), and neither
+cell-scale pinning (Sec.~\ref{si:lock}) nor a static elastic preference: in one-constant elasticity, the collective tilt is a zero mode at every spacing.
+
+\runin{The hydrodynamic susceptibility matters.} At matched $R/\la$ and $k$, circles with $\chi=1$ hold the same state (wall $2k-2$, bulk $+1$ for
+$R/\la\leq1.43$, coherent in every frame), but their drop is 3--4 times smaller: at $R/\la=1.43$, the tilt goes from 63.2 to $61.2^\circ$ for $k=4$ to 10 at $\chi=1$
+($2.0^\circ$), against 64.8 to $57.5^\circ$ at $\chi=0.5$ ($7.3^\circ$), although the $\chi=1$ spacings are smaller in cells (down to 7.5); hence, the drop is not set by the
+lattice. The sparse overtilt survives at $\chi=1$ (63--$65^\circ$ at $R/\la=1.0$--1.43). Within $\chi=0.5$, crowded cores sit closer to the wall (median depth $1.7\to1.2$
+cells active, $1.9\to1.3$ passive, from sparse to crowded); the tilt orders empirically with the core depth and the wall shear, but this ordering does not collapse the tilts
+across $\chi$.
+%% sources: T/chi1/chi1_compare.txt (matched R/l_a, 40 runs); T/Uscan/chiscan_tilt.txt (slopes 46.9 vs 5.1); T/provenance/dsqrts_exit.txt, shear_scan_dsqrts.txt.
+%% WITHDRAWN (SUPERSEDED #5): the drop 'ordered by d/l_E' as a mechanism.
+
+\runin{Current picture: two references for the tilt.} The tilt of a $+\half$ defect is twice the angle of the director just outside its core (the background
+phase at 1--2 cells reproduces the tilt within 0--$2^\circ$ at every $k$ and both $\chi$). A passive test separates what sets that surrounding director: an imposed vortex
+whose shear is confined to the outer 3 cells (``thin''), the outer 7 cells (``medium''), or spread over the disk, torque-matched ($R=31.83$, $\lambda=2$, $k=4$--16). First,
+\emph{sparse layers follow the near-wall shear}: with shear only in the outer 3 cells and a director behind the layer far below $\theta_L$, the sparse tilt is
+$61.3^\circ\approx2\theta_L$ ($k=4$), and their overtilt grows with how deep the shear reaches (61.3, 70.2 and $77.3^\circ$ for thin, medium and disk), not with its strength.
+Second, \emph{crowded layers lock to twice the field behind the layer}, whatever sets it: in the thin runs, the crowded tilts fall to 30--$39^\circ$ ($k=8$--16), following twice
+the director 2.5 cells from the wall (25--$31^\circ$), which here is not flow-aligned at all. In active circles at $\chi=0.5$, that field is the under-rotated director of
+curved streamlines (above), and the crowded tilt approaches twice it ($k=20$: gap $\approx1^\circ$); at $\chi=1$, where the field stays near $\theta_L$, the drop is small.
+The crowding drop is thus the crossover between the two references, as the defect's own near field ($\approx d+\ell_s/2\pi$, with $d$ the core depth) shrinks behind the edge
+of the shear layer. \emph{Hypothesis:} the sparse overtilt is carried by the rotated neighborhood of each core, which vorticity rotates further than the aligning torque (order of
+magnitude 4--$9^\circ$). The continuum reproduces a drop of 7.7--$10.7^\circ$ at activities $\zeta=3$--8 but is not a quantitative model of the crowding.
+%% sources: T/chi1/test1_surroundings.txt (identity check), band_windows.txt, fig_band_profiles_k.txt (RESEARCH 2026-11-24 11:59-12:10); T/swirl_thin/test2.txt (Test 2, 26 runs + A03);
+%% overtilt hypothesis: swirl_thin/fig_overtilt_diagram.py (RESEARCH 2026-11-26 00:34); T/shear_tilt/zeta_scan_summary.txt; T/Uscan/ktest_escape.txt.
+%% Caveats (test2.txt): crowded thin layers often incoherent (coherent fraction 0.06-0.48 at k 10-16); 2 seeds.
+%% WITHDRAWN: 'A torque balance on the registry' (elastic pull, K1/K3 0.55/1.82), 'MPCD and continuum regimes' bracketing d/l_E 0.5-1.2 and 'needs no turbulence'.
+%% (si_v3.tex labels: sparse 'supported', crowded 'supported', near-field overtilt 'Hypothesis'.)
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{fig_tiltlaw}
+\caption{\textbf{Flow-aligning active circles tilt their wall layer by $\arccos(1/\lambda)$.} Active MPCD circles across the tumbling parameter (area 2500, $\zeta=0.07$, no imposed
+flow; $k=6$: 3 seeds, $k=4$, 8: 2 seeds; second half of each run). (a) Mean wall-defect tilt $|\tau|$ against $\lambda$: over all frames (open, dashed) and over coherent frames,
+$C>0.9$ (filled; shown where $\geq5\%$ of frames are coherent); line: $\arccos(1/\lambda)$. (b) Wall $+\half$ count minus $2k-2$. (c) Tilt coherence $C$. Below $\lambda=2$, a partial
+common tilt remains and the coherent-frame tilt approaches $\arccos(1/\lambda)$, while the all-frame mean mixes incoherent frames of both signs.}\label{fig:s_tiltlaw}
+%% figs/v3/si/fig_tiltlaw.pdf (coherent-frame tilt from T/energetics/tiltlaw_coherent.npy; that script uses all frames, tiltlaw.py the second half: <= 2 deg difference).
+\end{figure}
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{fig_tiltcrowd_obs}
+\caption{\textbf{Crowded layers tilt less, with or without activity.} Tilt of the coherent wall layer (frames with $C>0.9$) against the wall-defect spacing $\ell_s$. (a) Active circles,
+$\lambda=2$, $k=2$--10, $0.8\le R/\la\le2.2$, 10 seeds. (b) Elongated cavities: local tilt of locally coherent triplets against the local site spacing (10 seeds). (c) Passive
+layers under an imposed vortex (two amplitudes) and active layers at $R=1.43\,\la$.}\label{fig:s_crowdobs}
+\end{figure}
+
+% ============================================================================================
+\section{The bulk drives the flow and the wall layer brakes it}\label{si:hydro}
+In the main text, we argue that the wall layer acts as an effective boundary whose flow-aligned closed streamlines enclose exactly $+1$. Here, we identify where the flow comes
+from, how the layer converts the anchoring into an effective boundary, and the topological form of the selection.
+%% 'Sign convention' paragraph of si.tex deleted: duplicate of Sec. si:observables (Defect detection).
+
+\runin{The bulk drives, the layer brakes.} From the measured director and order parameter, we build $Q=S(\mathbf{nn}-\mathbb I/2)$ and the active force density
+$\mathbf f=-\nabla\!\cdot Q$, averaged over each flow-output interval (50\,t.u.; 40 intervals from the last 80\% of each run), split it into a wall band (within 4 cells of the wall)
+and the bulk, and solve two-dimensional Stokes flow with no-slip walls for each part (Fig.~\ref{fig:s_stokes}). The predicted flow is compared cell by cell with the measured
+interval-averaged flow (first cell at the wall excluded); the unknown factor $\zeta_\mathrm{eff}/\eta$ (effective activity over viscosity) is one positive coefficient per run, fitted to the full force. This explains
+48--72\% of the variance of the measured flow; the bulk part alone explains 47--73\%, and it reproduces the two-vortex component in ellipses (correlation 0.87--0.91). In contrast,
+the wall band opposes the circulation: the wall $+\half$ defects have their tails downstream and their heads pointing into the bulk and upstream.
+
+\runin{The layer as an effective boundary.} Seen from the bulk, the layer of $2k-2$ defects converts the $k$-fold anchoring into an effectively planar winding-1 boundary,
+$\theta=\phi+c_0$ with a constant offset $c_0$ (Fig.~\ref{fig:s_effbc}). This holds exactly in the one-constant limit, and to within 0.1\,rad from a quarter of the site spacing inside the defect ring, since the
+site pattern decays as $e^{-2\pi\delta/\ell_s}$ or faster with the distance $\delta$ from the ring ($\ell_s$ the site spacing). A layer tilt $\tau$ turns this boundary into a spiral, $c_0=90^\circ+\tau/2$, whose
+extensile stress drives the circulation that tilts the layer---a feedback through the elastic field rather than through forces at the wall. Its linear stability, with calibrated
+parameters and one assumed core size, gives the onset of tilt and circulation at $R/\la\approx0.4$--0.6, where it is measured (Sec.~\ref{si:circles}). The bulk $+1$ is the charge
+enclosed by a winding-1 boundary. However, in the active cavity the bulk spiral is not elastic: flow alignment rotates the director in the wall layer by about the Leslie angle and
+erases the elastic spiral deeper in the bulk (74--87$^\circ$ measured against $122^\circ$ for the elastic spiral; the interior, with continual pair creation, has no coherent spiral:
+spiral order $|\langle S\,e^{2i(\theta-\phi)}\rangle|\leq0.2$ for $r<0.6R$, Sec.~\ref{si:continuum}, at normal local order), and the azimuthal drive is confined to an annulus $r/R\approx0.6$--0.9 just inside the layer.
+
+\runin{Topological form of the selection.} The count $2k-2$ has a compact form. On any closed streamline along which the director keeps an angle to the local tangent that never
+passes through $90^\circ$ (flow alignment is enough; the angle need not be uniform), the winding of the director along the loop equals the turning number of the loop, $+1$. The
+region inside such a loop therefore holds net charge exactly $+1$, for any $k$ and any shape, and the layer outside must carry $k-1$, i.e.\ $2k-2$ wall $+\half$ defects (for $-k$,
+$2|k|+2$ wall $-\half$ defects; Sec.~\ref{si:mirror}). Open streamlines, as in channels, impose no such constraint. We test this directly on 4169 runs (all circles and shapes;
+director every 100\,t.u., second half), on loops 3 and 5 cells inside the wall. The winding along the loop equals the enclosed charge in 92--99\% of frames (83\% for loops 3 cells
+inside large circles; misses are defects on or next to the loop). Loops that are aligned all around (director angle $|\vartheta|<75^\circ$ from the tangent) enclose exactly $+1$ in 96.6\% of frames in
+the circles of the window and in 89--100\% of aligned frames in every elongated class (3 cells inside the wall), against 5--40\% for loops that are not aligned. Aligned loops are
+common in circles (75\% of frames) and rare in elongated cavities (at most 11\% at aspect $\geq1.4$; Cassini ovals 0--21\% up to $\beta_C=2$, aspect ratio 1.29), in large circles ($R>2.2\,\la$: 18\%) and
+in small ones ($R<0.8\,\la$: 28\%). The mean enclosed charge rises as aligned loops are lost ($+2.7$ in aspect-2 ellipses, $+3.1$ in large circles) and falls below 1 in small circles
+($+0.42$). Thus, the bulk holds exactly $+1$ when a flow-aligned closed loop exists, and the excess bulk charge of elongated and large cavities appears with its loss; the statement
+is exact, and the physics is how often flow alignment closes around a loop.
+%% source: T/curvature/loop_winding.py, loop_winding_summary.py -> loop_winding.txt (4169 runs, y 3 and 5); RESEARCH 2026-11-23 14:44, 14:59.
+
+%% sources: theory report Sec. 4 (dirstokes, effective boundary, refinements); master/theory/dirstokes, effbc, defectmodel, langevin.
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{dirstokes}
+\caption{\textbf{The measured director field predicts the flow.} Director-field Stokes model. (a) Mean azimuthal speed $\langle v_\phi\rangle$ over the cavity against the prediction of
+the full active force times the fitted coefficient; one point per 50-t.u.\ interval; circles $k=2$, 6, 10 and ellipses $\varepsilon=1.2$, 1.5, 2.0 ($k=6$). (b) Two-vortex part in
+ellipses $\varepsilon=1.5$ and 2.0: the mean rotation of the left and right halves about their own centers, $(\text{left}-\text{right})/2$, predicted from the bulk force alone (red)
+or the wall-band force alone (gray) with the same coefficient; solid line: equality, dotted: equal and opposite. (c) An interval of the $\varepsilon=1.5$ ellipse with two vortices:
+measured (black) and predicted (full force, red) streamlines.}\label{fig:s_stokes}
+\end{figure}
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{effective_bc}
+\caption{\textbf{Seen from the bulk, the wall layer is a planar winding-1 boundary.} Exact one-constant director of a ring of $N=2k-2$ wall $+\half$ defects plus a bulk $+1$. On a
+circle a distance $\delta$ inside the ring, the director angle relative to the azimuth, $\theta-\phi$, is a constant offset $c_0$ plus a modulation with the period of the sites.
+(a) Root-mean-square of the modulation against $\delta$ in units of the site spacing $\ell_s$; it fades as $e^{-2\pi\delta/\ell_s}$ (dashed) or faster. (b) The offset $c_0$ for $k=6$ and
+several layer tilts: $90^\circ$ (planar) without tilt, $c_0=90^\circ+\tau/2$ with tilt.}\label{fig:s_effbc}
+\end{figure}
+
+% ============================================================================================
+\section{Elongated cavities lose the coherent vortex and leak wall defects}\label{si:shapes}
+In the main text, we show that elongated cavities release more charge into the bulk than circles. Here, we describe the shape sweep, the single transition set by the aspect
+ratio, how the layer is lost, and why crowding and a coherent wall flow protect it.
+
+\runin{Shape sweep.} We perform 2250 active runs (10 seeds) in circles, ellipses ($\varepsilon=1.2$--2.5, arclength-uniform anchoring) and Cassini ovals (aspect 1.12--2.46,
+polar-angle arclength anchoring), at equivalent radii $R_\mathrm{eq}=1$, 1.5 and $2\,\la$ and wall densities $\rho=2k/P=0.04$--0.14, for $10^4$\,t.u.\ each. Every quantity
+below agrees between the first 3 seeds and all 10 within the seed scatter; all figures use the 10 seeds. The mirror sweep (Sec.~\ref{si:mirror}) repeats it
+with $k\to-k$.
+%% sources: T/shapes/shape_runs.csv (10 seeds), T/compare_3v10.txt (3 vs 10 seeds).
+
+\runin{One transition, set by the aspect ratio.} Tilt coherence, circulation and the single-vortex state collapse together at aspect 1.25--1.37, for ellipses and Cassini ovals
+alike and at every size (Fig.~\ref{fig:s_phase}). Below it, the cavity is circle-like: at most 0.17 vacancies, bulk charge 0.7--0.9 (from the 4-cell band, which undercounts
+slightly), coherence 0.91--0.94 and one vortex. Above it, the tilt coherence is 0.46--0.49, the two halves along the long axis counter-rotate 32--84\% of the time, and the layer has
+0.9, 2.7 and 4.4 vacancies at $R_\mathrm{eq}=1$, 1.5 and $2\,\la$ (bulk charge 1.05, 1.8, 2.5; separate medians). The common tilt survives locally; what fails is the occupancy of the
+layer and the coherence of the flow. Crucially, a coherent flow alone restores the circle structure in a passive ellipse: under an imposed vortex, a passive $\varepsilon=1.5$ ellipse
+goes from 12 to 10 wall defects with bulk $+1$ and a coherent tilt (0.62--0.77), so curvature does not prevent a $2k-2$ layer (Sec.~\ref{si:swirl}); at $\varepsilon=2$, the ejection
+is partial (10--11).
+%% sources: T/shapes/phase_shapes.txt; shape_runs.csv (10 s: Q_b 0.71-0.89 below; 0.46-0.49, 0.91/2.69/4.36, 1.05/1.77/2.47 above). The local lock concentration 0.91-0.97 is dropped (aliasing).
+
+\runin{How the layer is lost.} Four observations, from the validated tracker unless labeled, describe the loss (Fig.~\ref{fig:s_mech}).
+(i) \emph{The loss is escape-driven.} Per wall defect and 20\,t.u., the escape probability at aspect $\geq1.4$ is 0.158, 0.099, 0.037, 0.013 and 0.0090 at $\rho=0.04$, 0.06, 0.09,
+0.12 and 0.14, against 0.0023--0.0050 in circles and 0.0040--0.029 at aspect 1.1--1.3: escapes are 4--30 times more frequent in elongated cavities, most at low density. Coherence
+switches the leak on: at aspect $\geq1.1$, runs with a coherent layer ($C>0.85$) leak 4--10 times less than incoherent runs at the same density ($3.3\times10^{-2}$ against
+$1.6\times10^{-1}$ at $\rho=0.04$; $7.9\times10^{-4}$ against $8.2\times10^{-3}$ at 0.14). At the onset (aspect 1.2), escapes start at the tips (0.012 against 0.004 on the flanks
+per 20\,t.u.); from aspect 1.4, every region leaks alike (sparse walls: tip 0.145, middle 0.163, flank 0.175).
+(ii) \emph{Refill is not starved.} Per bulk $+\half$ defect and 20\,t.u., entries into the wall layer are 0.055--0.124 in elongated cavities against 0.006--0.019 in circles, and
+fall only $\approx2\times$ from sparse to crowded walls, while the escapes fall $\approx18\times$. As hazards (events per defect per unit time) at aspect $\geq1.4$, escapes are 11.6, 6.3, 2.1, 0.69 and 0.44 and
+entries 2.9--4.8 per $10^3$\,t.u.\ from $\rho=0.04$ to 0.14.
+(iii) \emph{The excess charge is free $+\half$ defects.} Only 1--6\% of bulk $+\half$ defects have a $-\half$ within 4 cells, and the unpaired $+\half$ defects are spread nearly
+uniformly along the long axis (mean $|x|/a_\mathrm{maj}=0.37$--0.47, with $x$ the position along the long axis and $a_\mathrm{maj}$ the semi-major axis; uniform 0.42). Elongated cavities have fewer bulk $-\half$ defects (0.1, 0.9, 2.4 against 0.4, 1.9, 3.9 at $R_\mathrm{eq}=1$,
+1.5, $2\,\la$), indicating less pair creation in their bulk.
+(iv) \emph{There is no cascade} (nearest-neighbor tracker; not rechecked). A second escape right after the first is slightly less likely than chance (0.85--0.95 at 10--60\,t.u.),
+there is no excess at neighboring sites (1.04--1.09), and a tip escape does not raise escapes elsewhere. Consistently, the exit rate per wall defect falls as vacancies accumulate
+(Sec.~\ref{si:steady}).
+Uneven site spacing alone is ruled out: a circle with strongly modulated sites keeps its layer (Sec.~\ref{si:lock}).
+%% sources: T/compare_3v10.txt (escape by class and rho; coherence gating; clean exchange hazards, 10 s); T/crowd_protect/recheck/recheck4_summary.txt, recheck4.csv (refill, regions;
+%% aspect 1.2 tip/flank from recheck4.csv via audit_si.md l.579); kinetics_carriers_summary (paired 0.010-0.059, |x|/A 0.37-0.47); T/avalanche/avalanche.txt (cascade, NN chain);
+%% selfprop/restoring.txt (NN chain). DROPPED (A11, old chain): '3-7x more frequent', 'refill ratio 0.86-1.07', 'per-vacancy incorporation 0.5-0.6', vacancy-escape correlation 0.88/0.62,
+%% '21% explained by depth', 'tip wells 8% vs 25-35%'.
+
+\runin{Crowding suppresses escapes.} One might suppose that crowded walls leak more, since their defects are less tilted and so point more of their jet inward. Surprisingly, they
+leak far less. Flow at the wall cores (aspect-2 ellipses, $k=5$ and 14, $\rho\approx0.04$ and 0.12, flow and defects every 2\,t.u., 5 seeds each) reveals why. The mean inward flow
+at the core is not weaker in crowded walls (0.033 against 0.029 cells/t.u.; seed spread $<0.002$), although bursts are rarer ($\mathrm{Prob}(v_n>0.1)=0.09$ against 0.22, with $v_n$ the inward flow at the core). At matched depth, 1--2
+cells from the wall, where 73\% of the crowded frames sit, crowded cores receive as much inward flow or more (0.036 against 0.021) but barely follow it: the slope of the core's inward
+velocity on the inward flow at the core is 0.09 against 0.61 (per seed $0.093\pm0.002$ against $0.61\pm0.02$), and the fraction of frames that lead to an escape is 0.0045 against
+0.050, the full $11\times$ suppression. Deeper (2--4 cells), the slopes are similar and the suppression is small. Crowding therefore protects by a stronger hold, not a weaker drive.
+Part of the hold is elastic: the radial stiffness of one wall $+\half$ defect in the one-constant ring (images included, $K=44$) is set by its depth, $\kappa_r\propto1/d^2$ from the
+image attraction, and at the measured depths the crowded cores are 3.2 times stiffer (78 against 24.5\,$\kT$/cell$^2$; at equal depth, sparse and crowded rings agree). An overdamped
+core in a harmonic well responds to a push of duration $t_c$ as $1/(1+\kappa_r\mu t_c)$, so the response ratio can be at most the stiffness ratio, 3.2, against 6.8 measured: elasticity accounts for about half of
+the suppression in logarithm. The rest is open; we hypothesize that it stems from a lower defect mobility next to the no-slip wall. In the elastic energy of measured configurations,
+the cost of moving a resident 6 cells inward rises from 53 to 140\,$\kT$ and the restoring force at the wall from $-6$ to $-22\,\kT$/cell between $\rho=0.04$ and 0.14 ($K=44$).
+%% sources: T/coreflow/coreflow.txt, coreflow_response.txt (pre-registered 2026-10-28; noise checks noise_check.txt); talk assets/coreflow_talk.txt (per-seed slopes);
+%% T/crowd_protect/radial_stiffness.txt (depth-law offset 0.61 applied); T/crowd_protect/etsg_K44_summary.txt (E6, F0 by rho; escapers from the old chain, residents unaffected).
+%% RESEARCH 2026-11-23 and 2026-11-24 12:13 (SUPPORTED: stronger hold; elasticity ~half in log).
+
+\runin{Bulk activity breaks the coherent state.} With no imposed flow, switching activity off everywhere except a 4-cell band at the wall keeps the single coherent vortex, the coherent
+tilted layer and the full $2k-2$ wall even at aspect 2 (wall 10.6, coherence 0.85, no two-vortex intervals), where activity everywhere gives 7.1 and coherence 0.44. In contrast,
+activity only in the bulk breaks the coherence and empties the layer even in a circle (7.9, coherence 0.51). The continuum model agrees (band-only activity at aspect 2: single vortex,
+10.7 wall defects). Thus, near-wall activity sustains the coherent near-wall circulation that tilts and protects the layer, and the elongation instability is a bulk-activity effect.
+
+\runin{Imposed vortices in active ellipses.} A swirl applied inside a central disk ($A$ up to 0.1) does not repair active ellipses (wall 7.2--7.5 of 10 at $\varepsilon=1.5$, 7.3 at 2), because it barely
+reaches the wall: the tangential flow within 5 cells of the wall is only 0.09--0.17 of the rms speed, against $\approx0.5$ in active circles. Applied over the whole cavity
+($A=0.0005$--0.006, 2 seeds each), the force repairs the $\varepsilon=1.5$ ellipse once the near-wall flow reaches $\approx0.5$ of the rms speed, the value that re-screens
+active channels (wall 9.5 of 10 at $A=0.006$, coherence 0.92--0.94, bulk charge $+1.25$); at $\varepsilon=2$, it reaches the wall poorly and the wall rises only from 7.0--7.4
+to 7.5--7.8. The layer is thus restored where, and only where, a coherent flow of active-circle strength reaches the wall.
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{phase_shapes}
+\caption{\textbf{A single transition, set by the aspect ratio, ends the overcharged circle state.} Shape sweep: vacancies ($2k-2$ minus wall count), bulk charge, tilt coherence,
+probability of two vortices and circulation against the aspect ratio. Ellipses solid, ovals dashed, colors $R_\mathrm{eq}$; stars: circles. Medians over $k$, density and
+seeds.}\label{fig:s_phase}
+\end{figure}
+\begin{figure}[!htbp]
+\includegraphics[width=0.8\textwidth]{fig_shapes_mech}
+\caption{\textbf{Elongated, incoherent layers leak by escapes.} Mechanism tests in the shape sweep. (a) Escape probability of a wall $+\half$ defect per 20\,t.u.\ (deeper than 6 cells
+20\,t.u.\ later; validated tracker; mean over $k$ and 10 seeds) against aspect ratio (colors $R_\mathrm{eq}$; ellipses solid, ovals dashed). (b) Vacancies in 100-t.u.\ intervals binned
+by the tilt coherence of the layer at fixed $R_\mathrm{eq}$: elongated (filled) and circle-like (open).}\label{fig:s_mech}
+%% figs/v3/si/fig_shapes_mech.pdf: (a) from shape_esc2.csv (means: circles 0.011/0.004/0.001 at R_eq 1/1.5/2; aspect >= 1.4 0.054-0.077); old-chain cascade panel (c) dropped.
+\end{figure}
+
+\runin{The width sets the number of vortices.} The single vortex is lost at a fixed aspect ratio, not at a fixed length in units of the active length
+(Fig.~\ref{fig:s_vortex_collapse}): with the overall length $L_x$ and width $W_y$ taken from the walls, the tilt coherence falls through 0.7 at $L_x/W_y=1.27$--1.42 and the
+fraction of time with two vortices rises through 0.25 at 1.27--1.38, for ellipses and ovals at all three sizes (coefficient of variation 0.03--0.04), whereas in units of $\la$
+the same crossings spread systematically with size (CV 0.17--0.26). A confined vortex therefore takes about one width, and a second, counter-rotating one fits once the cavity
+is $\approx1.3$ widths long, reminiscent of the vortex row of a periodic channel, whose wavelength is 1--1.5 widths.
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{fig_vortex_collapse}
+\caption{\textbf{The aspect ratio, not the length in active lengths, sets the loss of the single vortex.} Shape sweep against three candidate variables: (a, d) aspect ratio $L_x/W_y$;
+(b, e) extra length $(L_x-W_y)/\la$; (c, f) length $L_x/\la$. Top: tilt coherence; bottom: fraction of time with two counter-rotating vortices. Medians over $k$, density and seeds
+(10 seeds); ellipses (circles, solid) and Cassini ovals (squares, dashed), three sizes (color). Panel titles give the range of the crossings (dotted lines) and their coefficient
+of variation: only the aspect ratio collapses the sizes.}\label{fig:s_vortex_collapse}
+\end{figure}
+%% source: master/theory/shapes/vortex_collapse.py; 10 seeds: figs/v3/si/scripts/fig_vortex_collapse_v3.py -> T/shapes/vortex_collapse_10s.txt (2026-12-17)
+
+\runin{Stronger flow alignment does not restore elongated layers.} Aspect-2 ellipses (area 2500, $k=5$) keep $2.61\pm0.08$ vacancies at $\lambda=2$ and $2.04\pm0.01$ at $\lambda=6$
+(6 seeds each; 2.8 and 2.1 at $\lambda=3$ and 4, 2 seeds), with bulk charge $+2.0$ to $+2.4$ and coherence 0.28--0.44 throughout; the wall flow stays weak ($|v_t|=0.05$--0.12 against
+0.35 in circles), so the coherent single vortex is not recovered. Stronger alignment does change the outcome slightly: at $\lambda\geq4$, the layer locks at exactly two vacancies (6
+of 8 wall defects, bulk $+2.0$, seed-to-seed range 2.01--2.08), a second, reproducible state of the two-vortex cavity.
+%% (Source: robust/lambda_ellipse_6seeds.txt.)  [in the text body of si_v3.tex]
+%% sources: theory report Sec. 6 (shapes: phase diagram, mechanism tests, activity layout, imposed swirl); robust/ swirl wall-flow check (RESEARCH 2026-10-20).
+
+% ============================================================================================
+
+\section{The wall layer elastically shields the bulk}\label{si:shield}
+In the main text, we argue that an evenly spaced wall layer shields the bulk, whereas a depleted one does not. Here, we compute the elastic field that the wall
+layer exerts on a bulk defect. In a disk with strong anchoring, the Neumann Green's function of the one-constant elastic problem has images of the same sign, and an evenly
+spaced layer is invisible from inside---a shell theorem with images.
+
+\runin{Construction.} We compute the potential a bulk $+\half$ defect feels from the
+wall layer alone: the layer charges, their same-sign wall images and the uniform winding term of the boundary, with one elastic constant ($K=44\,\kT$; all energies of this
+section scale linearly with $K$); ellipses are treated through the conformal map, and the probe's own image term is subtracted. Maps use either an ideal layer (evenly spaced,
+at the measured depth) or the wall-defect positions recorded in individual simulation frames. The shielding measure is the range of the potential inside the 0.6 (or 0.8)
+level of the cavity, i.e.\ inside the wall contour scaled by 0.6 (0.8) about the center ($r<0.6R$ in a circle). Taking the uniform-winding term with the imposed winding
+instead of the charges present in the layer changes the numbers but not the picture (values in brackets below).
+
+\runin{Circles.} An evenly spaced ring is invisible from inside, leaving 2.2\,$\kT$ of field in the inner 60\% (Fig.~\ref{fig:s_shield}). Measured full layers
+(703 frames) leave 23\,$\kT$ (19--28), almost all from small angular scatter of the recorded positions (the measured angles at the mean depth give 22.7\,$\kT$); this field points
+in a different direction in every frame and averages out. In contrast, a single vacancy or an extra wall defect is an unscreened half-charge whose logarithmic field spans the
+cavity: 194\,$\kT$ (vacancy) and 189\,$\kT$ (extra). Consistently, after a bulk $+\half$ defect enters the layer, the next exit comes 4--6 times sooner than chance, and it is
+another defect in 56--79\% of cases, anywhere on the ring (nearest-neighbor tracker; not rechecked): the count-locked ring fixes how many defects sit at the wall, not which ones.
+
+\runin{Elongated cavities.} An ideally filled aspect-2 ellipse leaves 19\,$\kT$ [36], and the measured depleted, unevenly spaced layers 238\,$\kT$ [307; median]:
+the interior is tilted toward the largest gaps. Thus, the gaps, not the count, destroy the shielding.
+%% sources: theory_report/sec_escape_draft.tex (shielding paragraph); bulkdyn/shielding_layer.txt, vacancy_field.txt, ddg.txt, review_shielding.txt (circle review: masking,
+%% jitter), review_ellipse.txt (tips, flux bracket), shielding_mirror.txt; circles10/circles10_summary.txt (10-seed DDG 3.9x). Review with B. Loewe completed 2026-10-20.
+%% All values computed at K = 32.5 and multiplied by 44/32.5 = 1.354 (exact: one-constant energies are linear in K). Ideal ring 1.6 (shielding_layer.txt, as main text) x 1.354 = 2.2.
+%% Dropped: '75 kBT next to gaps' (no output file); 'consistent with tip escapes' (tip excess not confirmed by the validated tracker).
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{fig_shielding_layer}
+\caption{\textbf{Gaps in the wall layer, not its count, destroy the elastic shielding.} Potential felt by one bulk $+\half$ defect from the layer alone (layer charges, wall images,
+boundary winding; one constant, $K=44\,\kT$): (a) circle with a measured layer, (b) aspect-2 ellipse with an ideal full layer, (c) aspect-2 ellipse with a measured, depleted layer.
+(d, e) Potential of mean force $-\ln(n_+/\langle n_+\rangle)$, with $n_+$ the local number density of $+\half$ defects, from the simulations. (f) Range of the layer potential inside the 0.6 and 0.8 levels, per
+layer.}\label{fig:s_shield}
+\end{figure}
+
+% ============================================================================================
+\section{Wall defects escape by untilting into their own jet}\label{si:escape}
+In the main text, we show that escaping wall defects untilt before they leave. In Sec.~\ref{si:shapes}, we showed that elongated cavities lose wall defects by single escapes. Here,
+we follow those escapes in time and identify what releases a wall defect.
+
+\runin{Run-up with the validated tracker.} We collect every escape of a resident wall $+\half$ defect (in the band for at least 20\,t.u., deeper than 6 cells within 20\,t.u.\ of its last
+frame in the band and not back) in the 10-seed shape sweep, aligned on departure, against a resident control of the same run (main-text Fig.~4e). Pooled over aspect $\geq1.4$, escapers
+untilt from $|\tau|\approx81^\circ$ at $-40$\,t.u.\ to $44^\circ$ at departure, mostly in the last $\approx25$\,t.u., while resident controls stay at 65--$72^\circ$
+($\langle\cos\tau\rangle$ 0.14 to 0.65 against 0.28--0.38). Surprisingly, the escaper is not less tilted than its neighbors beforehand: it starts more tilted, nearly along the wall. In
+crowded walls ($\rho\geq0.105$), escapers stay more tilted than residents ($\approx80$--$84^\circ$ against $59^\circ$) until $\approx10$\,t.u.\ before leaving, and then untilt quickly
+($46^\circ$ at departure).
+%% source: T/crowd_protect/runup/runup_v2.py -> runup_v2.txt (validated tracker; rows are escape x lag samples, 162 371 at aspect >= 1.4); replaces the old-chain run-up.
+
+\runin{Event sets for the detailed analyses.} The analyses below use \emph{depleting} escapes: a wall $+\half$ defect that has been in the 4-cell wall band for
+at least 40\,t.u.\ leaves a layer that already holds at most $2k-2$ defects, no other defect takes its place, and the vacancy persists for 10--50\,t.u. These sets were selected
+with the earlier nearest-neighbor chain (2\,t.u.), which misses fast escapes in crowded layers (Sec.~\ref{si:observables}); they are therefore biased toward slow escapes, and their
+counts are not escape rates. We use the shape sweep ($\approx1440$ depleting escapes, 207 runs) for tilt and elastic energy, and runs with flow and defects every 2\,t.u.\ (area
+2500, $k=6$, aspect 1--2) for everything involving the flow: the first 12 for the own jet and its wall blocking, and all 36 (411 depleting escapes) for the vortex lobes and the
+force balance. All curves are aligned on the departure frame (escaper deeper than 6 cells within 20\,t.u.). As a \emph{control}, we take, in the same frame, a randomly chosen
+other wall $+\half$ defect in the same wall region, more than 3 cells from the escaper.
+%% sources: T/kickout/depleting.txt (11-12 % of escapes, NN chain; fraction dropped), T/energetics/etsg_shapes_reg_K44.npy (1434-1444 events), regsplit_ff36.txt (411).
+
+\runin{Elasticity does not let go.} We compute the Frank energy of the measured defect configurations (point-defect model, one constant $K=44\,\kT$, cores relaxed) with the escaper
+displaced along the inward normal (Fig.~\ref{fig:s_etsg}). The restoring force on the escaper stays at $F_0\approx-14$ to $-17\,\kT$/cell at aspect $\geq1.4$ ($-11$ to $-21$ over all
+aspects; negative pulls toward the wall) up to and through departure; it is indistinguishable from that of the controls and even grows slightly as the defect moves out. The cost of
+moving 6 cells in drops only in the last $\approx10$\,t.u., by 7--9\,$\kT$ (13 in circles): that is the defect leaving, not a precursor. In elongated cavities (aspect $\ge1.4$), escape
+sites are elastically cheaper than control sites by 5--8\,$\kT$ from at least 40\,t.u.\ before (15 at aspect 2.5; none in circles or at 1.2); this is a standing property of the site,
+5--8\% of the barrier (14\% at aspect 2.5), not a trigger. Thus, the escaper leaves against an intact elastic barrier.
+%% K 44 values: computed from etsg_shapes_reg_K44.npy by the audit sub-pass (audit_si.md l.716-719); per-aspect tables in figs/v3/si/scripts/etsg_*_K44.txt.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig_etsg_shapes}
+\caption{\textbf{Escapers untilt against an intact elastic barrier.} Depleting escapes in the shape sweep, aligned on departure, by aspect ratio (solid: escaper; dashed: control,
+another wall $+\half$ defect in the same region and frame). (a) Tilt projection $\cos\tau$ (1 = head into the bulk); (b) elastic force $F_0$ on the defect along the inward normal ($<0$
+pulls toward the wall); (c) Frank-energy cost of moving the defect 6 cells in. Frank energies with one constant, $K=44\,\kT$; events identified with the earlier 2\,t.u.\
+nearest-neighbor tracker.}\label{fig:s_etsg}
+\end{figure}
+
+\runin{Untilting first, then a local inward jet.} In these events, the escaper untilts over $\approx40$\,t.u.: $\cos\tau$ rises from 0.14 at $-40$\,t.u. to 0.72 at departure, while
+controls stay flat, and the onset is the same at every aspect and size [Fig.~\ref{fig:s_etsg}(a)]; the validated run-up (above) agrees. The inward flow at the defect (within 2 cells)
+rises only from $\approx-20$\,t.u., to 0.24 cells/t.u.\ at departure (Fig.~\ref{fig:s_selfflow}). In a ring 4--8 cells around it, the flow stays flat or slightly \emph{outward}
+($-0.01$ to $-0.02$); the burst is local to the defect. Indeed, the excess flow at the core over the ring is the defect's own active jet. For free bulk $+\half$ defects, this excess,
+projected on the head, is $v_\mathrm{jet}=0.32$\,cells/t.u. For the escaper, $v_\mathrm{jet}\cos\tau$ predicts the measured excess at departure (0.23 vs 0.24); near the wall the
+measured excess is $\approx0.05$ lower (see below). The defect's own inward velocity follows the flow at its core (0.08 at $-10$\,t.u., 0.34 at departure). Untilting and the inward
+flow are thus one mechanism: the untilting turns the defect's own jet into the bulk, and the jet carries it out.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig_selfflow_ff12}
+\caption{\textbf{The escaper is carried out by its own jet.} Depleting escapes in the 12 fine-flow runs. (a) Inward flow (toward the cavity center, away from the wall) at the escaper
+(within 2 cells), in the 4--8 cell ring, their difference, the escaper's own inward velocity, and the own-jet estimate $v_\mathrm{jet}\cos\tau$ calibrated on free bulk $+\half$
+defects. (b) Depth and $\cos\tau$.}\label{fig:s_selfflow}
+\end{figure}
+
+\runin{The wall blocks the inward part of the jet.} We measure the jet for all $+\half$ defects (38\,565 samples) by depth and tilt (Fig.~\ref{fig:s_jet}). The jet strength along
+the head is \emph{not} reduced near the wall: it is 0.36--0.40\,cells/t.u.\ at depth 0--3 against 0.32 in the bulk. However, its component along the wall normal is. The fraction
+transmitted, $g(d)$ (inward jet over $v_\mathrm{jet}\cos\tau$), is 0.30--0.33 within 2 cells of the wall, 0.58 at 2--3, 0.86 at 3--4 and $\approx1$ beyond 4 cells (0.43--0.47
+within 2 cells in Cassini ovals). This is the no-penetration condition: near the wall, the jet is turned along it. The resulting closed law, inward jet $=0.40\,\cos\tau\,g(d)$,
+predicts the inward jet of the controls exactly (0.056 vs 0.055 at depth 2.1, $\cos\tau=0.34$).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig_jetmap_ff12}
+\caption{\textbf{The no-slip wall turns the inward part of the jet along it.} Own jet of $+\half$ defects (flow within 2 cells minus the 4--8 cell ring) against depth, by tilt.
+(a) Strength along the head; (b) inward component; (c) transmitted fraction of the normal component $g(d)$ and the strength relative to the bulk.}\label{fig:s_jet}
+\end{figure}
+
+\runin{The wall erases one vortex lobe.} A free $+\half$ defect carries two counter-rotating vortex lobes on either side of its head (lobe vorticity 0.12/t.u.); its
+jet is the flow between them. Near the wall, the lobe on the wall side is absent ($-0.13$ of the free value at depth 1--2, 0.10 at 2--3, 0.35 at 3--4), on the same depth scale as
+$g(d)$. In escapers, the wall-side lobe recovers \emph{before} the defect moves (0.19 at $-10$\,t.u., while still 2.2 cells deep, and 0.46 at departure; controls 0.07--0.14).
+Untilting swings the lobes such that the wall-side lobe leaves the wall and recovers; the dipole becomes symmetric again and the jet straightens inward.
+
+
+
+\runin{Force balance.} Per frame, we fit the escaper's inward velocity as $v_\mathrm{in}=b_\mathrm{jet}v_\mathrm{jet,in}+b_\mathrm{ring}v_\mathrm{ring}+\mu_n F_0+b_0$
+(own jet $v_\mathrm{jet,in}$, background flow $v_\mathrm{ring}$ in the 4--8 cell ring and elastic force $F_0$, all along the inward normal; normal mobility $\mu_n$; fit
+coefficients $b_\mathrm{jet}$, $b_\mathrm{ring}$, $b_0$). For escapers (36 runs), $b_\mathrm{jet}=0.87\pm0.02$, $b_\mathrm{ring}=0.98\pm0.05$ and
+$\mu_n=0.0012\pm0.0003$\,cells$^2$/($\kT$\,t.u.) ($K=44$), about 3$\times$ below the free-defect mobility (0.0040); we treat it as a lower estimate. The elastic pull is
+therefore a drift of only $\mu_nF_0\approx-0.02$\,cells/t.u., and the own jet dominates the run-up.
+
+\runin{Summary of the escape route.} A wall $+\half$ defect is held mainly by its tilt and by the wall, not by elasticity. Its jet is at full strength, but the
+tilt points it along the wall and the no-slip wall erases its wall-side vortex lobe, so only $\approx30\%$ of the inward component acts (about $+0.05$\,cells/t.u.). That push
+is balanced by an elastic drift of $\approx-0.02$ and by pinning. Untilting raises the inward projection and lets the missing lobe recover; each cell of depth then lets more of
+the jet act (0.33, 0.58, 0.86, 1), so the push triples between 2 and 4 cells and the defect runs away.
+
+
+% ============================================================================================
+\section{Non-motile wall defects do not leak under negative winding}\label{si:mirror}
+In the main text, we attribute the leak of elongated cavities to the self-propulsion of wall $+\half$ defects. Here, we test this with a mirror control. Reversing the winding
+($k\to-k$) puts $-\half$ defects in the wall layer; since they are not self-propelled, they test whether the leak of elongated cavities is driven by the wall defects' own jets.
+
+\runin{The minus-half layer holds where the plus-half layer leaks.} In the same 2250 cavities as the $+k$ shape sweep (circles, ellipses, Cassini ovals;
+$R_\mathrm{eq}=1.0$, $1.5$, $2.0\,\la$; 10 seeds), the $-\half$ layer holds where the $+\half$ layer leaks (Fig.~\ref{fig:s_mirror}). In medians over $k$, density and seeds at
+aspect $\geq1.4$, the $+\half$ layer loses 2.0 defects relative to the circle (up to 4.7 at $R_\mathrm{eq}=2\,\la$), whereas the $-\half$ layer loses $0.05$. With the
+validated tracker on both sides, the escape probability per wall defect per 20\,t.u.\ is 0.0375 ($+k$) against 0.0017 ($-k$) with the 6-cell criterion, 22 times lower, and 26
+times lower with a strict criterion (resident for 20\,t.u., deeper than 10 cells 20\,t.u.\ later): $\approx25\times$. The circulation collapses in both cases ($0.86\to0.09$ for
+$+k$, $0.66\to0.11$ for $-k$ at $R_\mathrm{eq}=2\,\la$), so the loss of the coherent vortex alone does not empty the layer: the leak requires self-propelled wall defects,
+consistent with the escape route of Sec.~\ref{si:escape}.
+
+\runin{Tilt lock of wall minus-half defects.} For a wall defect of charge $s_d$ whose director field is $\theta=s_d\alpha+\theta_0$ ($\alpha$ the angle about the
+core, $\theta_0$ a constant), the arm pointing at the nearest wall point carries the wall director, so its tilt from the outward normal is $\tau=\psi_\mathrm{rel}/(1-s_d)$, with
+$\psi_\mathrm{rel}$ the anchoring angle relative to the normal; for $-\half$ defects, $3\tau=2\psi_\mathrm{rel}$ (mod $2\pi$; $\tau=0$ being one arm into the wall). In a circle,
+$\psi_\mathrm{rel}=(k-1)\phi$, so for either sign the ring that can take a common tilt by a uniform shift along the wall has $2|k-1|$ defects: $2k-2$ for $+k$ and $2|k|+2$ for
+$-k$ (two more); the wall then carries charge $k-1$ and the bulk $+1$ in both cases. The wall $-\half$ defects tilt coherently with the flow: the sign of the common tilt follows
+the circulation in 94\% of flow frames in circles ($+\half$: 100\%), with a mean signed tilt of $\approx10^\circ$.
+
+\runin{The gain requires a crowded wall.} In circles, the $-\half$ layer gains about 1.5 of the two predicted defects (13.5 of 14 within 4 cells of the wall at
+$R\approx1.25\,\la$ for $k=-6$), with bulk charge $+0.65$ to $+0.8$. It reaches the full $2|k|+2$, with an interior charge of $+1$, only for wall densities
+$\rho=2|k|/P\gtrsim0.09$ at $R_\mathrm{eq}\geq1.5\,\la$ ($1.8$--$2.1$), and gains only $0.1$--$0.3$ for the sparsest walls. Wall-layer traffic (nearest-neighbor tracker; not
+rechecked) shows that the shortfall of sparse walls is one of retention: they receive the most $-\half$ defects, but each stays only $\approx90$\,t.u., against
+$\approx1100$--1350\,t.u.\ in crowded walls. Seeded starts with $2|k|$ and $2|k|+2$ wall $-\half$ defects agree with each other in every cavity tested, and with the sweep within
+the scatter of 1000-t.u.\ windows: there is no creation barrier.
+\begin{figure}[!htbp]
+\includegraphics[width=\textwidth]{fig_mirror_shapes}
+\caption{\textbf{Self-propelled wall defects are required for the leak.} Mirror control: $+k$ (wall $+\half$, solid, filled) vs $-k$ (wall $-\half$, dotted, open) in the same cavities,
+against aspect ratio; ellipses (circles) and Cassini ovals (squares) at three sizes; medians over $k$, density and 10 seeds ((d), $-k$: 3 seeds). (a) Wall defects lost relative to the
+circle of the same size. (b) Bulk charge. (c) Escape probability of a wall defect per 20\,t.u.\ (ending deeper than 6 cells; validated tracker). (d) Mean
+$|$circulation$|$.}\label{fig:s_mirror}
+\end{figure}
+
+% ============================================================================================
+\section{A dynamical balance sets the steady state and the wall law}\label{si:steady}
+In the main text, we show that the bulk charge of elongated cavities follows a wall law. Here, we show that the steady state is a dynamical balance far from the elastic optimum,
+establish the wall law across cavities and channels, and describe its flat channel limit.
+
+\runin{A dynamical balance far from the elastic optimum.} The depleted layer is not an elastic minimum. In measured steady-state configurations of elongated
+cavities, moving one bulk $+\half$ defect into the largest wall gap \emph{lowers} the Frank energy by 110--125\,$\kT$ ($\lambda=2$, $K=44$; median over frames of the most
+favorable bulk $+\half$ defect to move; the move lowers the energy in 75--100\% of frames), while ejecting a wall $+\half$ defect costs 80--115\,$\kT$. Even in the circle, an extra
+wall defect is favorable ($-42\,\kT$), as expected since passive cavities keep all $2k$ at the wall. Yet the steady state is unique: runs seeded with 10, 7 or 4 wall defects (aspect
+2, $k=6$, 4 seeds each) all converge to $7.2\pm0.1$ wall defects and bulk $+2.4$ within 300--700\,t.u., the value of unseeded runs, and circles seeded with 12 (the passive
+arrangement) or 6 wall defects both end at $2k-2=10$ with bulk $+1.0$. The overcharged bulk is thus held up by the active dynamics, against a large elastic preference for a full
+wall: the steady state sits where an exit flux that falls as the layer empties (0.068 per 20\,t.u.\ per wall defect for a full layer, 0.028 with five vacancies; nearest-neighbor
+tracker; not rechecked) meets a refill flux that rises with the vacancies.
+
+\runin{A wall law for the overcharging.} We consider the whole shape sweep (2250 runs, 10 seeds: circles, ellipses and ovals, three sizes, wall defect densities $\rho=2k/P$ from 0.037
+to 0.145, with $P$ the wall perimeter) and the periodic channels of the channel limit below (Fig.~\ref{fig:s_walllaw}). The bulk charge $Q_b$ is the net charge of all defects more than 4
+cells from the wall, and $Q_b/k$, the share of the imposed charge it holds, is the released fraction. The bulk charge per unit wall length rises with the aspect ratio and saturates at
+aspect $\approx1.5$ (circle 0.0052, ellipse 1.2: 0.0060, 1.4: 0.0092, 1.6--2.5: 0.0098--0.0104; ovals on the same curve). On the plateau, it does not depend on size: at fixed $\rho$, the
+bulk charge grows with the perimeter, not the area (as $\text{area}^{0.47}$). Moreover, on the plateau it is set by the wall density alone. At aspect $\geq1.4$, $Q_b/P=0.0119$, 0.0122,
+0.0101, 0.0077 and 0.0071 at $\rho\approx0.04$, 0.06, 0.09, 0.12 and 0.14, the same in ellipses and ovals; at $\rho\approx0.06$, that is 40\% of the charge in the bulk. Crowded walls hold
+their defects: the released fraction falls from 0.60 at $\rho\approx0.04$ to 0.10 at 0.14 (0.22 and 0.13 in between). The circle is the exception: it holds exactly $+1$ at every size
+($+0.99$, $+1.02$, $+1.03$), so its charge per length falls with size. Periodic channels follow the same law at every density (below): $Q_b/P=0.0115$, 0.0130, 0.0126, 0.0103, 0.0098,
+0.0095, 0.0085 and 0.0086 at $\rho=2m/L=0.031$, 0.063, 0.073, 0.083, 0.094, 0.104, 0.115 and 0.125 ($W=40$, $L=192$, 2--4 seeds), a plateau followed by the same fall. In elongated
+cavities, the overcharging is therefore a local property of the wall: each unit length at wall density $\rho$ releases a fixed amount of charge, $Q_b\approx\nu(\rho)\,P$, with
+$\nu\approx0.012$ at low $\rho$. The circle is the topologically protected case (Sec.~\ref{si:hydro}): a closed flow-aligned loop encloses exactly $+1$. The channel, with open
+streamlines, is the flat limit of the wall law (no tips, no curvature).
+%% sources: T/energetics/perlength.txt rebuilt on 10 seeds (values via audit_20261216/si_figs_v3.md, figs/v3/si/scripts/fig_perlength_v3.py); circle/plateau values perlength.txt;
+%% area^0.47: RESEARCH 2026-10-13 only (no output file); T/channel/channel_bulk_series.txt (per-m means). si.tex 'channel gives its largest value' and '60 % of +1/2 kept' dropped.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{fig_perlength}
+\caption{\textbf{Elongated cavities and channels release charge per unit wall length.} Bulk charge per unit wall length in the shape sweep (2250 runs, 10 seeds) and in periodic channels
+($W=40$, $L=192$). (a) Against the aspect ratio; color: wall defect density $\rho=2k/P$ (bins); marker: circle, ellipse or oval. The diamond at the right is the channel at $\rho=0.0625$
+($m=6$, 4 runs), the flat limit; compare it with the cavities of the same color ($\rho\approx0.06$). (b) The same as the released fraction $Q_b/k$. (c) Against $\rho$: elongated cavities
+(aspect $\ge1.3$, black) collapse onto one curve that falls with $\rho$; circle-like ones (gray) lie below; diamonds: channels, $m=3$--12 (2--4 runs each).}\label{fig:s_walllaw}
+\end{figure}
+
+\runin{The channel limit.} The arclength anchoring has a flat limit: a periodic channel with walls at $y=0$ and $W$ and anchoring angle $\theta_w=\theta_0\pm2\pi mx/L$
+(period $L$, constant offset $\theta_0$; opposite senses on the two walls), which imposes $2m$ $+\half$ defects per wall and period, i.e.\ $\rho=2m/L$. Passive channels put all
+$+\half$ defects at the walls. Active channels at the wall density of the aspect-2 ellipse ($\rho=0.0625$, $L=192$) release 41--43\% of the charge into the bulk at $W=20$, 40
+and 60, and 42\% in a channel four times longer ($L=768$, $W=40$), with a row of vortices of wavelength $\approx1$--$1.5\,W$; narrower channels, $W\lesssim0.6$--$0.8\,\la$, can
+go laminar and re-screen the walls. A coherent shear re-screens flat walls: a uniform body force along a channel ($W=24$, $f_b=0.003$\,cells/t.u.$^2$; wall shear rate
+0.19--0.24\,t.u.$^{-1}$, as in active circles) keeps 11.9 of 12 $+\half$ defects on both walls, with a coherent tilt ($C=0.96$, tilt $63^\circ$) and bulk charge $+0.07$. On a
+flat wall, the commensurate ring is the full $2m$, so a coherent shear keeps every wall defect.
+
+% ============================================================================================
+\section{Movie captions}\label{si:movies}
+%% si_v3.tex: 'Candidate movies (MP4; scripts and source runs in the project repository).'
+\runin{Movie S1. An overcharged active circle.} Active circle, $k=6$, area 2500, $\zeta=0.07$: ten wall $+\half$ defects tilted in the sense of the single vortex and a bulk net charge $+1$
+carried by free $\pm\half$ defects; flow vorticity in the background, live wall count and bulk charge ($t=1500$--2100\,t.u.).
+
+\runin{Movie S2. An elongated cavity leaks its wall layer.} Active aspect-2 ellipse: two counter-rotating vortices, the layer leaks and the bulk holds $+2$ to $+3$
+($t=1500$--2100\,t.u.).
+
+\runin{Movie S3. Flow-induced ejection in a passive circle.} Passive circle under an imposed vortex ($A=0.01$, $\lambda=2$): the ring of 12 tilts coherently and ejects two defects
+($t=0$--600\,t.u.).
+
+\runin{Movie S4. Crowded layers tilt less.} Active MPCD circles with sparse ($k=4$) and crowded ($k=16$) layers at the same radius, next to the continuum active disk, which keeps the same
+tilt for both.
+
+\runin{Movie S5. A wall defect escapes by untilting into its own jet.} One depleting escape in an aspect-2 ellipse, zoomed, with the vortex lobes of the escaper overlaid: untilting,
+recovery of the wall-side lobe, inward jet and departure.
+
+\runin{Movie S6. The channel is the flat limit of the wall law.} Periodic winding channel ($W=40$, $m=6$, i.e.\ 12 $+\half$ per wall, $\rho=0.0625$): about 40\% of the charge in the bulk and a row of
+vortices.
+
+\runin{Movie S7. Coherent shear re-screens flat walls.} Pressure-driven winding channels ($W=24$): unforced, $f_b=0.001$ and $f_b=0.003$; the coherent shear re-screens the walls.
+
+%% Movie numbers follow the order of first citation in main_v3_tyler.tex (17 Dec 2026): new S2 = old S3, S3 = old S2, S4 = old S6, S5 = old S4, S6 = old S5; the file notes below use the OLD numbers.
+%% files: reports/paper/si_movies/S1-S5 (README.md); S6 = master/theory/tiltcrowd/movie_tilt_crowding.mp4 (tilt_movie.py; lower-panel titles overlap slightly, fix before submission);
+%% S7 = master/theory/channel/movie_forced_vs_unforced_sym.mp4 (compare_movie.py).
+%% S6: check that the continuum run shown has no crowding drop (the continuum drop is 7.7-10.7 deg at zeta 3-8), else change 'keeps the same tilt for both'.
+
+\bibliography{../refs}
+\end{document}

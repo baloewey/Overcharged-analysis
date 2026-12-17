@@ -1,0 +1,7 @@
+Collapse test: crossings of two-vortex fraction (0.25, rising) and tilt coherence (0.7, falling) per family and size, in each candidate variable; CV = sd/mean across the 6 (family, size) curves.
+asp    coh : crossings [1.42 1.33 1.32 1.4  1.32 1.27] (order: ellipse R_eq 1/1.5/2, oval R_eq 1/1.5/2); range 1.27-1.42; CV 0.038
+asp    two : crossings [1.38 1.28 1.28 1.37 1.31 1.27] (order: ellipse R_eq 1/1.5/2, oval R_eq 1/1.5/2); range 1.27-1.38; CV 0.033
+extra  coh : crossings [0.7  0.84 1.1  0.66 0.83 0.95] (order: ellipse R_eq 1/1.5/2, oval R_eq 1/1.5/2); range 0.66-1.10; CV 0.174
+extra  two : crossings [0.64 0.73 0.97 0.62 0.8  0.94] (order: ellipse R_eq 1/1.5/2, oval R_eq 1/1.5/2); range 0.62-0.97; CV 0.174
+Lx     coh : crossings [2.38 3.45 4.59 2.33 3.42 4.48] (order: ellipse R_eq 1/1.5/2, oval R_eq 1/1.5/2); range 2.33-4.59; CV 0.258
+Lx     two : crossings [2.35 3.39 4.52 2.31 3.4  4.47] (order: ellipse R_eq 1/1.5/2, oval R_eq 1/1.5/2); range 2.31-4.52; CV 0.260
