@@ -140,7 +140,7 @@ ax.legend(loc="lower right", fontsize=6); label(ax, "d")
 # (e) run-up
 ax = fig.add_subplot(gb[0, 1])
 if os.environ.get("PRL_F4E_BANDS", "1") == "1":   # candidate (user 2026-12-16): run-bootstrap error bars, 25-75% bands over events, faint single escapes
-    B = np.load(T + "/crowd_protect/runup/runup_bands.npz"); tl = B["lag_tu"]
+    B = np.load(T + "/crowd_protect/runup/" + os.environ.get("PRL_F4E_FILE", "runup_bands.npz")); tl = B["lag_tu"]   # runup_matched.npz: escapers resident n0-20..n0 (review 2026-12-17)
     for kd, col, mk, lab, ls_ in (("ctl", GREY, "s", "Resident", "--"), ("esc", RED, "o", "Escaper", "-")):
         Z = B[kd]; ax.fill_between(tl, Z[:, 2], Z[:, 3], color=col, alpha=0.16 if kd == "esc" else 0.22, lw=0, zorder=1)
         ax.errorbar(tl, Z[:, 0], Z[:, 1], color=col, marker=mk, ms=2.0, capsize=0.8, lw=1.0, ls=ls_, label=lab, zorder=4)
