@@ -21,11 +21,12 @@ SH = ROOT + "/runs/shapes_server";
 # frames (user 2026-12-17: bulk defects clearly in the bulk, and show the turbulent bulk, i.e. -1/2 present; scratchpad pick3.py): among flow frames in the
 # second half of the runs with the typical wall count (circle: 2k-2 = 10; ellipse/oval: the median 8 of 12) and at least 2 bulk -1/2 (the circle median;
 # per-frame means of bulk -1/2: circle 1.8, ellipse 1.0, oval 0.85), the frame whose shallowest bulk defect is deepest
+# passive: all 12 +1/2 within 2.3 cells of the wall (frame with the smallest maximum depth, scratchpad pickp.py; s01 t 2238).
 # (circle s07 t 5500: 15.0 cells; ellipse s03 t 7700: 5.9; oval s03 t 7900: 5.8). Wall = +1/2 within 4 cells of the wall (dashed line), as in (f).
 GREEN = "#1b7837"; ALPHA = 0.5
 import matplotlib.patheffects as pe
 HALO = [pe.Stroke(linewidth=2.4, foreground="w"), pe.Normal()]
-PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 0),
+PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 2238),
           ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s07", 5500),
           ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s03", 7700),
           ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s03", 7900)]
@@ -50,7 +51,7 @@ def snap(ax, run, vm=None, TT=0):
         m = inside[2::4, 2::4] & (dW[2::4, 2::4] > 2)
         ax.quiver(XX[2::4, 2::4][m], YY[2::4, 2::4][m], Us[2::4, 2::4][m], Vs[2::4, 2::4][m], color="0.35", scale=14, width=0.0035, headwidth=3.5, alpha=0.8)
     else:
-        tt = t[-1]
+        tt = t[-1] if TT == 0 else t[int(np.argmin(np.abs(t - TT)))]
     gx = np.arange(W[:, 0].min() - 1, W[:, 0].max() + 1, 0.4); gy = np.arange(W[:, 1].min() - 1, W[:, 1].max() + 1, 0.4); GX, GY = np.meshgrid(gx, gy)
     from scipy.spatial import cKDTree
     Dg = cKDTree(W).query(np.c_[GX.ravel(), GY.ravel()])[0].reshape(GX.shape); Dg[~pth.contains_points(np.c_[GX.ravel(), GY.ravel()]).reshape(GX.shape)] = -1
