@@ -64,10 +64,10 @@ if __name__ == "__main__":
     k = int(np.argsort(R["ellipse_meas"][0])[len(R["ellipse_meas"][0]) // 2])
     im = flat(fig.add_subplot(gs[0, 2]), M["ellipse_meas"], J["ellipse_meas"], A2, B2, f"(c) Ellipse 2, measured layer ({len(J['ellipse_meas'][k])} wall $+1/2$)", k)
     cb = fig.colorbar(im, ax=fig.axes[1:3], fraction=0.025, pad=0.01, location="bottom"); cb.set_label("potential of one bulk $+1/2$ from the layer, $V$ ($k_BT$; square-root scale, contours every 20)")
-    for i, (key, ttl) in enumerate((("circle", "(d) Circle: measured $-\\ln\\rho_+$"), ("ellipse", "(e) Ellipse 2: measured $-\\ln\\rho_+$"))):
+    for i, (key, ttl) in enumerate((("circle", "(d) Circle: measured $-\\ln n_+$"), ("ellipse", "(e) Ellipse 2: measured $-\\ln n_+$"))):
         Xp, Yp, Up, A_, B_ = pmf(RUNS[key], key); ax = fig.add_subplot(gs[1, i]); im2 = ax.pcolormesh(Xp, Yp, np.clip(Up, -3, 3), cmap="RdBu_r", shading="nearest", vmin=-3, vmax=3)
         ax.plot(A_ * np.cos(th), B_ * np.sin(th), "k-", lw=1); ax.set_aspect("equal"); ax.axis("off"); ax.set_title(ttl, fontsize=10)
-    cb2 = fig.colorbar(im2, ax=fig.axes[-2:], fraction=0.03, pad=0.01, location="bottom"); cb2.set_label(r"potential of mean force $-\ln(\rho_+/\langle\rho_+\rangle)$ ($k_BT_\mathrm{eff}$)")
+    cb2 = fig.colorbar(im2, ax=fig.axes[-2:], fraction=0.03, pad=0.01, location="bottom"); cb2.set_label(r"potential of mean force $-\ln(n_+/\langle n_+\rangle)$ ($k_BT_\mathrm{eff}$)")
     ax = fig.add_subplot(gs[1, 2]); labs = ["circle\nideal", "circle\nmeasured", "ellipse 2\nideal", "ellipse 2\nmeasured"]
     for j, kk in enumerate(("circle_ideal", "circle_meas", "ellipse_ideal", "ellipse_meas")):
         r6, r8 = R[kk]; ax.bar(j - 0.18, np.median(r6), 0.36, color="#1f5fa8", label="inside 0.6 level" if j == 0 else None)
