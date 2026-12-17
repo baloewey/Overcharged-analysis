@@ -144,9 +144,8 @@ if os.environ.get("PRL_F4E_BANDS", "0") == "1":   # candidate (user 2026-12-16):
     for kd, col, mk, lab, ls_ in (("ctl", GREY, "s", "Resident", "--"), ("esc", RED, "o", "Escaper", "-")):
         Z = B[kd]; ax.fill_between(tl, Z[:, 2], Z[:, 3], color=col, alpha=0.16 if kd == "esc" else 0.22, lw=0, zorder=1)
         ax.errorbar(tl, Z[:, 0], Z[:, 1], color=col, marker=mk, ms=2.0, capsize=0.8, lw=1.0, ls=ls_, label=lab, zorder=4)
-    for tr in B["traces"][:2]: ax.plot(tl, tr, color=RED, lw=0.4, alpha=0.5, zorder=2)
-    ax.plot([], [], color=RED, lw=0.4, alpha=0.5, label="Single"); ax.fill_between([], [], [], color="0.6", alpha=0.3, lw=0, label="IQR")
-    ax.set_xlim(-42, 6); ax.set_ylim(-0.45, 1.55); ax.set_yticks([-0.4, 0, 0.4, 0.8])
+    ax.fill_between([], [], [], color="0.6", alpha=0.3, lw=0, label="25--75%")
+    ax.set_xlim(-42, 6); ax.set_ylim(-0.4, 1.12); ax.set_yticks([-0.4, 0, 0.4, 0.8])
 elif "RU" in globals():
     for c0, col, mk, lab, ls_ in ((1, RED, "o", "Escaper", "-"), (6, GREY, "s", "Resident control", "--")):
         ax.errorbar(RU[:, 0], RU[:, c0], RU[:, c0 + 1], color=col, marker=mk, ms=2.2, capsize=1.0, lw=1.0, ls=ls_, label=lab)
@@ -158,7 +157,7 @@ else:
         ax.errorbar(2 * np.array(ls_), m, e, color=col, marker=mk, ms=2.8, capsize=1.5, lw=1.0, ls="-" if kd == "esc" else "--", label=lab)
 ax.axvline(0, color="0.7", lw=0.6, ls=":")
 ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$")
-if os.environ.get("PRL_F4E_BANDS", "0") == "1": ax.legend(loc="upper left", fontsize=5.0, ncol=2, columnspacing=0.4, handlelength=1.0, handletextpad=0.25, borderaxespad=0.15, framealpha=0.9)
+if os.environ.get("PRL_F4E_BANDS", "0") == "1": ax.legend(loc="upper left", fontsize=5.5, ncol=1, handlelength=1.2, handletextpad=0.3, borderaxespad=0.15, labelspacing=0.25, framealpha=0.0)
 else: ax.legend(loc="upper left", fontsize=6)
 label(ax, "e")
 
