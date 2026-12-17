@@ -22,7 +22,9 @@ SH = ROOT + "/runs/shapes_server";
 # second half of the runs with the typical wall count (circle: 2k-2 = 10; ellipse/oval: the median 8 of 12) and at least 2 bulk -1/2 (the circle median;
 # per-frame means of bulk -1/2: circle 1.8, ellipse 1.0, oval 0.85), the frame whose shallowest bulk defect is deepest
 # (circle s07 t 5500: 15.0 cells; ellipse s03 t 7700: 5.9; oval s03 t 7900: 5.8). Wall = +1/2 within 4 cells of the wall (dashed line), as in (f).
-GREEN = "#1b7837"
+GREEN = "#1b7837"; ALPHA = 0.5
+import matplotlib.patheffects as pe
+HALO = [pe.Stroke(linewidth=3.4, foreground="w"), pe.Normal()]
 PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 0),
           ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s07", 5500),
           ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s03", 7700),
@@ -43,27 +45,31 @@ def snap(ax, run, vm=None, TT=0):
         w8 = gaussian_filter(inside.astype(float), 2.0) + 1e-9; Us = gaussian_filter(np.where(inside, U, 0), 2.0) / w8; Vs = gaussian_filter(np.where(inside, V, 0), 2.0) / w8
         om = np.gradient(Vs, axis=0) - np.gradient(Us, axis=1); om[~inside] = np.nan
         vm = vm or np.nanpercentile(np.abs(om), 97)
-        pm = ax.pcolormesh(xs, ys, om.T, cmap="PuOr_r", vmin=-vm, vmax=vm, shading="nearest", rasterized=True)
+        pm = ax.pcolormesh(xs, ys, om.T, cmap="PuOr_r", vmin=-vm, vmax=vm, shading="nearest", rasterized=True, alpha=ALPHA)
         dW = np.min(np.hypot(XX[..., None] - W[None, None, ::8, 0], YY[..., None] - W[None, None, ::8, 1]), axis=-1)
         m = inside[2::4, 2::4] & (dW[2::4, 2::4] > 2)
-        ax.quiver(XX[2::4, 2::4][m], YY[2::4, 2::4][m], Us[2::4, 2::4][m], Vs[2::4, 2::4][m], color="0.25", scale=14, width=0.004, headwidth=3.5)
+        ax.quiver(XX[2::4, 2::4][m], YY[2::4, 2::4][m], Us[2::4, 2::4][m], Vs[2::4, 2::4][m], color="0.35", scale=14, width=0.0035, headwidth=3.5, alpha=0.8)
     else:
         tt = t[-1]
     gx = np.arange(W[:, 0].min() - 1, W[:, 0].max() + 1, 0.4); gy = np.arange(W[:, 1].min() - 1, W[:, 1].max() + 1, 0.4); GX, GY = np.meshgrid(gx, gy)
     from scipy.spatial import cKDTree
     Dg = cKDTree(W).query(np.c_[GX.ravel(), GY.ravel()])[0].reshape(GX.shape); Dg[~pth.contains_points(np.c_[GX.ravel(), GY.ravel()]).reshape(GX.shape)] = -1
     ax.contour(GX, GY, Dg, levels=[4.0], colors="k", linewidths=0.6, linestyles=[(0, (2.5, 1.5))], zorder=3)
+    from matplotlib.patches import Polygon as _Poly
+    clip = _Poly(W, closed=True, transform=ax.transData, fc="none", ec="none"); ax.add_patch(clip)
     f = fr[int(np.argmin(np.abs(t - tt)))]; nwall = 0; nb = [0, 0]
     for x, y, q, a in f:
         dw = np.min(np.hypot(W[:, 0] - x, W[:, 1] - y))
         if q > 0:
             c = RED if dw < 4 else GREEN
-            h = a + np.pi; ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=c, lw=1.5, zorder=5); ax.plot(x, y, "o", ms=3.0, color=c, mec="w", mew=0.4, zorder=6)
+            h = a + np.pi; ln, = ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=c, lw=1.6, zorder=5, solid_capstyle="round", path_effects=[pe.Stroke(linewidth=2.8, foreground="w"), pe.Normal()])
             if dw < 4: nwall += 1
             else: nb[0] += 1
         else:
             nb[1] += 1
-            for j in range(3): b = a + 2 * np.pi * j / 3; ax.plot([x, x + 2.0 * np.cos(b)], [y, y + 2.0 * np.sin(b)], color=BLUE, lw=1.2, zorder=5)
+            for j in range(3):
+                b = a + 2 * np.pi * j / 3; ax.plot([x, x + 3.2 * np.cos(b)], [y, y + 3.2 * np.sin(b)], color=BLUE, lw=2.0, solid_capstyle="round", zorder=7, path_effects=HALO)
+            ax.plot(x, y, "o", ms=3.4, color=BLUE, mec="w", mew=0.5, zorder=8)
     ax.plot(np.r_[W[:, 0], W[0, 0]], np.r_[W[:, 1], W[0, 1]], "k-", lw=1.0)
     ax.set_aspect("equal"); ax.axis("off")
     return pm, vm, W, nwall, nb, P, tt
@@ -89,7 +95,7 @@ if __name__ == "__main__":
         fig.text(bb.x0 + 0.005, 0.985, f"({'abcd'[i]})", ha="left", va="top", fontsize=8, fontweight="bold")
     from matplotlib.lines import Line2D
     hs = [Line2D([], [], color=RED, marker="o", ms=3, mec="w", mew=0.4, lw=1.5, label="Wall $+\\frac{1}{2}$"), Line2D([], [], color=GREEN, marker="o", ms=3, mec="w", mew=0.4, lw=1.5, label="Bulk $+\\frac{1}{2}$"),
-          Line2D([], [], color=BLUE, marker="1", ms=5, lw=0, label="$-\\frac{1}{2}$"), Line2D([], [], color="k", lw=0.6, ls=(0, (2.5, 1.5)), label="4 cells from wall")]
+          Line2D([], [], color=BLUE, marker="1", ms=7, mew=2.0, lw=0, label="$-\\frac{1}{2}$"), Line2D([], [], color="k", lw=0.6, ls=(0, (2.5, 1.5)), label="4 cells from wall")]
     fig.legend(handles=hs, loc="center left", bbox_to_anchor=(0.03, 0.462), ncol=2, fontsize=6, frameon=False, handlelength=1.6, columnspacing=1.0, labelspacing=0.3)
     cax = fig.add_axes([0.45, 0.47, 0.30, 0.012]); cb = fig.colorbar([p for p in pms if p is not None][-1], cax=cax, orientation="horizontal")
     cb.set_label("Flow vorticity (1/t.u.)", fontsize=6.5, labelpad=1); cb.ax.tick_params(labelsize=6)
