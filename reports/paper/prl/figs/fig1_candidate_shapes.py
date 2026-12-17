@@ -18,14 +18,15 @@ from selfflow import load_flow  # noqa
 from edge_criteria import read_with_angle  # noqa
 SH = ROOT + "/runs/shapes_server"; 
 
-# frames (user 2026-12-17: bulk defects clearly in the bulk; scratchpad pick2.py): among flow frames in the second half of the runs with the typical wall count
-# (circle: exactly 2k-2 = 10 wall +1/2 and bulk charge +1; ellipse/oval: the median 8 of 12), the frame whose shallowest bulk defect is deepest
-# (circle s01 t 6100: 25.5 cells; ellipse s01 t 5700: 9.2 cells; oval s01 t 8000: 7.5 cells). Wall = +1/2 within 4 cells of the wall (dashed line), as in (f).
+# frames (user 2026-12-17: bulk defects clearly in the bulk, and show the turbulent bulk, i.e. -1/2 present; scratchpad pick3.py): among flow frames in the
+# second half of the runs with the typical wall count (circle: 2k-2 = 10; ellipse/oval: the median 8 of 12) and at least 2 bulk -1/2 (the circle median;
+# per-frame means of bulk -1/2: circle 1.8, ellipse 1.0, oval 0.85), the frame whose shallowest bulk defect is deepest
+# (circle s07 t 5500: 15.0 cells; ellipse s03 t 7700: 5.9; oval s03 t 7900: 5.8). Wall = +1/2 within 4 cells of the wall (dashed line), as in (f).
 GREEN = "#1b7837"
 PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 0),
-          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s01", 6100),
-          ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s01", 5700),
-          ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s01", 8000)]
+          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s07", 5500),
+          ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s03", 7700),
+          ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s03", 7900)]
 
 
 def snap(ax, run, vm=None, TT=0):
