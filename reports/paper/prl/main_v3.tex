@@ -42,7 +42,7 @@ also fixes the total topological charge, and patterned anchoring lets one impose
 An active nematic does not: in a circular cavity of winding $k$ it keeps $2k-2$ defects of charge $+\half$ at the wall and sends a net $+1$ into the bulk, for
 $k=2$--10 and radii from about $0.8$ to $2.2$ active lengths.
 Norton \emph{et al.}\ imposed boundary charges $-1$, 0 and $+1$ on continuum active nematics in disks and found the turbulent dynamics insensitive to topology, the
-boundary charge being held in a thin boundary layer around a neutral interior \cite{Norton2018}. Klein \emph{et al.}\ imposed windings up to $q=5$ on disks below the
+boundary charge being held in a thin boundary layer around a neutral interior \cite{Norton2018}. Klein \emph{et al.}\ imposed windings up to $k=5$ on disks below the
 threshold for pair creation; the defects then braid in periodic or chaotic orbits and tend to screen the excess charge near the boundary \cite{Klein2026}. In
 confined microtubule nematics the wall defects are $-\half$, and $+\half$ are ejected into the bulk \cite{Hardouin2022}. Here we impose windings up to $k=10$
 (20 $+\half$) in the regime of continual pair creation and find that the boundary does not screen the excess charge completely: in circular cavities of a few
@@ -55,38 +55,38 @@ cavity under an imposed vortex does the same. In elongated cavities the vortex b
 into the bulk; with the winding reversed the wall gains $-\half$ defects instead, which have no jets and do not leak.
 
 % --------------------------------------------------------------------------------------------
-\paragraph*{Model.} We simulate a two-dimensional active nematic with multi-particle collision dynamics (MPCD, NIAMH-MPCD \cite{Shendruk2015,Kozhukhov2022}):
-extensile active dipoles, activity $\zeta=0.07$ (active length $\la=22.2$ cells, measured as in Ref.~\cite{Kozhukhov2024}), flow-alignment parameter $\lambda=2$
-unless stated, and director--flow coupling $\chi_\mathrm{HI}=0.5$ \cite{Shendruk2015}. The static elastic response is isotropic with Frank constant $K\approx44\,\kT$ [SM].
-No-slip walls impose strong anchoring with director angle $\theta=k\phi$ along the wall (uniform in arclength for non-circular walls). Cavities are circles of radius
-$R=0.2$--$2.9\,\la$ with $k=2$--10 (10 seeds each), and ellipses and Cassini ovals of aspect ratio 1.1--2.5 at three sizes (2250 runs, 10 seeds). Details in the SM.
+\paragraph*{Model.} We simulate a two-dimensional active nematic with multi-particle collision dynamics (MPCD) \cite{Shendruk2015,Kozhukhov2022}:
+extensile active dipoles, activity $\zeta=0.07$ (active length $\la=22.2$ cells, measured as in Ref.~\cite{Kozhukhov2024}; lengths in MPCD collision cells, times in MPCD time units, t.u.), flow-alignment parameter $\lambda=2$
+unless stated, and director--flow coupling (hydrodynamic susceptibility) $\chi_\mathrm{HI}=0.5$ \cite{Shendruk2015}. The static elastic response is isotropic with Frank constant $K\approx44\,\kT$ [Supplemental Material (SM)].
+No-slip walls impose strong anchoring with director angle $\theta_w=k\phi$ at azimuth $\phi$ along the wall (uniform in arclength $s$ for non-circular walls). Cavities are circles of radius
+$R=0.2$--$2.9\,\la$ with $k=2$--10 (10 seeds each), and ellipses and Cassini ovals of aspect ratio (major to minor axis) 1.1--2.5 at three equivalent radii $R_\mathrm{eq}$ (radius of the circle of equal area) (2250 runs, 10 seeds). Details in the SM.
 
 % --------------------------------------------------------------------------------------------
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{fig1_shapes}
-\caption{Wall layers of active cavities. (a)--(d) Snapshots at equal area ($R_\mathrm{eq}\approx1.5\,\la$) and wall defect density $2k/P\approx0.06$: flow
+\caption{Wall layers of active cavities. (a)--(d) Snapshots at equal area ($R_\mathrm{eq}\approx1.5\,\la$) and wall defect density $2k/P\approx0.06$ ($P$: wall perimeter): flow
 vorticity and velocity; wall $+\half$ (red, within 4 cells of the wall, dashed), bulk $+\half$ (green; dots at the heads) and $-\half$ (blue); frames with the typical wall count and two bulk $-\half$. (a) Passive circle, $k=6$: all $2k=12$ $+\half$ at the wall. (b) Active circle, $k=6$:
 $2k-2=10$ tilted wall defects around one vortex, net $+1$ in the bulk. (c) Active ellipse and (d) active Cassini oval, $k=7$, aspect 2.0 and 2.5: no single vortex,
 fewer than $2k-2$ at the wall (here 8 of 12). (e) Anchoring with winding $k=4$ (grey bars): $2k-2$ homeotropic sites (circles); the lock, Eq.~\eqref{eq:lock}, ties
 each wall defect's tilt to its position. (f) Circles: bulk charge $Q_b=k-N_\mathrm{wall}/2$ and vacant fraction $1-N_\mathrm{wall}/(2k-2)$ against $R/\la$, with
-$N_\mathrm{wall}$ the $+\half$ count within 4 cells of the wall; $k=2$--10, mean $\pm$ s.e.\ over 10 seeds; shaded: $0.8\le R/\la\le2.2$.}\label{fig:obs}
+$N_\mathrm{wall}$ the $+\half$ count within 4 cells of the wall; $k=2$--10, mean $\pm$ standard error (s.e.) over 10 seeds; shaded: $0.8\le R/\la\le2.2$.}\label{fig:obs}
 \end{figure*}
 
 \paragraph*{Observation.} In passive cavities ($k\geq2$) all $2k$ $+\half$ defects sit in a ring at the wall (Fig.~\ref{fig:obs}a). With activity, and for $0.8\lesssim R/\la\lesssim2.2$,
 the wall holds exactly $2k-2$ sharply localised defects and the bulk a net charge $+1$, while $\pm\half$ pairs are created and annihilated in the bulk. A single vortex fills the cavity (Fig.~\ref{fig:obs}b), and the wall defects are tilted by $63$--$65^\circ$ from the wall normal at low wall density, all in the sense of the vortex. Averaged over
-$k=2$--10 in this window (510 runs) the wall occupancy is 0.997 and the bulk charge $1.01$, with $k$-dependent edges (Fig.~\ref{fig:obs}f). Beyond $R\approx2.2\,\la$ the
+$k=2$--10 in this window (510 runs) the wall occupancy $N_\mathrm{wall}/(2k-2)$ is 0.997 and the bulk charge $1.01$, with $k$-dependent edges (Fig.~\ref{fig:obs}f). Beyond $R\approx2.2\,\la$ the
 layer turns diffuse and the bulk charge grows. Ellipses and Cassini ovals of the same area have no single vortex and leak wall defects (Fig.~\ref{fig:obs}c,d).
 
 \paragraph*{Anchoring geometry.} Relative to the local wall normal the anchored director turns by $(k-1)\phi$, so it is homeotropic at $2k-2$ points
-$\phi_n=2\pi n/(2k-2)$ (Fig.~\ref{fig:obs}e). A wall $+\half$ at azimuth $\phi_j$ has its tail tilted from the normal by
+$\phi^\mathrm{h}_n=2\pi n/(2k-2)$ (Fig.~\ref{fig:obs}e). A wall $+\half$ at azimuth $\phi_j$ has its tail tilted from the normal by
 \begin{equation}
 \tau_j=(2k-2)\phi_j+c,\label{eq:lock}
 \end{equation}
 with $c$ common to the ring; on any wall, $d\tau/ds=2(d\theta_w/ds-\kappa)$ with $\kappa$ the wall curvature. The factor 2 is the half-angle of the $+\half$.
 Tilt and position are one degree of freedom: a common tilt of a ring is a rigid shift of its registry, a zero mode of the one-constant elastic energy. Individual
-defects obey Eq.~\eqref{eq:lock} in their fluctuations about the ring: the slope of $\delta\tau_j$ on $\delta\phi_j$ is 0.90--1.03 of $2k-2$ in driven passive
+defects obey Eq.~\eqref{eq:lock} in their fluctuations about the ring: the slope of the deviations $\delta\tau_j$ on $\delta\phi_j$ from the ring's mean tilt and even spacing is 0.90--1.03 of $2k-2$ in driven passive
 layers and 0.8--0.9 in crowded active ones [SM]. A ring of $2k-2$ defects can therefore sit untilted on the homeotropic points, or tilt as a whole at no elastic
-cost. A ring of $N=2k$ evenly spaced defects cannot: by Eq.~\eqref{eq:lock} consecutive tilts differ by $-2\pi/k$ and wind twice around the ring.
+cost. A ring of $2k$ evenly spaced defects cannot: by Eq.~\eqref{eq:lock} consecutive tilts differ by $-2\pi/k$ and wind twice around the ring.
 
 % --------------------------------------------------------------------------------------------
 \begin{figure}[t]
@@ -94,11 +94,11 @@ cost. A ring of $N=2k$ evenly spaced defects cannot: by Eq.~\eqref{eq:lock} cons
 \caption{Flow-induced ejection ($k=6$). (a) Elastic energy above the $2k$ ring with its natural, winding tilts, when every wall defect is forced to a common tilt
 $\tau$: the $2k$ ring (grey) and the ejected structure, $2k-2$ ring plus a bulk pair (red); one constant $K=44\,\kT$, core 1.5 cells (lines) and 1.5--2.5 cells (bands).
 (b) Active continuum model with backflow, started from the passive ring: one vortex, $2k-2$ wall defects (comets: dot at the head), bulk $+1$; grey: director, orange: flow.
-(c) Passive MPCD under an imposed vortex of amplitude $A$: wall count and tilt coherence $C=|\langle e^{i\tau_j}\rangle_j|$. Ejection follows a common tilt and is
-absent for a tumbling nematic.}\label{fig:eject}
+(c) Passive MPCD under an imposed vortex of amplitude $A$ (peak speed, cells per t.u.): wall count and tilt coherence $C=|\langle e^{i\tau_j}\rangle_j|$. Ejection follows a common tilt and is
+absent for a tumbling nematic ($\lambda<1$).}\label{fig:eject}
 \end{figure}
 
-\paragraph*{Flow-induced ejection.} A coherent flow imposes a common tilt on the wall defects. For the commensurate ring this is free; for the ring of $2k$ it costs
+\paragraph*{Flow-induced ejection.} A coherent flow imposes a common tilt on the wall defects. For the commensurate ring of $2k-2$ this is free; for the ring of $2k$ it costs
 570--640\,$\kT$ of elastic energy at $k=6$ (320--690\,$\kT$ for $k=4$--8), more than twice the 245--255\,$\kT$ needed to move two $+\half$ into the bulk. Ejecting two
 defects leaves the largest ring that can tilt uniformly and puts $+1$ in the bulk. Three tests show that the flow, not activity as such, is the cause. A
 \emph{passive} cavity under an imposed vortex ejects exactly two defects once the flow is strong enough to impose a common tilt (tilt coherence 0.90--0.98), but not
@@ -110,14 +110,14 @@ same state: one vortex, $2k-2$ wall defects, bulk $+1$.
 \begin{figure*}[t]
 \includegraphics[width=\textwidth]{fig3_tiltlaw}
 \caption{Origin of the tilt. (a) Flat no-slip wall with winding anchoring (one-constant solution): sliding the screening $+\half$ by $D$ from a homeotropic site
-rotates the far field by $\kappa D$ and the defect by $2\kappa D$; in shear the far field settles at the Leslie angle $\theta_L$, so $\tau=2\theta_L=\arccos(1/\lambda)$.
+rotates the far field by $q_wD$ and the defect by $2q_wD$ ($q_w=d\theta_w/ds$, the anchoring winding rate); in shear the far field settles at the Leslie angle $\theta_L$, so $\tau=2\theta_L=\arccos(1/\lambda)$.
 (b) Wall-defect tilt in active MPCD circles (mean $\pm$ s.e.\ over seeds, $\lambda\geq2$); inset: wall count minus $2k-2$ for all $\lambda$. (c) Passive Q-tensor cavity
 under an imposed vortex: tilt for three flow profiles.}\label{fig:tilt}
 \end{figure*}
 
 \paragraph*{The tilt angle.} With one Frank constant elasticity does not select a tilt: a common tilt is a zero mode of the layer. The angle comes from flow
 alignment in the shear next to the no-slip wall. Consider a flat wall in simple shear with the anchoring winding along it. Translating the screening defect by $D$
-rotates the far-field director by $\kappa D$ and the defect by $2\kappa D$ at no energy cost, which is Eq.~\eqref{eq:lock} as a zero mode. Far from the wall the
+rotates the far-field director by $q_wD$ and the defect by $2q_wD$ ($q_w=d\theta_w/ds$) at no energy cost, which is Eq.~\eqref{eq:lock} as a zero mode. Far from the wall the
 director sits at the Leslie angle $\theta_L$ of the shear, $\cos2\theta_L=1/\lambda$. If the layer passes on no torque it slides along its zero mode until the far
 field is aligned, so
 \begin{equation}
@@ -161,18 +161,18 @@ started with 4, 7 or 10 wall defects converge to $7.2\pm0.1$ (aspect 2, $k=6$), 
 110--120\,$\kT$.
 
 In a circle the evenly spaced layer shields the bulk: with same-sign wall images, the potential a bulk $+\half$ feels from the layer is flat inside the ring apart
-from a corrugation next to it (a two-dimensional shell theorem: an ideal ring leaves 2\,$\kT$ inside $r<0.6R$, measured full layers $\approx22\,\kT$;
+from a corrugation next to it (a two-dimensional shell theorem: an ideal ring leaves 2\,$\kT$ at distances $r<0.6R$ from the center, measured full layers $\approx22\,\kT$;
 Fig.~\ref{fig:shapes}f). The measured layers of aspect-2 ellipses are depleted and unevenly spaced, and do not shield: the potential tilts across the interior by
 240--310\,$\kT$, downhill towards the largest gaps. In the circle the same construction explains the wall exchange: a single vacancy or extra wall defect is an
 unscreened half-charge whose field ($\approx190\,\kT$) spans the cavity, and an entry into the layer tends to trigger an exit of another defect anywhere on the ring [SM].
 
 The released charge obeys a wall law (Fig.~\ref{fig:shapes}c). Above aspect $\approx1.5$ the bulk charge per unit wall length no longer depends on shape or size and
-is set by the wall defect density alone, $Q_b\approx c(\rho)P$, with $c\approx0.012$ at $\rho\approx0.06$; denser walls release a smaller fraction of $k$ (0.60 at
+is set by the wall defect density alone, $Q_b\approx\nu(\rho)P$, with a bulk charge per unit wall length $\nu\approx0.012$ at $\rho\approx0.06$; denser walls release a smaller fraction of $k$ (0.60 at
 $\rho=0.04$, 0.10 at $\rho=0.14$). Periodic channels, the flat limit of the cavities, follow the same law. Circles are the exception: they hold exactly $+1$ up to
 $R\approx2.2\,\la$.
 
 \paragraph*{Mirror control.} Reversing the winding ($k\to-k$) fills the wall layer with $-\half$ defects, which are not self-propelled. In the same cavities the
-coherent vortex breaks just as before (circulation $0.66\to0.1$ at $R_\mathrm{eq}=2\,\la$), but the $-\half$ layer does not leak: at aspect $\geq1.4$ it loses
+coherent vortex breaks just as before (normalized circulation $\langle v_\phi\rangle/v_\mathrm{rms}$ from $0.66$ to $0.1$ at $R_\mathrm{eq}=2\,\la$), but the $-\half$ layer does not leak: at aspect $\geq1.4$ it loses
 $0.05$ defects relative to the circle (the $+\half$ layer loses 2, up to 4.7), and its escape rate is $\approx25$ times lower [Fig.~\ref{fig:shapes}g; SM]. Losing the
 vortex is therefore not enough; the leak needs the wall defects' own jets. (In the circle the $-\half$ layer gains most of the 2 defects predicted at $k=-6$, 13.5 of
 14 at $R\approx1.25\,\la$.)
