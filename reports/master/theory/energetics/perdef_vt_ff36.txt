@@ -1,0 +1,30 @@
+VALIDATED TRACKER: 49 elongated runs, 194513 wall-defect frames, exit flag rate 0.0685 (P(exit within 20 t.u.)), exit events 1683
+dQ_bulk | n | depth | exit-flag rate | ratio to dQ=0 | exit events per wall-defect frame x 10 | ratio to dQ=0
+  -1.50 |   1997 | 2.32 | 0.1427 | 2.42 | 0.1152 | 1.52
+  -1.00 |  13428 | 2.22 | 0.1151 | 1.95 | 0.1251 | 1.65
+  -0.50 |  42955 | 2.11 | 0.0865 | 1.47 | 0.1062 | 1.40
+  +0.00 |  73875 | 2.01 | 0.0589 | 1.00 | 0.0758 | 1.00
+  +0.50 |  46077 | 1.97 | 0.0547 | 0.93 | 0.0764 | 1.01
+  +1.00 |  12885 | 1.96 | 0.0525 | 0.89 | 0.0730 | 0.96
+  +1.50 |   2805 | 1.92 | 0.0563 | 0.96 | 0.0784 | 1.03
+
+relative to the overall mean flag rate 0.0685: dQ -1.5: 2.08x, dQ -1.0: 1.68x, dQ -0.5: 1.26x, dQ +0.0: 0.86x, dQ +0.5: 0.80x, dQ +1.0: 0.77x, dQ +1.5: 0.82x
+
+exit-flag rate (per 20 t.u.) by vacancies v = 2k-2 - n_wall: v | frames | flag rate | exit events x 10
+  0 |   5370 | 0.1251 | 0.1322
+  1 |  28224 | 0.0938 | 0.1056
+  2 |  71040 | 0.0639 | 0.0802
+  3 |  59220 | 0.0601 | 0.0812
+  4 |  23934 | 0.0610 | 0.0873
+  5 |   5475 | 0.0581 | 0.0712
+  6 |    716 | 0.0587 | 0.0978
+
+flux balance (per frame, totals): dQ | exits per frame (flags/10) | entries per frame (flags, as perdef.py) | entry events per frame (deduplicated) | exit events per frame | net (flags)
+  -1.50 | 0.0866 | 0.1246 | 0.0243 | 0.0699 | -0.0380
+  -1.00 | 0.0746 | 0.1520 | 0.0198 | 0.0811 | -0.0774
+  -0.50 | 0.0576 | 0.2254 | 0.0279 | 0.0708 | -0.1678
+  +0.00 | 0.0451 | 0.2938 | 0.0329 | 0.0581 | -0.2487
+  +0.50 | 0.0437 | 0.4423 | 0.0404 | 0.0610 | -0.3986
+  +1.00 | 0.0401 | 0.5821 | 0.0533 | 0.0557 | -0.5420
+  +1.50 | 0.0479 | 0.6152 | 0.0636 | 0.0667 | -0.5673
+errors: []
