@@ -24,7 +24,7 @@ SH = ROOT + "/runs/shapes_server";
 # (circle s07 t 5500: 15.0 cells; ellipse s03 t 7700: 5.9; oval s03 t 7900: 5.8). Wall = +1/2 within 4 cells of the wall (dashed line), as in (f).
 GREEN = "#1b7837"; ALPHA = 0.5
 import matplotlib.patheffects as pe
-HALO = [pe.Stroke(linewidth=3.4, foreground="w"), pe.Normal()]
+HALO = [pe.Stroke(linewidth=2.4, foreground="w"), pe.Normal()]
 PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 0),
           ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s07", 5500),
           ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s03", 7700),
@@ -55,21 +55,19 @@ def snap(ax, run, vm=None, TT=0):
     from scipy.spatial import cKDTree
     Dg = cKDTree(W).query(np.c_[GX.ravel(), GY.ravel()])[0].reshape(GX.shape); Dg[~pth.contains_points(np.c_[GX.ravel(), GY.ravel()]).reshape(GX.shape)] = -1
     ax.contour(GX, GY, Dg, levels=[4.0], colors="k", linewidths=0.6, linestyles=[(0, (2.5, 1.5))], zorder=3)
-    from matplotlib.patches import Polygon as _Poly
-    clip = _Poly(W, closed=True, transform=ax.transData, fc="none", ec="none"); ax.add_patch(clip)
     f = fr[int(np.argmin(np.abs(t - tt)))]; nwall = 0; nb = [0, 0]
     for x, y, q, a in f:
         dw = np.min(np.hypot(W[:, 0] - x, W[:, 1] - y))
         if q > 0:
             c = RED if dw < 4 else GREEN
-            h = a + np.pi; ln, = ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=c, lw=1.6, zorder=5, solid_capstyle="round", path_effects=[pe.Stroke(linewidth=2.8, foreground="w"), pe.Normal()])
+            h = a + np.pi; ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=c, lw=1.5, zorder=5, path_effects=[pe.Stroke(linewidth=2.7, foreground="w"), pe.Normal()])
+            ax.plot(x, y, "o", ms=3.0, color=c, mec="w", mew=0.6, zorder=6)
             if dw < 4: nwall += 1
             else: nb[0] += 1
         else:
             nb[1] += 1
             for j in range(3):
-                b = a + 2 * np.pi * j / 3; ax.plot([x, x + 3.2 * np.cos(b)], [y, y + 3.2 * np.sin(b)], color=BLUE, lw=2.0, solid_capstyle="round", zorder=7, path_effects=HALO)
-            ax.plot(x, y, "o", ms=3.4, color=BLUE, mec="w", mew=0.5, zorder=8)
+                b = a + 2 * np.pi * j / 3; ax.plot([x, x + 2.0 * np.cos(b)], [y, y + 2.0 * np.sin(b)], color=BLUE, lw=1.2, zorder=7, path_effects=HALO)
     ax.plot(np.r_[W[:, 0], W[0, 0]], np.r_[W[:, 1], W[0, 1]], "k-", lw=1.0)
     ax.set_aspect("equal"); ax.axis("off")
     return pm, vm, W, nwall, nb, P, tt
@@ -95,7 +93,7 @@ if __name__ == "__main__":
         fig.text(bb.x0 + 0.005, 0.985, f"({'abcd'[i]})", ha="left", va="top", fontsize=8, fontweight="bold")
     from matplotlib.lines import Line2D
     hs = [Line2D([], [], color=RED, marker="o", ms=3, mec="w", mew=0.4, lw=1.5, label="Wall $+\\frac{1}{2}$"), Line2D([], [], color=GREEN, marker="o", ms=3, mec="w", mew=0.4, lw=1.5, label="Bulk $+\\frac{1}{2}$"),
-          Line2D([], [], color=BLUE, marker="1", ms=7, mew=2.0, lw=0, label="$-\\frac{1}{2}$"), Line2D([], [], color="k", lw=0.6, ls=(0, (2.5, 1.5)), label="4 cells from wall")]
+          Line2D([], [], color=BLUE, marker="1", ms=5, lw=0, label="$-\\frac{1}{2}$"), Line2D([], [], color="k", lw=0.6, ls=(0, (2.5, 1.5)), label="4 cells from wall")]
     fig.legend(handles=hs, loc="center left", bbox_to_anchor=(0.03, 0.462), ncol=2, fontsize=6, frameon=False, handlelength=1.6, columnspacing=1.0, labelspacing=0.3)
     cax = fig.add_axes([0.45, 0.47, 0.30, 0.012]); cb = fig.colorbar([p for p in pms if p is not None][-1], cax=cax, orientation="horizontal")
     cb.set_label("Flow vorticity (1/t.u.)", fontsize=6.5, labelpad=1); cb.ax.tick_params(labelsize=6)
