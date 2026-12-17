@@ -16,7 +16,7 @@ def rows(fn, prefix):
 # ---------- data ----------
 A = np.load(f"{T}/tiltcrowd/tilt_crowding_runs.npz"); ak, aR, arho, atc, ata = A["k"], A["R"], A["rho"], A["tilt_coh"], A["tilt_all"]; aa = 2 * np.pi * aR / (2 * ak - 2)
 P = np.load(f"{T}/tiltcrowd/passive_runs.npz")
-S = np.load(f"{T}/tiltcrowd/shape_tilt.npz", allow_pickle=True)
+S = np.load(f"{T}/tiltcrowd/shape_tilt_10s.npz", allow_pickle=True)
 DFm = rows(f"{T}/tiltcrowd/defect_flow_main10.txt", "rho")
 WSm = rows(f"{T}/tiltcrowd/wallshear_main10.txt", "rho")
 
@@ -38,7 +38,7 @@ for lab, m, col, mk in (("circles (shape sweep)", fam == "circle", "k", "o"), ("
         if len(t_) > 500: xs.append(np.median(t_[:, 0])); ys.append(np.degrees(np.median(t_[:, 2])))
     ax[1].plot(xs, ys, mk, color=col, ms=3.5, alpha=0.7, label=lab)
 ax[1].axhline(60, color="k", ls="--", lw=0.8); logx(ax[1]); ax[1].set_xlabel(r"local site spacing $\ell_s$, run median (cells)"); ax[1].set_ylabel("local tilt (deg, run median)")
-ax[1].set_title("(b) Elongated cavities (3 seeds)", fontsize=10); ax[1].legend(fontsize=8, frameon=False)
+ax[1].set_title("(b) Elongated cavities (10 seeds)", fontsize=10); ax[1].legend(fontsize=8, frameon=False)
 for Aamp, mk, lab in ((0.01, "s", "passive, imposed vortex 0.01"), (0.03, "D", "passive, imposed vortex 0.03")):
     m = (P["A"] == Aamp) & np.isfinite(P["tilt"]); ax[2].plot(P["a"][m], P["tilt"][m], mk, color=BLUE if Aamp == 0.01 else GREEN, ms=5, label=lab)
 m31 = np.abs(aR - 31.83) < 0.05
