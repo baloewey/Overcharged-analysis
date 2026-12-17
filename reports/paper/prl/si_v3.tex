@@ -202,7 +202,9 @@ linking: up to 8--10).
 \item \emph{Frame rate:} dropping every second frame changes the escape probability by a factor 0.94--1.06 (nearest-neighbour linking: 0--0.59).
 \item \emph{Gate:} 6- and 9-cell gates give the same escape probabilities.
 \end{itemize}
-Every escape, exit and entry rate below comes from this tracker unless it is labelled ``(nearest-neighbour tracker; not rechecked)''.
+Every escape, exit and entry rate below comes from this tracker unless it is labelled ``(nearest-neighbour tracker; not rechecked)'', and so do the depleting escapes of the
+shape sweep in Sec.~\ref{si:escape} (Fig.~\ref{fig:s_etsg}); the event sets of the runs with fine flow output and the split by wall region there come from the earlier
+nearest-neighbour chain and are labelled.
 %% sources: T/crowd_protect/tracker_validation/README.md, synth.txt, real_tests.txt (DRAFT_CHANGES A9).
 
 \paragraph{Escapes.} A wall-layer defect escapes when it is in the 4-cell band and is found deeper than 6 cells 20\,t.u.\ later (start frames every 10\,t.u.;
@@ -716,17 +718,19 @@ $\approx2\times$ from sparse to crowded walls while the escapes fall $\approx18\
 per $10^3$\,t.u.\ from $\rho=0.04$ to 0.14.
 \item \emph{The excess charge is free $+\half$.} Only 1--6\% of bulk $+\half$ have a $-\half$ within 4 cells, and the unpaired $+\half$ are spread nearly uniformly along the long axis
 (mean $|x|/a_\mathrm{maj}=0.37$--0.47, with $a_\mathrm{maj}$ the semi-major axis; uniform 0.42). Elongated cavities have fewer bulk $-\half$ (0.1, 0.9, 2.4 against 0.4, 1.9, 3.9 at $R_\mathrm{eq}=1$, 1.5, $2\,\la$): less pair creation in their bulk.
-\item \emph{No cascade} (nearest-neighbour tracker; not rechecked). A second escape right after the first is slightly less likely than chance (0.85--0.95 at 10--60\,t.u.), there is no excess
-at neighbouring sites (1.04--1.09), and a tip escape does not raise escapes elsewhere. Consistently, the exit rate per wall defect falls as vacancies accumulate (Sec.~\ref{si:steady}).
-\item \emph{The effective restoring force collapses} (nearest-neighbour tracker; not rechecked; the tracker drops fast movers, so the deep bins are biased). From the depth changes of 5.4
-million wall-defect samples we build an effective force on the depth $d$ (mean depth change over 10\,t.u.\ divided by its variance, so the force is $-V_\mathrm{eff}'(d)$, with $V_\mathrm{eff}$ the effective potential, in units of an effective
-temperature set by the active noise). The push away from the wall is the same in both classes, but the pull back on a defect 2.5--3 cells deep drops from $-0.9$ to $-1.2$ (circle-like)
-to $-0.07$ to $-0.22$ (elongated), and the well depth from 1.6--2.5 to 0.36--0.73. This is the effective force, active jet and flow included; the elastic force alone is unchanged (Sec.~\ref{si:escape}).
+\item \emph{No cascade.} A second escape right after the first is slightly less likely than chance (0.77--0.95 at 10--30\,t.u., 0.93--0.97 at 30--60\,t.u.), there is no excess
+at neighbouring sites (1.01--1.06), and a tip escape does not raise escapes elsewhere (0.92--0.99). Consistently, the exit rate per wall defect falls as vacancies accumulate
+(Sec.~\ref{si:steady}): within a run, the escape probability is 1.11--1.20 times its run mean below the run-mean number of vacancies and 0.84--0.92 above it (elongated, 10 seeds).
+\item \emph{The effective restoring force collapses.} From the depth changes of 18.1
+million wall-defect samples (10 seeds) we build an effective force on the depth $d$ (mean depth change over 10\,t.u.\ divided by its variance, so the force is $-V_\mathrm{eff}'(d)$, with $V_\mathrm{eff}$ the effective potential, in units of an effective
+temperature $k_BT_\mathrm{eff}$ set by the active noise). The push away from the wall at 0--1.5 cells is the same in both classes, but the pull back on a defect 2--2.5 cells deep drops
+from $-0.8$ to $-1.4$ (circle-like) to $-0.06$ to $-0.16$ (elongated) per cell, and vanishes beyond 2.5 cells in elongated cavities ($+0.07$ to $+0.11$ at 2.5--3 cells, against
+$-0.3$ to $-0.85$ in circle-like ones); the well depth drops from 1.1--1.7 to 0.16--0.20\,$k_BT_\mathrm{eff}$. This is the effective force, active jet and flow included; the elastic force alone is unchanged (Sec.~\ref{si:escape}).
 \item \emph{Ruled out:} uneven site spacing alone (a circle with strongly modulated sites keeps its layer, Sec.~\ref{si:lock}).
 \end{itemize}
 %% sources: T/compare_3v10.txt (escape by class and rho; coherence gating; clean exchange hazards, 10 s); T/crowd_protect/recheck/recheck4_summary.txt, recheck4.csv (refill, regions;
-%% aspect 1.2 tip/flank from recheck4.csv via audit_si.md l.579); kinetics_carriers_summary (paired 0.010-0.059, |x|/A 0.37-0.47); T/avalanche/avalanche.txt (cascade, NN chain);
-%% selfprop/restoring.txt (NN chain). DROPPED (A11, old chain): '3-7x more frequent', 'refill ratio 0.86-1.07', 'per-vacancy incorporation 0.5-0.6', vacancy-escape correlation 0.88/0.62,
+%% aspect 1.2 tip/flank from recheck4.csv via audit_si.md l.579); kinetics_carriers_summary (paired 0.010-0.059, |x|/A 0.37-0.47); T/avalanche/avalanche_vt.txt (cascade and
+%% within-run hazard, validated tracker, definition V, s01-s10); T/selfprop/restoring_vt.txt (validated tracker, s01-s10, 18 117 773 samples). DROPPED (A11, old chain): '3-7x more frequent', 'refill ratio 0.86-1.07', 'per-vacancy incorporation 0.5-0.6', vacancy-escape correlation 0.88/0.62,
 %% '21% explained by depth', 'tip wells 8% vs 25-35%'.
 
 \paragraph{Crowding suppresses escapes.} Why do crowded walls leak far less, although their defects are less tilted and so point more of their jet inward? Flow at the wall
@@ -773,8 +777,8 @@ $R_\mathrm{eq}$: elongated (filled) and circle-like (open).}\label{fig:s_mech}
 \end{figure}
 \begin{figure}[h]
 \includegraphics[width=0.9\textwidth]{fig_restoring}
-\caption{Wall $+\half$ in the shape sweep, depth changes from the earlier nearest-neighbour tracker (not re-validated): (a) effective force against depth and (b) effective potential, from the drift and variance of the depth change over 10\,t.u., in units of the
-effective (active) noise. Dashed: circle-like cavities; solid: elongated; colours $R_\mathrm{eq}$.}\label{fig:s_restoring}
+\caption{Wall $+\half$ in the shape sweep (validated tracker, 10 seeds): (a) effective force $-V_\mathrm{eff}'(d)$ against the depth $d$ (positive: away from the wall) and (b) effective
+potential $V_\mathrm{eff}(d)$, from the drift and variance of the depth change over 10\,t.u., in units of the effective (active) temperature $k_BT_\mathrm{eff}$. Dashed: circle-like cavities; solid: elongated; colours $R_\mathrm{eq}$.}\label{fig:s_restoring}
 \end{figure}
 
 \paragraph{The width sets the number of vortices.} The single vortex is lost at a fixed aspect ratio, not at a fixed length in units of the active length
@@ -877,37 +881,42 @@ start at $\approx80^\circ$.
 
 \paragraph{Event sets for the detailed analyses.} The analyses below use \emph{depleting} escapes: a wall $+\half$ that has been in the 4-cell wall band for at least 40\,t.u.
 leaves a layer that already holds at most $2k-2$ defects, no other defect takes its place, and the vacancy persists for 10--50\,t.u. These are the events that empty the layer;
-the rest are visitors leaving a crowded layer or swaps. These sets were selected with the earlier nearest-neighbour chain (2\,t.u.), which misses fast escapes in crowded layers
-(Sec.~\ref{si:observables}); they are therefore biased towards slow escapes, and their counts are not escape rates. Data: the shape sweep ($\approx1440$ depleting escapes, up to 10
-per run, 207 runs) for tilt and elastic energy, and runs with flow and defects every 2\,t.u.\ (area 2500, $k=6$, aspect 1--2) for everything involving the flow: the first 12 for
-the own jet and its wall blocking, all 36 (411 depleting escapes) for vorticity, $\mathcal Q$ criterion (defined below) and force balance. All curves are aligned on the departure frame (escaper
+the rest are visitors leaving a crowded layer or swaps. Data for tilt and elastic energy: the shape sweep, with escapes from the validated tracker (Sec.~\ref{si:observables}) and
+the escape definition of the run-up above; of 88\,206 escapes (10 seeds), 16\,836 (19\%) are depleting. We use up to 10 per run (6054 depleting escapes from 762 runs) and compute
+Frank energies for up to 3 per run in seeds 1--3 and 1 per run in seeds 4--10 (1138 events), at $-40$, $-10$ and 0\,t.u.\ (controls at $-40$ and 0). Data for everything involving
+the flow: runs with flow and defects every 2\,t.u.\ (area 2500, $k=6$, aspect 1--2), whose events come from the earlier 2-t.u.\ chain (nearest-neighbour tracker; not rechecked):
+the first 12 for the own jet and its wall blocking, all 36 (411 depleting escapes) for vorticity, $\mathcal Q$ criterion (defined below) and force balance. All curves are aligned on the departure frame (escaper
 deeper than 6 cells within 20\,t.u.). As a \emph{control} we take, in the same frame, a randomly chosen other wall $+\half$ in the same wall region, more than 3 cells from the
 escaper; it is not required to stay in the layer afterwards.
-%% sources: T/kickout/depleting.txt (11-12 % of escapes, NN chain; fraction dropped), T/energetics/etsg_shapes_reg_K44.npy (1434-1444 events), regsplit_ff36.txt (411).
+%% sources: T/energetics/energetics_general_vt.py -> etsg_shapes_vt_cos.log (88 206 validated / 16 836 depleting / 6054 used), etsg_shapes_vt_E_s01-03.npy, _s04-10.npy;
+%% figs/cand/scripts/etsg_shapes_K44_vt_10s.txt (762 runs, 1138 energy events); regsplit_ff36.txt (411; nearest-neighbour chain, not rechecked).
 
 \paragraph{Elasticity does not let go (Fig.~\ref{fig:s_etsg}).} We computed the Frank energy of the measured defect configurations (point-defect model, one constant $K=44\,\kT$,
 cores relaxed) with the escaper displaced along the inward normal.
 \begin{itemize}
-  \item The restoring force on the escaper stays at $F_0\approx-14$ to $-17\,\kT$/cell at aspect $\geq1.4$ ($-11$ to $-21$ over all aspects; negative pulls towards the wall)
-        up to and through departure. It is indistinguishable from the controls' and even grows slightly as the defect moves out.
-  \item The cost of moving 6 cells in drops only in the last $\approx10$\,t.u., by 7--9\,$\kT$ (13 in circles): that is the defect leaving, not a precursor.
-  \item In elongated cavities (aspect $\ge1.4$) escape sites are elastically cheaper than control sites by 5--8\,$\kT$ from at least 40\,t.u.\ before (15 at aspect 2.5; none in circles
-        or at 1.2). This is a standing property of the site, 5--8\% of the barrier (14\% at aspect 2.5), not a trigger.
+  \item The restoring force on the escaper stays at $F_0\approx-14$ to $-17\,\kT$/cell at aspect $\geq1.4$ ($-12$ to $-18$ over all aspects; negative pulls towards the wall)
+        up to and through departure. It is indistinguishable from the controls'.
+  \item The cost of moving 6 cells in, $E_6$, falls by 6--13\,$\kT$ from $-40$ to $-10$\,t.u.\ and by a further 11--16\,$\kT$ in the last 10\,t.u.\ (aspect $\ge1.4$; 16 in circles).
+  \item In elongated cavities (aspect $\ge1.4$) escape sites are elastically cheaper than control sites by 9--18\,$\kT$ already at $-40$\,t.u.\ (16 at aspect 1.6, 18 at 2.5),
+        8--16\% of the barrier, against 2.1 in circles and 3.5 at aspect 1.2.
 \end{itemize}
 So the escaper leaves against an intact elastic barrier.
-%% K 44 values: computed from etsg_shapes_reg_K44.npy by the audit sub-pass (audit_si.md l.716-719); per-aspect tables in figs/v3/si/scripts/etsg_*_K44.txt.
+%% K 44 values, validated tracker: figs/cand/scripts/etsg_shapes_K44_vt_10s.txt (plot_etsg_v3_vt.py; 3-seed check etsg_shapes_K44_vt_3s.txt). E6(-40)-E6(-10) at aspect >= 1.4:
+%% 8.4/6.4/11.7/13.3 (1.4/1.6/2/2.5); E6(-10)-E6(0) 11.3/15.7/12.8/13.6, circles 16.4. Old-chain values (etsg_shapes_reg_K44.npy) replaced.
 
 \begin{figure}[h]\centering
 \includegraphics[width=\textwidth]{fig_etsg_shapes}
-\caption{Depleting escapes in the shape sweep, aligned on departure, by aspect ratio (solid: escaper; dashed: control, another wall $+\half$ in the same region and frame). (a) Tilt projection
-$\cos\tau$ (1 = head into the bulk); (b) elastic force $F_0$ on the defect along the inward normal ($<0$ pulls towards the wall); (c) Frank-energy cost of moving the defect 6 cells in.
-Frank energies with one constant, $K=44\,\kT$; events identified with the earlier 2\,t.u.\ nearest-neighbour tracker.}\label{fig:s_etsg}
+\caption{Depleting escapes in the shape sweep (validated tracker, 10 seeds), aligned on departure, by aspect ratio (solid: escaper; dashed: control, another wall $+\half$ in the same region
+and frame; legend: number of escapes); means $\pm$ standard errors. (a) Tilt projection $\cos\tau$ (1 = head into the bulk), up to 10 escapes per run; (b) elastic force $F_0$ on the
+defect along the inward normal ($<0$ pulls towards the wall); (c) Frank-energy cost $E_6$ of moving the defect 6 cells in. (b) and (c) at $-40$, $-10$ and 0\,t.u.\ (controls at $-40$
+and 0), for up to 3 escapes per run in seeds 1--3 and 1 in seeds 4--10; Frank energies with one constant, $K=44\,\kT$.}\label{fig:s_etsg}
 \end{figure}
 
 \paragraph{Untilting first, then a local inward jet (Fig.~\ref{fig:s_selfflow}).}
 \begin{itemize}
   \item In these events the escaper untilts over $\approx40$\,t.u.: in the 12 fine-flow runs $\cos\tau$ rises from 0.14 at $-40$\,t.u. to 0.72 at departure (Fig.~\ref{fig:s_selfflow}b);
-        in the shape sweep the controls stay flat and the onset is the same at every aspect and size (Fig.~\ref{fig:s_etsg}a). The validated run-up (above) reaches the same value
+        in the shape sweep it rises from 0.40 to 0.79 (aspect 1.4) and from 0.25 to 0.70 (aspect 2.5) over the same 40\,t.u., from $-40$\,t.u.\ on
+        at every aspect, while the controls stay flat (0.26--0.43 at aspect $\ge1.4$) (Fig.~\ref{fig:s_etsg}a). The validated run-up (above) reaches the same value
         at departure (0.72) but separates from the residents only $\approx20$\,t.u.\ before.
   \item The inward flow at the defect (within 2 cells) rises only from $\approx-20$\,t.u., to 0.23 cells/t.u.\ at departure. In a ring 4--8 cells around it the flow stays flat or slightly
         \emph{outward} ($-0.01$ to $-0.02$). The burst is local to the defect.
@@ -1015,12 +1024,13 @@ $\approx-0.02$ and by pinning. Untilting raises the inward projection and lets t
 triples between 2 and 4 cells and the defect runs away. It leaves on a $\mathcal Q=0$ line, like a free $+\half$.
 
 \paragraph{Tips and flanks (Fig.~\ref{fig:s_etsgreg}).} With the validated tracker, tips and flanks leak at similar rates per wall defect from aspect 1.4 on
-(Sec.~\ref{si:shapes}); only at the onset (aspect 1.2) do escapes start at the tips. By wall region the depleting escapes share the same run-up: the tip layer is less tilted
+(Sec.~\ref{si:shapes}); only at the onset (aspect 1.2) do escapes start at the tips. By wall region (earlier nearest-neighbour tracker, 3 seeds) the depleting escapes share the same run-up: the tip layer is less tilted
 as a whole (controls $\cos\tau=0.46$--0.47 against 0.25--0.30 elsewhere), and in the flow (36 runs: 190 tip, 140 mid, 81 flank escapes) the jet coefficient is 0.82--0.90
 and 87--91\% land on a $\mathcal Q=0$ line in every region.
 \begin{figure}[h]\centering
 \includegraphics[width=\textwidth]{fig_etsg_reg}
-\caption{As Fig.~\ref{fig:s_etsg} (one constant, $K=44\,\kT$; events from the earlier 2\,t.u.\ tracker), by wall region (tip, mid, flank by the ellipse angle parameter), pooled over aspect $\ge1.4$.}\label{fig:s_etsgreg}
+\caption{As Fig.~\ref{fig:s_etsg} (one constant, $K=44\,\kT$), by wall region (tip, mid, flank by the ellipse angle parameter), pooled over aspect $\ge1.4$ (earlier nearest-neighbour
+tracker; 3 seeds).}\label{fig:s_etsgreg}
 \end{figure}
 %% sources: T/energetics/etsg_reg.txt, regsplit_ff36.txt. DROPPED (A11, audit): 'tips leak 2-2.5x faster' (validated: tip/mid/flank 0.145/0.163/0.175), '61 vs 5', '~40 % at tips',
 %% flank sites 7-9 kBT cheaper and tip mu_n 0.0005 (old-chain event selection, side details).
@@ -1064,7 +1074,9 @@ escape route of Sec.~\ref{si:escape}. In circles the $-\half$ layer gains about 
 at $R\approx1.25\,\la$ for $k=-6$, fewer in larger circles at the same $k$; 13.0 at aspect 2 from seeded starts, unique from 12 and 14), with bulk charge $+0.65$ to $+0.8$
 (circle) and $+0.4$ to $+0.5$ (aspect 2).
 The gain is set by crowding: in the sweep circles it reaches the full 2 for wall densities $\rho\gtrsim0.09$ at $R_\mathrm{eq}\geq1.5\,\la$ ($1.8$--$2.1$; 2.0 at $R_\mathrm{eq}=2\,\la$), and is
-$0.1$--$0.3$ for the sparsest walls at $R_\mathrm{eq}\geq1.5\,\la$. The shortfall at intermediate crowding relative to the continuum is open. Wall $-\half$ also keep a restoring force in active ellipses ($k=-6$, 2 seeds: $-1.8$ to $-2.1$ at 2.5--3 cells; passive, aspect 2: $-2.6$; nearest-neighbour tracker; not rechecked).
+$0.1$--$0.3$ for the sparsest walls at $R_\mathrm{eq}\geq1.5\,\la$. The shortfall at intermediate crowding relative to the continuum is open. Wall $-\half$ also keep a restoring force in active ellipses ($k=-6$, 2 seeds: $-1.8$ to $-2.1$ at 2.5--3 cells; passive, aspect 2: $-2.6$), and across the 10-seed mirror
+sweep ($-1.2$ to $-1.7$ at 2--3 cells, circle-like and elongated alike).
+%% source: T/selfprop/restoring_mirror_vt.txt (validated tracker; mirror sweep s01-s10, bins [2,2.5) and [2.5,3): -1.24 to -1.67).
 \paragraph{Lock and tilt of wall $-\half$.} For a wall defect of charge $s_d$ whose director field is $\theta=s_d\alpha+\theta_0$, the arm pointing at the nearest wall point
 carries the wall director, so its tilt from the outward normal is $\tau=\psi_\mathrm{rel}/(1-s_d)$ modulo $\pi/(1-s_d)$, with $\psi_\mathrm{rel}$ the anchoring angle
 relative to the normal. For $+\half$ this is the lock $\tau=2\psi_\mathrm{rel}$; for $-\half$ it is $3\tau=2\psi_\mathrm{rel}$ (mod $2\pi$; $\tau$ is defined modulo
