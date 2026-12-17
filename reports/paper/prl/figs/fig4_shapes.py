@@ -139,7 +139,7 @@ ax.legend(loc="lower right", fontsize=6); label(ax, "d")
 
 # (e) run-up
 ax = fig.add_subplot(gb[0, 1])
-if os.environ.get("PRL_F4E_BANDS", "0") == "1":   # candidate (user 2026-12-16): run-bootstrap error bars, 25-75% bands over events, faint single escapes
+if os.environ.get("PRL_F4E_BANDS", "1") == "1":   # candidate (user 2026-12-16): run-bootstrap error bars, 25-75% bands over events, faint single escapes
     B = np.load(T + "/crowd_protect/runup/runup_bands.npz"); tl = B["lag_tu"]
     for kd, col, mk, lab, ls_ in (("ctl", GREY, "s", "Resident", "--"), ("esc", RED, "o", "Escaper", "-")):
         Z = B[kd]; ax.fill_between(tl, Z[:, 2], Z[:, 3], color=col, alpha=0.16 if kd == "esc" else 0.22, lw=0, zorder=1)
@@ -157,7 +157,7 @@ else:
         ax.errorbar(2 * np.array(ls_), m, e, color=col, marker=mk, ms=2.8, capsize=1.5, lw=1.0, ls="-" if kd == "esc" else "--", label=lab)
 ax.axvline(0, color="0.7", lw=0.6, ls=":")
 ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$")
-if os.environ.get("PRL_F4E_BANDS", "0") == "1": ax.legend(loc="upper left", fontsize=5.5, ncol=1, handlelength=1.2, handletextpad=0.3, borderaxespad=0.15, labelspacing=0.25, framealpha=0.0)
+if os.environ.get("PRL_F4E_BANDS", "1") == "1": ax.legend(loc="upper left", fontsize=5.5, ncol=1, handlelength=1.2, handletextpad=0.3, borderaxespad=0.15, labelspacing=0.25, framealpha=0.0)
 else: ax.legend(loc="upper left", fontsize=6)
 label(ax, "e")
 
