@@ -65,7 +65,7 @@ wall defects of charge $\operatorname{sgn}(k)\,\half$ in passive cavities (at $k
 normal angle is not monotonic along a concave neck, from the polar angle about the centre. Arclength-uniform anchoring keeps the local density of imposed defects
 uniform along non-circular walls. In passive validation runs the wall director follows the imposed axis (alignment 0.96--0.99), the tracker finds exactly
 $2|k|$ defects with net charge $k$ in every frame, and $-k$ runs are exact mirror images. The anchoring is imposed cell by cell and fails when neighbouring
-imposed defects come closer than about 6--7 cells; all results use imposed densities $\rho=2|k|/P\le0.15$ (alignment $\approx0.90$ at 0.15, 0.93--0.97 at 0.10).
+imposed defects come closer than about 6--7 cells; all results use imposed densities $\rho=2|k|/P\le0.15$ (alignment $\approx0.90$ at 0.15, 0.93--0.97 at 0.10), apart from six circles at $\rho=0.16$ in the crowding analysis (Sec.~\ref{si:tilt}).
 
 \paragraph{Cavities.} Circles of radius $R=|k|/(\pi\rho)$ for winding $k$ and imposed density $\rho$; ellipses of aspect ratio $\varepsilon$ and Cassini ovals
 (curves of constant product of the distances to two foci; shape parameter $\beta_C=b/a_C$, with $b^2$ that product and $a_C$ half the distance between the foci) at fixed area; equivalent radius $R_\mathrm{eq}=\sqrt{\mathrm{area}/\pi}$. The aspect ratio of a shape is
@@ -73,7 +73,7 @@ the ratio of its overall extents along and across its long axis. Each cavity sit
 particles is set to 20 times the cavity area. Sizes are given in units of the active length $\la$.
 
 \paragraph{Active length.} We use $\la=22.2\pm0.3$ cells at $\zeta=0.07$, measured as $\sqrt{\mathcal A/\langle N\rangle}$ with $\mathcal A$ the box area and $\langle N\rangle$ the mean number of defects in a
-$200\times200$ periodic box, as in Ref.~\cite{Kozhukhov2024} (stationary part chosen automatically, errors from the integrated autocorrelation time).
+$200\times200$ periodic box, following the definition of Ref.~\cite{Kozhukhov2024}; here the stationary part of each run is chosen automatically and the errors come from the integrated autocorrelation time.
 A $100\times100$ box gives $21.4\pm0.5$. For the activity checks the cavity sizes were scaled with $\la\propto\zeta^{-1/2}$.
 The active length depends weakly on the flow-alignment parameter: $\la=26.9$, 24.8, 23.6, 22.6, 21.7, 19.8 and 16.7 cells at $\lambda=0.8$, 1.2, 1.5, 2, 3, 4 and 6
 ($200\times200$ boxes, 2 seeds each, agreeing within 1.4 cells). Sets at $\lambda\neq2$ are labelled with $\la(\lambda=2)$; with the measured $\la(\lambda)$ the
@@ -180,7 +180,7 @@ The tilt coherence of a frame is $C=|\langle e^{i\tau_j}\rangle_j|$ over its wal
 wall defects share one tilt. The common tilt of a frame is $\arg\langle e^{i\tau_j}\rangle_j$. We quote either the mean $|\tau_j|$ over all wall defects or the tilt of
 the coherent layer, the median $|\arg\langle e^{i\tau_j}\rangle_j|$ over frames with $C>0.9$; the latter is used wherever the layer is not always coherent. Signed tilts
 are signed with the circulation at the same time. The lock (Sec.~\ref{si:lock}) is tested per defect, by regressing each defect's tilt fluctuation $\delta\tau_j$
-on its angular displacement $\delta\phi_j$ from the frame's regular ring, with sub-cell core positions (below).
+on its azimuthal displacement $\delta\phi_j$ (an angle, not an arc length) from the frame's regular ring, with sub-cell core positions (below).
 
 \paragraph{Flow.} Flow fields are averages over the output interval (2--100\,t.u., depending on the set). Over the cells inside the cavity we compute the mean
 azimuthal velocity about the centre (counter-clockwise positive), its modulus per frame $|\langle v_\phi\rangle|$, the rms speed $v_\mathrm{rms}$, the mean
@@ -252,7 +252,7 @@ predicts. The passive cavity is the exception to the passive rule of $2|k|$ wall
 \begin{figure}[!htbp]
 \includegraphics[width=0.8\textwidth]{maps_circles}
 \caption{Time-averaged defect density in circles, $k=6$ ($+\half$ blue, $-\half$ orange; log scale, the same in every panel). (a) Passive: all 12 $+\half$ at the wall.
-(b)--(f) Active, increasing $R/\la$ (each title gives the mean number of $\pm\half$ per frame). Above $R\approx0.8\,\la$ the wall holds 10 sharp sites and the bulk a net $+1$;
+(b)--(f) Active, increasing $R/\la$ (each title gives the mean number of $\pm\half$ per frame). For $0.8\lesssim R/\la\lesssim2.2$ the wall holds 10 sharp sites and the bulk a net $+1$;
 wall count and bulk charge against $R/\la$ for $k=2$--10 are in main-text Fig.~1(f).}\label{fig:s_maps}
 \end{figure}
 
@@ -280,18 +280,18 @@ with $\theta_w$ the anchoring angle and $\kappa=d\phi_\perp/ds$ the wall curvatu
 \paragraph{Testing the lock.} A concentration test, $|\langle e^{i(\tau_j-p\phi_j)}\rangle_j|$ scanned in $p$, peaks at $p=2k-2$ (0.95--0.99 in active circles) but
 also at $p=0$: on an evenly spaced ring of $2k-2$ defects $(2k-2)\phi_j$ is the same at every site, so the scan aliases and shows only a common tilt on a regular
 ring. The discriminating test uses the fluctuations: in frames with exactly $2k-2$ wall $+\half$ we regress each defect's tilt deviation $\delta\tau_j$ on its
-angular displacement $\delta\phi_j$ from the frame's best-fitting regular ring, with sub-cell core positions (Sec.~\ref{si:observables}). In units of $2k-2$ the slope is
+azimuthal displacement $\delta\phi_j$ (an angle, not an arc length) from the frame's best-fitting regular ring, with sub-cell core positions (Sec.~\ref{si:observables}). In units of $2k-2$ the slope is
 \begin{itemize}
-\item 0.90--1.03 in driven passive layers with the shear confined to the outer 3 cells ($k=4$--16; correlation 0.81--0.94), and 0.80--0.96 under a disk-driven vortex ($k=6$--13);
-\item 0.80--0.86 in crowded active circles ($k\geq10$, $R=31.83$; correlation 0.78--0.88);
-\item 0.37--0.68 in sparse active circles ($k=3$--6; correlation 0.48--0.83).
+\item 0.85--0.98 in driven passive layers with the shear confined to the outer 3 cells ($k=4$--16; correlation 0.81--0.94), and 0.77--0.92 under a disk-driven vortex ($k=6$--13);
+\item 0.77--0.83 in crowded active circles ($k\geq10$, $R=31.83$; correlation 0.78--0.88);
+\item 0.34--0.68 in sparse active circles ($k=3$--8; correlation 0.48--0.83).
 \end{itemize}
 For comparison, the static one-constant field gives exactly 1 for a rigid shift of the whole ring (the zero mode) and, for one defect displaced with its neighbours
 held fixed, 0.97 falling to 0.75 of $2k-2$ from $k=3$ to 20. Driven passive layers therefore follow the full lock (their fluctuations are collective), crowded active
 layers sit at the single-defect value, and sparse active layers keep a deficit. Rounding the cores to the grid biased the crowded slopes low by 0.06--0.14 and the
 sparse ones by at most 0.05. The collective lock is confirmed independently by the registry: across 1454 active runs the shift of the ring from the homeotropic points,
 $\arg Z_{2k-2}$ with $Z_{2k-2}=\langle e^{i(2k-2)\phi_j}\rangle_j$, follows the common tilt with slope 1.00.
-%% sources: T/chi1/lock_slope_check.txt (scan, aliasing), lock_slope_subcell.txt (slopes, grid -> sub-cell), lock_slope_driven.txt; static single-defect values: RESEARCH 2026-11-27 09:59
+%% sources: T/chi1/lock_slope_check.txt (scan, aliasing), lock_slope_subcell_v2.txt (slopes, grid -> sub-cell; v2 regresses on the azimuth, 17 Dec 2026), lock_slope_driven.txt; static single-defect values: RESEARCH 2026-11-27 09:59
 %% (no .txt; SUPERSEDED.md quotes 0.97 -> 0.57 'with d/a', not found in any output; RESEARCH gives 0.97 -> 0.75 for k 3 -> 20); T/lockshift/lock_shift.txt (1454 runs, slope 1.00).
 %% HYPOTHESIS (RESEARCH): the sparse deficit is set by the turbulent near-wall flow holding the tilt of a sparse defect independently of its exact position.
 %% Withdrawn (SUPERSEDED #4): 'mean resultant 0.99 in ~150 000 frames' and the shape/mirror concentrations 0.91-0.97 / 0.96 (same aliasing).
@@ -515,8 +515,8 @@ the residual with $\lambda$ remains unexplained.
 \paragraph{Observation.} Across the circle sweep ($\lambda=2$; Fig.~\ref{fig:s_crowdobs}), the coherent-layer tilt falls from $64.6^\circ$ at wall density
 $\rho=2k/P=k/\pi R\approx0.04$ to $44.2^\circ$ at 0.14, and it collapses on the wall-defect spacing $\ell_s=2\pi R/(2k-2)$ ($1.7^\circ$ rms against a raw $7^\circ$): it is
 $\approx64^\circ$ for $\ell_s\gtrsim20$ cells, $60^\circ$ at $\ell_s\approx15$ and $\approx42^\circ$ at 7. The fall is continuous and saturating, without a threshold
-($\tau\approx65.0^\circ-93^\circ e^{-\ell_s/\ell_{s,0}}$ with $\ell_{s,0}\approx5$ cells, $2.1^\circ$ rms over 496 circles). Ellipses and ovals show the same fall in their local tilt,
-and passive layers under an imposed vortex fall as steeply ($69\to54^\circ$ between $\ell_s=20$ and 7.7), so activity is not needed. $\arccos(1/\lambda)$ is therefore the
+($\tau\approx65.0^\circ-93^\circ e^{-\ell_s/\ell_{s,0}}$ with $\ell_{s,0}\approx5$ cells, $2.1^\circ$ rms over 496 circles, six of them at $\rho=0.16$). Ellipses and ovals show the same fall in their local tilt,
+and passive layers under an imposed vortex fall as steeply ($69\to54^\circ$ between $\ell_s=20$ and 8.3), so activity is not needed. $\arccos(1/\lambda)$ is therefore the
 limit reached by sparse layers. The drop vanishes at large $\lambda$: sparse ($k=6$) and crowded ($k=14$) coherent-layer tilts in circles of area 2500 are $62.5/47.6^\circ$
 ($\lambda=2$), $71.9/65.7^\circ$ (3), $74.9/71.2^\circ$ (4) and $78.0/77.4^\circ$ (6), with the full layer and bulk $+1$ throughout.
 %% sources: T/tiltcrowd/crowd_onset.txt (fit, bins), tiltlaw/robust sets for the lambda pairs; theory report Sec. 5.1.
@@ -556,11 +556,11 @@ magnitude 4--$9^\circ$). The continuum reproduces a drop of 7.7--$10.7^\circ$ at
 (a) Mean wall-defect tilt $|\tau|$ against $\lambda$: over all frames (open, dashed) and over coherent frames, $C>0.9$ (filled; shown where $\geq5\%$ of frames are coherent);
 line: $\arccos(1/\lambda)$. Below $\lambda=2$ a partial common tilt remains and the coherent-frame tilt approaches $\arccos(1/\lambda)$, while the all-frame mean mixes incoherent
 frames of both signs. (b) Wall $+\half$ count minus $2k-2$. (c) Tilt coherence $C$.}\label{fig:s_tiltlaw}
-%% figs/v3/si/fig_tiltlaw.pdf (coherent-frame tilt from T/energetics/tiltlaw_coherent.npy; that script uses all frames, tiltlaw.py the second half: <= 2 deg difference).
+%% figs/v3/si/fig_tiltlaw.pdf (coherent-frame tilt from T/energetics/tiltlaw_coherent.npy, second half of each run; tiltlaw.py cuts the first half twice: 62.6 vs 63.0 deg, REVIEW_FIXES_20261217 B6).
 \end{figure}
 \begin{figure}[!htbp]
 \includegraphics[width=\textwidth]{fig_tiltcrowd_obs}
-\caption{Tilt of the coherent wall layer (frames with $C>0.9$) against the wall-defect spacing. (a) Active circles, $\lambda=2$, $k=2$--10, $0.8\le R/\la\le2.2$, 10 seeds.
+\caption{Tilt of the coherent wall layer (frames with $C>0.9$) against the wall-defect spacing. (a) Active circles, $\lambda=2$, $k=2$--10, $0.8\le R/\la\le2.2$, 10 seeds (and six runs at $\rho=0.16$, 3 seeds).
 (b) Elongated cavities: local tilt of locally coherent triplets against the local site spacing (10 seeds). (c) Passive layers under an imposed vortex (two amplitudes) and active layers
 at $R=1.43\,\la$.}\label{fig:s_crowdobs}
 \end{figure}
@@ -632,8 +632,8 @@ layer (Sec.~\ref{si:swirl}); at $\varepsilon=2$ the ejection is partial (10--11)
 
 \paragraph{How the layer is lost} (Fig.~\ref{fig:s_mech}; validated tracker unless labelled).
 \begin{itemize}
-\item \emph{Escape-driven.} Per wall defect and 20\,t.u., the escape probability at aspect $\geq1.4$ is 0.158, 0.099, 0.037, 0.013 and 0.0090 at $\rho=0.04$, 0.06, 0.09, 0.12 and 0.14,
-against 0.0023--0.0050 in circles and 0.0040--0.029 at aspect 1.1--1.3: escapes are 4--30 times more frequent in elongated cavities, most at low density. Coherence switches the leak
+\item \emph{Escape-driven.} Per wall defect and 20\,t.u., the median escape probability over runs at aspect $\geq1.4$ is 0.158, 0.099, 0.037, 0.013 and 0.0090 at $\rho=0.04$, 0.06, 0.09, 0.12 and 0.14,
+against 0.0023--0.0050 in circles and 0.0040--0.029 at aspect 1.1--1.3 (Fig.~\ref{fig:s_mech}a shows means): escapes are 4--30 times more frequent in elongated cavities, most at low density. Coherence switches the leak
 on: at aspect $\geq1.1$, runs with a coherent layer ($C>0.85$) leak 4--10 times less than incoherent runs at the same density ($3.3\times10^{-2}$ against $1.6\times10^{-1}$ at
 $\rho=0.04$; $7.9\times10^{-4}$ against $8.2\times10^{-3}$ at 0.14). At the onset (aspect 1.2) escapes start at the tips (0.012 against 0.004 on the flanks per 20\,t.u.); from aspect
 1.4 every region leaks alike (sparse walls: tip 0.145, middle 0.163, flank 0.175).
@@ -724,15 +724,15 @@ level of the cavity, i.e.\ inside the wall contour scaled by 0.6 (0.8) about the
 instead of the charges present in the layer changes the numbers but not the picture (values in brackets below).
 
 \paragraph{Circles.} An evenly spaced ring is invisible from inside, leaving 2.2\,$\kT$ of field in the inner 60\% (Fig.~\ref{fig:s_shield}). Measured full layers
-(703 frames) leave 23\,$\kT$ (19--28), almost all from small angular scatter of the recorded positions (the measured angles at the mean depth give 22.7\,$\kT$); this field points
+(703 frames) leave 23\,$\kT$ (18--28), almost all from small angular scatter of the recorded positions (the measured angles at the mean depth give 22.7\,$\kT$); this field points
 in a different direction in every frame and averages out. In contrast, a single vacancy or an extra wall defect is an unscreened half-charge whose logarithmic field spans the
-cavity: 194\,$\kT$ (vacancy) and 189\,$\kT$ (extra). Consistently, after a bulk $+\half$ defect enters the layer, the next exit comes 4--6 times sooner than chance, and it is
-another defect in 56--79\% of cases, anywhere on the ring (nearest-neighbour tracker; not rechecked): the count-locked ring fixes how many defects sit at the wall, not which ones.
+cavity: 194\,$\kT$ (vacancy) and 189\,$\kT$ (extra). Consistently, when a bulk $+\half$ defect enters the layer and settles there (it stays out of the bulk for 20\,t.u.), another wall defect leaves 1.9 times sooner
+than chance, preferentially near the entry site (shape-sweep circles; most entering defects instead leave again within a few frames): the count-locked ring fixes how many defects sit at the wall, not which ones.
 
 \paragraph{Elongated cavities.} An ideally filled aspect-2 ellipse leaves 19\,$\kT$ [36], and the measured depleted, unevenly spaced layers 238\,$\kT$ [307; median]:
 the interior is tilted toward the largest gaps. Thus, the gaps, not the count, destroy the shielding.
-%% sources: theory_report/sec_escape_draft.tex (shielding paragraph); bulkdyn/shielding_layer.txt, vacancy_field.txt, ddg.txt, review_shielding.txt (circle review: masking,
-%% jitter), review_ellipse.txt (tips, flux bracket), shielding_mirror.txt; circles10/circles10_summary.txt (10-seed DDG 3.9x). Review with B. Loewe completed 2026-10-20.
+%% sources: theory_report/sec_escape_draft.tex (shielding paragraph); bulkdyn/shielding_layer.txt, vacancy_field.txt, ddg_vt.txt (validated tracker, 10 seeds; replaces ddg.txt), review_shielding.txt (circle review: masking,
+%% jitter), review_ellipse.txt (tips, flux bracket), shielding_mirror.txt; 10-seed circle sweep DDG now in ddg_vt.txt (settled entries 1.6x; old circles10_summary.txt 3.9x superseded); panels (f, g): figs/cand/vacancy_field_vt.txt. Review with B. Loewe completed 2026-10-20.
 %% All values computed at K = 32.5 and multiplied by 44/32.5 = 1.354 (exact: one-constant energies are linear in K). Ideal ring 1.6 (shielding_layer.txt, as main text) x 1.354 = 2.2.
 %% Dropped: '75 kBT next to gaps' (no output file); 'consistent with tip escapes' (tip excess not confirmed by the validated tracker).
 \begin{figure}[!htbp]
@@ -746,13 +746,17 @@ $+\half$ from the simulations ($n_+$ the local number density of $+\half$). (f) 
 \section{How a wall defect leaves}\label{si:escape}
 The shape sweep (Sec.~\ref{si:shapes}) showed that elongated cavities lose wall defects by single escapes. Here we follow those escapes in time.
 
-\paragraph{Run-up with the validated tracker.} Every escape of a resident wall $+\half$ (in the band for at least 20\,t.u., deeper than 6 cells within 20\,t.u.\ of its last
-frame in the band and not back) in the 10-seed shape sweep, aligned on departure, against a resident control of the same run (main-text Fig.~4e). Pooled over aspect
-$\geq1.4$, escapers untilt from $|\tau|\approx81^\circ$ at $-40$\,t.u.\ to $44^\circ$ at departure, mostly in the last $\approx25$\,t.u., while resident controls stay at
-65--$72^\circ$ ($\langle\cos\tau\rangle$ 0.14 to 0.65 against 0.28--0.38). The escaper is not less tilted than its neighbours beforehand: it starts more tilted, nearly along
-the wall. In crowded walls ($\rho\geq0.105$) escapers stay more tilted than residents ($\approx80$--$84^\circ$ against $59^\circ$) until $\approx10$\,t.u.\ before leaving,
-and then untilt quickly ($46^\circ$ at departure).
-%% source: T/crowd_protect/runup/runup_v2.py -> runup_v2.txt (validated tracker; rows are escape x lag samples, 162 371 at aspect >= 1.4); replaces the old-chain run-up.
+\paragraph{Run-up with the validated tracker.} Every escape of a resident wall $+\half$ in the 10-seed shape sweep, aligned on departure, against a resident control of the same
+run (main-text Fig.~4e). As for the controls, the escaper must be in the wall band at every frame from 40\,t.u.\ before departure (departure: deeper than 6 cells within
+20\,t.u.\ of its last frame in the band and not back); 120\,212 of the 154\,275 complete escapes at aspect $\geq1.4$ (78\%) qualify, against 151\,341 controls. Pooled over aspect
+$\geq1.4$, escapers start at $\langle\cos\tau\rangle=0.25$ ($|\tau|\approx73^\circ$) at $-40$\,t.u.\ and track the residents (0.28, $71.5^\circ$) until $\approx-20$\,t.u.\ (0.37 against
+0.36; $65^\circ$ against $66^\circ$); they then untilt to 0.72 ($|\tau|\approx38^\circ$) at departure, while the residents stay at $\approx65^\circ$. The escaper's depth stays at
+$\approx1.6$--1.7 cells until $\approx-14$\,t.u. In sparse walls ($\rho<0.075$) escapers equal residents at $-40$\,t.u.\ ($\approx78$--$80^\circ$) and untilt from $\approx-30$\,t.u.;
+in crowded walls ($\rho\geq0.105$) escapers are \emph{more} tilted than residents (72--$81^\circ$ against 58--$59^\circ$ at $-20$\,t.u.) until $\approx-10$\,t.u., and then drop to
+40--$44^\circ$ at departure. An earlier, unmatched selection (escapers resident for at least 20\,t.u.) included defects still arriving from the bulk at early lags, which made escapers
+appear to start at $\approx80^\circ$.
+%% source: T/crowd_protect/runup/runup_v2.py -> runup_v2.npy; summarize_runup_matched.py -> runup_matched.txt (validated tracker, matched selection, 17 Dec 2026: 120 212 of 154 275
+%% complete escapes, 151 341 controls; aspect >= 1.4, no circles). Supersedes runup_v2.txt (unmatched selection; 162 371 escapes), which replaced the old-chain run-up.
 
 \paragraph{Event sets for the detailed analyses.} The analyses below use \emph{depleting} escapes: a wall $+\half$ defect that has been in the 4-cell wall band for
 at least 40\,t.u.\ leaves a layer that already holds at most $2k-2$ defects, no other defect takes its place, and the vacancy persists for 10--50\,t.u. These sets were selected
@@ -784,9 +788,10 @@ Frank energies with one constant, $K=44\,\kT$; events identified with the earlie
 
 \paragraph{Untilting first, then a local inward jet (Fig.~\ref{fig:s_selfflow}).}
 \begin{itemize}
-  \item In these events the escaper untilts over $\approx40$\,t.u.: $\cos\tau$ rises from 0.14 at $-40$\,t.u. to 0.72 at departure, while controls stay flat; the onset is the same at
-        every aspect and size (Fig.~\ref{fig:s_etsg}a). The validated run-up (above) agrees.
-  \item The inward flow at the defect (within 2 cells) rises only from $\approx-20$\,t.u., to 0.24 cells/t.u.\ at departure. In a ring 4--8 cells around it the flow stays flat or slightly
+  \item In these events the escaper untilts over $\approx40$\,t.u.: $\cos\tau$ rises from 0.14 at $-40$\,t.u. to 0.72 at departure in the 12 fine-flow runs (Fig.~\ref{fig:s_selfflow}b);
+        in the shape sweep the controls stay flat and the onset is the same at every aspect and size (Fig.~\ref{fig:s_etsg}a). The validated run-up (above) reaches the same
+        value at departure (0.72) but separates from the residents only in the last $\approx20$\,t.u.
+  \item The inward flow at the defect (within 2 cells) rises only from $\approx-20$\,t.u., to 0.23 cells/t.u.\ at departure. In a ring 4--8 cells around it the flow stays flat or slightly
         \emph{outward} ($-0.01$ to $-0.02$). The burst is local to the defect.
   \item The excess flow at the core over the ring is the defect's own active jet. For free bulk $+\half$ this excess, projected on the head, is $v_\mathrm{jet}=0.32$\,cells/t.u.
         For the escaper, $v_\mathrm{jet}\cos\tau$ predicts the measured excess at departure (0.23 vs 0.24); near the wall the measured excess is $\approx0.05$ lower (see below).
@@ -854,9 +859,9 @@ the circulation in 94\% of flow frames in circles ($+\half$: 100\%), with a mean
 
 \paragraph{The gain requires a crowded wall.} In circles, the $-\half$ layer gains about 1.5 of the two predicted defects (13.5 of 14 within 4 cells of the wall at
 $R\approx1.25\,\la$ for $k=-6$), with bulk charge $+0.65$ to $+0.8$. It reaches the full $2|k|+2$, with an interior charge of $+1$, only for wall densities
-$\rho=2|k|/P\gtrsim0.09$ at $R_\mathrm{eq}\geq1.5\,\la$ ($1.8$--$2.1$), and gains only $0.1$--$0.3$ for the sparsest walls. Wall-layer traffic (nearest-neighbour tracker; not
-rechecked) shows that the shortfall of sparse walls is one of retention: they receive the most $-\half$ defects, but each stays only $\approx90$\,t.u., against
-$\approx1100$--1350\,t.u.\ in crowded walls. Seeded starts with $2|k|$ and $2|k|+2$ wall $-\half$ defects agree with each other in every cavity tested, and with the sweep within
+$\rho=2|k|/P\gtrsim0.09$ at $R_\mathrm{eq}\geq1.5\,\la$ ($1.8$--$2.1$), and gains only $0.1$--$0.3$ for the sparsest walls. Wall-layer traffic (validated tracker, 10
+seeds) shows that the shortfall of sparse walls is one of retention: they receive the most $-\half$ defects, but each stays only $\approx90$\,t.u., against
+$\approx1700$--2200\,t.u.\ in crowded walls. Seeded starts with $2|k|$ and $2|k|+2$ wall $-\half$ defects agree with each other in every cavity tested, and with the sweep within
 the scatter of 1000-t.u.\ windows: there is no creation barrier.
 \begin{figure}[!htbp]
 \includegraphics[width=\textwidth]{fig_mirror_shapes}
@@ -873,8 +878,7 @@ favourable bulk $+\half$ defect to move; the move lowers the energy in 75--100\%
 wall defect is favourable ($-42\,\kT$), as expected since passive cavities keep all $2k$ at the wall. Yet the steady state is unique: runs seeded with 10, 7 or 4 wall defects (aspect
 2, $k=6$, 4 seeds each) all converge to $7.2\pm0.1$ wall defects and bulk $+2.4$ within 300--700\,t.u., the value of unseeded runs, and circles seeded with 12 (the passive
 arrangement) or 6 wall defects both end at $2k-2=10$ with bulk $+1.0$. The overcharged bulk is thus held up by the active dynamics, against a large elastic preference for a full
-wall: the steady state sits where an exit flux that falls as the layer empties (0.068 per 20\,t.u.\ per wall defect for a full layer, 0.028 with five vacancies; nearest-neighbour
-tracker; not rechecked) meets a refill flux that rises with the vacancies.
+wall: the steady state sits where an exit flux that falls as the layer empties (0.125 per 20\,t.u.\ per wall defect for a full layer, $\approx0.06$ with three to five vacancies) meets a refill flux that rises with the vacancies.
 
 \paragraph{A wall law for the overcharging (Fig.~\ref{fig:s_walllaw}).} Across the whole shape sweep (2250 runs, 10 seeds: circles, ellipses and ovals, three sizes, wall
 defect densities $\rho=2k/P$ from 0.037 to 0.145, with $P$ the wall perimeter) and the periodic channels of the channel limit below. The bulk charge $Q_b$ is the net charge of
