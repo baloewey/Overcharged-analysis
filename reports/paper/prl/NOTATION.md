@@ -10,7 +10,7 @@ Kept as is (one meaning only from now on):
 - U = Maier–Saupe mean-field potential only.
 - Q = Q-tensor; Q_b = bulk charge; 𝒬 = the Okubo–Weiss-type criterion as defined.
 - g(d) = transmitted fraction of the inward jet (as in Fig. 4(d)).
-- A = amplitude (peak speed, cells per t.u.) of the imposed vortex (as in Fig. 2(c)).
+- A = amplitude of the imposed vortex: an azimuthal body acceleration (cells per t.u.²), as in Fig. 2(c) and SI Sec. S6.
 - Γ = rotational mobility in the Q-tensor model. D = slide distance of the layer.
 - ρ = 2|k|/P wall defect density, P = wall perimeter, R = circle radius, R_eq = radius of the circle of equal area.
 - Aspect ratio = major/minor axis length (all shapes; for Cassini ovals measured on the outline).
