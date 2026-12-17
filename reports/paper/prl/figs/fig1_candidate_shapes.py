@@ -18,12 +18,14 @@ from selfflow import load_flow  # noqa
 from edge_criteria import read_with_angle  # noqa
 SH = ROOT + "/runs/shapes_server"; 
 
-# frames picked as typical (scratchpad pick.py, last 25 flow frames of s01-s03): circle = exactly 2k-2 wall +1/2 and bulk +1 with no bulk pairs;
-# ellipse/oval = the median wall count (8 of 2k-2 = 12) with no bulk -1/2
+# frames (user 2026-12-17: bulk defects clearly in the bulk; scratchpad pick2.py): among flow frames in the second half of the runs with the typical wall count
+# (circle: exactly 2k-2 = 10 wall +1/2 and bulk charge +1; ellipse/oval: the median 8 of 12), the frame whose shallowest bulk defect is deepest
+# (circle s01 t 6100: 25.5 cells; ellipse s01 t 5700: 9.2 cells; oval s01 t 8000: 7.5 cells). Wall = +1/2 within 4 cells of the wall (dashed line), as in (f).
+GREEN = "#1b7837"
 PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 0),
-          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s05", 9000),
-          ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s01", 9000),
-          ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s01", 8700)]
+          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s01", 6100),
+          ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s01", 5700),
+          ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s01", 8000)]
 
 
 def snap(ax, run, vm=None, TT=0):
@@ -46,16 +48,21 @@ def snap(ax, run, vm=None, TT=0):
         ax.quiver(XX[2::4, 2::4][m], YY[2::4, 2::4][m], Us[2::4, 2::4][m], Vs[2::4, 2::4][m], color="0.25", scale=14, width=0.004, headwidth=3.5)
     else:
         tt = t[-1]
+    gx = np.arange(W[:, 0].min() - 1, W[:, 0].max() + 1, 0.4); gy = np.arange(W[:, 1].min() - 1, W[:, 1].max() + 1, 0.4); GX, GY = np.meshgrid(gx, gy)
+    from scipy.spatial import cKDTree
+    Dg = cKDTree(W).query(np.c_[GX.ravel(), GY.ravel()])[0].reshape(GX.shape); Dg[~pth.contains_points(np.c_[GX.ravel(), GY.ravel()]).reshape(GX.shape)] = -1
+    ax.contour(GX, GY, Dg, levels=[4.0], colors="k", linewidths=0.6, linestyles=[(0, (2.5, 1.5))], zorder=3)
     f = fr[int(np.argmin(np.abs(t - tt)))]; nwall = 0; nb = [0, 0]
     for x, y, q, a in f:
         dw = np.min(np.hypot(W[:, 0] - x, W[:, 1] - y))
         if q > 0:
-            h = a + np.pi; ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=RED, lw=1.5); ax.plot(x, y, "o", ms=3.0, color=RED, mec="w", mew=0.4)
+            c = RED if dw < 4 else GREEN
+            h = a + np.pi; ax.plot([x - 3 * np.cos(h), x], [y - 3 * np.sin(h), y], color=c, lw=1.5, zorder=5); ax.plot(x, y, "o", ms=3.0, color=c, mec="w", mew=0.4, zorder=6)
             if dw < 4: nwall += 1
             else: nb[0] += 1
         else:
             nb[1] += 1
-            for j in range(3): b = a + 2 * np.pi * j / 3; ax.plot([x, x + 2.0 * np.cos(b)], [y, y + 2.0 * np.sin(b)], color=BLUE, lw=1.2)
+            for j in range(3): b = a + 2 * np.pi * j / 3; ax.plot([x, x + 2.0 * np.cos(b)], [y, y + 2.0 * np.sin(b)], color=BLUE, lw=1.2, zorder=5)
     ax.plot(np.r_[W[:, 0], W[0, 0]], np.r_[W[:, 1], W[0, 1]], "k-", lw=1.0)
     ax.set_aspect("equal"); ax.axis("off")
     return pm, vm, W, nwall, nb, P, tt
@@ -70,18 +77,22 @@ if __name__ == "__main__":
         pm, vm, W, nw, nb, P, tt = snap(ax, run, vm if i > 1 else None, T0); pms.append(pm)
         k = abs(json.load(open(run + "/input.json"))["BC"][0].get("customAnch", 6))
         hy = max(hy, np.ptp(W[:, 1]) / 2)
-        ax._ttl = (f"{ttl}, $k={k}$", f"{nw} wall $+\\frac{{1}}{{2}}$ of $2k-2={2*k-2}$")
+        qb = (nb[0] - nb[1]) / 2; ax._ttl = (f"{ttl}, $k={k}$", f"Wall: {nw} $+\\frac{{1}}{{2}}$ ($2k-2={2*k-2}$)\nBulk charge: " + (f"${qb:+g}$" if qb else "0"))
         print(f"{ttl}: k {k} P {P:.0f} rho {2*k/P:.3f} t {tt:.0f} wall+ {nw} bulk+ {nb[0]} bulk- {nb[1]}")
     for ax in axs:
         x0, x1 = ax.dataLim.x0, ax.dataLim.x1; ax.set_xlim(x0 - 1, x1 + 1); ax.set_ylim(-hy - 1.5, hy + 1.5)
     fig.canvas.draw()
     for i, ax in enumerate(axs):
         bb = ax.get_position(); xc = 0.5 * (bb.x0 + bb.x1)
-        fig.text(xc + 0.012, 0.975, ax._ttl[0], ha="center", va="top", fontsize=6.8); fig.text(xc, 0.575, ax._ttl[1], ha="center", va="top", fontsize=6.2)
+        fig.text(xc + 0.012, 0.975, ax._ttl[0], ha="center", va="top", fontsize=6.8); fig.text(xc, 0.585, ax._ttl[1], ha="center", va="top", fontsize=6.2, linespacing=1.15)
         fig.text(bb.x0 + 0.005, 0.985, f"({'abcd'[i]})", ha="left", va="top", fontsize=8, fontweight="bold")
-    cax = fig.add_axes([0.35, 0.50, 0.30, 0.012]); cb = fig.colorbar([p for p in pms if p is not None][-1], cax=cax, orientation="horizontal")
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], color=RED, marker="o", ms=3, mec="w", mew=0.4, lw=1.5, label="Wall $+\\frac{1}{2}$"), Line2D([], [], color=GREEN, marker="o", ms=3, mec="w", mew=0.4, lw=1.5, label="Bulk $+\\frac{1}{2}$"),
+          Line2D([], [], color=BLUE, marker="1", ms=5, lw=0, label="$-\\frac{1}{2}$"), Line2D([], [], color="k", lw=0.6, ls=(0, (2.5, 1.5)), label="4 cells from wall")]
+    fig.legend(handles=hs, loc="center left", bbox_to_anchor=(0.03, 0.462), ncol=2, fontsize=6, frameon=False, handlelength=1.6, columnspacing=1.0, labelspacing=0.3)
+    cax = fig.add_axes([0.45, 0.47, 0.30, 0.012]); cb = fig.colorbar([p for p in pms if p is not None][-1], cax=cax, orientation="horizontal")
     cb.set_label("Flow vorticity (1/t.u.)", fontsize=6.5, labelpad=1); cb.ax.tick_params(labelsize=6)
-    bot = fig.add_gridspec(2, 2, left=0.0, right=0.99, top=0.39, bottom=0.085, width_ratios=[0.75, 1.6], hspace=0.12, wspace=0.22)
+    bot = fig.add_gridspec(2, 2, left=0.0, right=0.99, top=0.37, bottom=0.085, width_ratios=[0.75, 1.6], hspace=0.12, wspace=0.22)
     axl = fig.add_subplot(bot[:, 0]); F1.lock(axl); label(axl, "e", x=0.05, y=1.02)
     S = F1.sweepB(); cols = plt.cm.viridis(np.linspace(0, 0.92, 9))
     aq = fig.add_subplot(bot[0, 1]); aw = fig.add_subplot(bot[1, 1], sharex=aq)
