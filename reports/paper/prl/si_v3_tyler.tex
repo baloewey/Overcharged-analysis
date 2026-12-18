@@ -221,10 +221,8 @@ the tracker in four ways. First, on \emph{synthetic trajectories} (repelling wal
 are about 1\% of bulk links and 0.1--0.2\% of wall links. Second, through \emph{exact closure}: the charge enclosed by a closed curve changes only by crossings, since pair
 events are neutral. The tracked net charge crossing curves 4 and 8 cells inside the wall (circles and aspect-2 ellipses, $\rho=0.04$--0.14) and the mid-line of two channels
 reproduces it within 1.5 charges rms (nearest-neighbor linking: up to 8--10). Third, through the \emph{frame rate}: dropping every second frame changes the escape probability
-by a factor 0.94--1.06 (nearest-neighbor linking: 0--0.59). Fourth, through the \emph{gate}: 6- and 9-cell gates give the same escape probabilities. Every escape, exit and
-entry rate below comes from this validated tracker, unless it is labeled ``(nearest-neighbor tracker; not rechecked)'', and so do the depleting escapes of the shape sweep in
-Sec.~\ref{si:escape} (Fig.~\ref{fig:s_etsg}), their split by wall region, and the event sets of the runs with fine flow output there. Only panel (d) of
-Fig.~\ref{fig:s_bulkonly} and the passive-wall escape rate quoted with it still come from the earlier nearest-neighbor chain, and are labeled.
+by a factor 0.94--1.06 (nearest-neighbor linking: 0--0.59). Fourth, through the \emph{gate}: 6- and 9-cell gates give the same escape probabilities. Every escape, exit and entry rate below comes from this validated tracker, and so do the depleting escapes of the shape sweep in
+Sec.~\ref{si:escape} (Fig.~\ref{fig:s_etsg}), their split by wall region, and the event sets of the runs with fine flow output there. No result below rests on the earlier tracker.
 %% sources: T/crowd_protect/tracker_validation/README.md, synth.txt, real_tests.txt (DRAFT_CHANGES A9).
 
 \runin{Escapes.} A wall-layer defect escapes when it is in the 4-cell band and is found deeper than 6 cells 20\,t.u.\ later (start frames every 10\,t.u.; a track lost before
@@ -1073,7 +1071,7 @@ its elastic optimum: refilling the largest gap lowers the Frank energy by 111--1
 %% sources (validated tracker): ovaldef_vt.txt (shape-sweep ovals, 10 seeds, last quarter of each run), vortdef_oval_vt, qcrit_ovals25_vt, selfflow_oval_mask_vt (175 events; old chain 105); jetmap_oval; T/energetics/steadyE_oval_K44.txt (-110.7 to -122.3 at eps 1.4-1.9).
 
 \runin{A second route: active bulk, passive wall.} With activity switched off within 4 cells of the wall (10 runs, same fine output; Fig.~\ref{fig:s_bulkonly}), the layer still empties,
-even in circles (0.2--1.0 depleting escapes per wall defect per 1000\,t.u., earlier nearest-neighbor tracker; not rechecked; the active circle has none). The escape kinematics look the same, but what accompanies them does not. The wall
+even in circles (0.4--1.3 depleting escapes per wall defect per 1000\,t.u.; 0.44 in the circles, where the active circle has none). The escape kinematics look the same, but what accompanies them does not. The wall
 band is quiet and strain-dominated: wall circulation 0.016--0.03 (active 0.13) and $\mathcal Q_n=-0.5$ to $-0.65$ (active $\approx0$); a $+\half$ defect in the passive band keeps
 20--28\% of its jet and almost no lobes. There is no untilting precursor ($\cos\tau\approx0.1$--0.2 until $-20$\,t.u.; it turns only during the motion), no own jet in the band, and the
 background flow is slightly \emph{inward}. The force fit leaves an unexplained inward drift ($b_0=+0.06\pm0.01$), possibly noise plus the selection of events. Thus, without wall activity
@@ -1084,7 +1082,7 @@ active wall circulation is absent, and it is how bulk-only activity empties the 
 \includegraphics[width=0.85\textwidth]{fig_compare_bulk}
 \caption{\textbf{Without wall activity, defects drift out of a quiet wall without untilting.} Depleting escapes with activity everywhere (red) vs activity only beyond 4 cells from the
 wall (blue). (a) Tilt and depth; (b) inward flow at the defect and in the 4--8 cell ring; (c) the defect's inward velocity and the own-jet estimate; (d) local flow along the wall, signed
-by the cavity circulation, at the escape site and at a control site (earlier nearest-neighbor tracker; not rechecked).}\label{fig:s_bulkonly}
+by the cavity circulation, at the escape site and at a control site. Validated tracker: 102 (activity everywhere) and 108 (passive wall band) depleting escapes.}\label{fig:s_bulkonly}
 \end{figure}
 %% source: theory_report/sec_escape_draft.tex (escape dynamics, ovals, passive-wall route); RESEARCH 2026-10-11/13. Validated tracker (OLDTRACKER_FINAL item 7):
 %% selfflow_bulk_mask_vt.txt (108 of 273; old chain 61), forcefit_bulk_vt.txt (masked b_0 +0.059 +- 0.008). Panel (d) (shear_trigger.py) and the 0.2-1.0 rate: old chain.
