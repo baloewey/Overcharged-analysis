@@ -148,7 +148,7 @@ if os.environ.get("PRL_F4E_BANDS", "1") == "1":   # candidate (user 2026-12-16):
         Z = B[kd]; ax.fill_between(tl, Z[:, 2], Z[:, 3], color=col, alpha=0.16 if kd == "esc" else 0.22, lw=0, zorder=1)
         ax.errorbar(tl, Z[:, 0], Z[:, 1], color=col, marker=mk, ms=2.0, capsize=0.8, lw=1.0, ls=ls_, label=lab, zorder=4)
     ax.fill_between([], [], [], color="0.6", alpha=0.3, lw=0, label="25--75%")
-    ax.set_xlim(-42, 6); ax.set_ylim(-0.4, 1.12); ax.set_yticks([-0.4, 0, 0.4, 0.8])
+    ax.set_xlim(-42, 6); ax.set_ylim(-0.12, 1.12); ax.set_yticks([0, 0.4, 0.8])
 elif "RU" in globals():
     for c0, col, mk, lab, ls_ in ((1, RED, "o", "Escaper", "-"), (6, GREY, "s", "Resident control", "--")):
         ax.errorbar(RU[:, 0], RU[:, c0], RU[:, c0 + 1], color=col, marker=mk, ms=2.2, capsize=1.0, lw=1.0, ls=ls_, label=lab)
@@ -168,20 +168,21 @@ label(ax, "e")
 Mc, Me = maps("circle_meas"), maps("ellipse_meas")
 ic, rc = median_layer(Mc, lambda x, y: np.hypot(x, y) / R1); ie, re_ = median_layer(Me, lambda x, y: np.hypot(x / A2, y / B2))
 th = np.linspace(0, 2 * np.pi, 400); VM = 400; norm = PowerNorm(0.5, vmin=0, vmax=VM)
-sub = gb[0, 2].subgridspec(1, 2, width_ratios=[1.0, 1.42], wspace=0.05)
+sub = gb[0, 2].subgridspec(2, 1, height_ratios=[1.08 * R1, 1.12 * B2], hspace=0.45); axf = []   # stacked (user 2026-12-18), same scale for both maps
 for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1, "Circle"), (Me, ie, J["ellipse_meas"], A2, B2, "Ellipse 2"))):
-    ax = fig.add_subplot(sub[0, i]); x, y, v, _ = Mm[k]; xs, ys, Gr = grid(x, y, v - np.nanmin(v))
+    ax = fig.add_subplot(sub[i, 0]); axf.append(ax); x, y, v, _ = Mm[k]; xs, ys, Gr = grid(x, y, v - np.nanmin(v))
     im = ax.pcolormesh(xs, ys, np.minimum(Gr, VM).T, cmap="magma_r", shading="nearest", norm=norm, rasterized=True)
     ax.contour(xs, ys, Gr.T, levels=np.arange(25, VM, 25), colors="w", linewidths=0.3, alpha=0.7)
     ax.plot(A_ * np.cos(th), B_ * np.sin(th), "k-", lw=0.8); z = np.array(lay[k]); ax.plot(z[:, 0], z[:, 1], "o", ms=2.6, color=BLUE, mec="w", mew=0.4)
-    ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-A2 * 1.05, A2 * 1.05) if i else ax.set_xlim(-R1 * 1.08, R1 * 1.08)
+    ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-A2 * 1.05, A2 * 1.05); ax.set_ylim(-1.12 * B2, 1.12 * B2) if i else ax.set_ylim(-1.08 * R1, 1.08 * R1)
     ax.set_title(f"{ttl}\n{len(lay[k])} wall $+1/2$", fontsize=6, pad=1, linespacing=1.1)
-    if i == 0: label(ax, "f", x=-0.02, y=1.12)
-cax = fig.add_axes([0, 0, 1, 1]); fig.canvas.draw()
-p0 = fig.axes[-3].get_position(); p1 = fig.axes[-2].get_position()
-cax.set_position([p0.x0 + 0.01, p0.y0 - 0.03, p1.x1 - p0.x0 - 0.02, 0.014])
-cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 25, 100, 225, 400]); cb.ax.tick_params(labelsize=6, length=2)
-cb.set_label("Layer potential on a bulk $+1/2$ ($k_BT$)", fontsize=6.5, labelpad=1)
+cax = fig.add_axes([0, 0, 1, 1])
+def place_f():   # called at the end, after all positions are final: horizontal colour bar under the ellipse; (f) label level with (d), (e), (g)
+    fig.canvas.draw(); q0 = axf[0].get_position(); q1 = axf[1].get_position(); x1 = max(q0.x1, q1.x1)
+    cax.set_position([q1.x0 + 0.01, q1.y0 - 0.035, q1.width - 0.02, 0.012])
+    cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 25, 100, 225, 400]); cb.ax.tick_params(labelsize=6, length=2)
+    cb.set_label("Layer potential on a bulk $+1/2$ ($k_BT$)", fontsize=6.5, labelpad=1)
+    pdd = axd.get_position(); fig.text(min(q0.x0, q1.x0) - 0.005, pdd.y1 + 0.02 * pdd.height, "(f)", fontsize=9, fontweight="bold", va="bottom", ha="right")
 
 # (g) mirror control
 GM = defaultdict(lambda: defaultdict(list))
@@ -201,5 +202,6 @@ label(ax, "g")
 # user 2026-12-18: widen (d) and move (e) right
 pd, pe = axd.get_position(), axe.get_position(); DX = 0.025
 axd.set_position([pd.x0, pd.y0, pd.width + DX, pd.height]); axe.set_position([pe.x0 + 2 * DX, pe.y0, pe.width - DX, pe.height]); axe.set_xticks([-40, -20, 0])   # (e) moves right; right edge moves only DX, clear of (f)
+place_f()
 save(fig, os.environ.get("PRL_F4_OUT", "fig4_shapes"))
 print(f"shielding: circle layer {ic} range0.6 {rc:.1f} kBT (n wall {len(J['circle_meas'][ic])}); ellipse layer {ie} range0.6 {re_:.1f} kBT (n wall {len(J['ellipse_meas'][ie])})")
