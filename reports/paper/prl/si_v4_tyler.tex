@@ -216,7 +216,7 @@ defects (crowded escapers move at $\approx0.7$ cells/t.u.) and undercounts escap
 0.99 of the truth, against 0.61--0.63 for nearest-neighbor linking), by exact closure (the tracked net charge crossing closed curves inside the wall reproduces the change of the
 enclosed charge within 1.5 charges rms), by dropping every second frame (escape probability changed by a factor 0.94--1.06) and by the gate (6- and 9-cell gates agree). Every
 escape, exit and entry rate below comes from this validated tracker, unless it is labeled ``(nearest-neighbor tracker; not rechecked)'', and so do the depleting escapes of the
-shape sweep in Sec.~\ref{si:escape} (Fig.~\ref{fig:s_etsg}); the event sets of the runs with fine flow output there come from the earlier nearest-neighbor chain and are labeled.
+shape sweep in Sec.~\ref{si:escape} (Fig.~\ref{fig:s_etsg}) and the event sets of the runs with fine flow output there.
 %% sources: T/crowd_protect/tracker_validation/README.md, synth.txt, real_tests.txt (DRAFT_CHANGES A9).
 
 \runin{Escapes.} A wall-layer defect escapes when it is in the 4-cell band and is found deeper than 6 cells 20\,t.u.\ later (start frames every 10\,t.u.; a track lost before
@@ -806,11 +806,11 @@ at least 40\,t.u.\ leaves a layer that already holds at most $2k-2$ defects, no 
 elastic energy, we use the shape sweep, with escapes from the validated tracker (Sec.~\ref{si:observables}) and the escape definition of the run-up above: of 88\,206 escapes
 (10 seeds), 16\,836 (19\%) are depleting. We use up to 10 per run (6054 depleting escapes from 762 runs), and compute Frank energies for up to 3 per run in seeds 1--3 and 1 per
 run in seeds 4--10 (1138 events), at $-40$, $-10$ and 0\,t.u.\ (controls at $-40$ and 0). For everything involving the flow, we use runs with flow and defects every 2\,t.u.\ (area
-2500, $k=6$, aspect 1--2), whose events come from the earlier 2-t.u.\ chain (nearest-neighbor tracker; not rechecked): the first 12 for the own jet and its wall blocking, and all 36 (411 depleting escapes) for the vortex lobes and the
+2500, $k=6$, aspect 1--2), with escapes from the same validated tracker and definitions (2818 escapes, 611 depleting, all used): the first 12 (102 depleting escapes) for the own jet and its wall blocking, and all 36 (611) for the vortex lobes and the
 force balance. All curves are aligned on the departure frame (escaper deeper than 6 cells within 20\,t.u.). As a \emph{control}, we take, in the same frame, a randomly chosen
 other wall $+\half$ defect in the same wall region, more than 3 cells from the escaper.
 %% sources: T/energetics/energetics_general_vt.py -> etsg_shapes_vt_cos.log (88 206 validated / 16 836 depleting / 6054 used), etsg_shapes_vt_E_s01-03.npy, _s04-10.npy;
-%% figs/cand/scripts/etsg_shapes_K44_vt_10s.txt (762 runs, 1138 energy events); regsplit_ff36.txt (411; nearest-neighbor chain, not rechecked).
+%% figs/cand/scripts/etsg_shapes_K44_vt_10s.txt (762 runs, 1138 energy events); fine-flow sets: T/energetics/*_vt.py (events_vt; ff12 102, ff36 611 of 2818; old chain 65 / 411).
 
 \runin{Elasticity does not let go.} We compute the Frank energy of the measured defect configurations (point-defect model, one constant $K=44\,\kT$, cores relaxed) with the escaper
 displaced along the inward normal (Fig.~\ref{fig:s_etsg}). The restoring force on the escaper stays at $F_0\approx-14$ to $-17\,\kT$/cell at aspect $\geq1.4$ ($-12$ to $-18$ over all
@@ -830,19 +830,19 @@ the defect 6 cells in. (b) and (c) at $-40$, $-10$ and 0\,t.u.\ (controls at $-4
 one constant, $K=44\,\kT$.}\label{fig:s_etsg}
 \end{figure}
 
-\runin{Untilting first, then a local inward jet.} In these events, the escaper untilts over $\approx40$\,t.u.: $\cos\tau$ rises from 0.14 at $-40$\,t.u. to 0.72 at departure in
+\runin{Untilting first, then a local inward jet.} In these events, the escaper untilts over $\approx40$\,t.u.: $\cos\tau$ rises from 0.18 at $-40$\,t.u. to 0.75 at departure in
 the 12 fine-flow runs [Fig.~\ref{fig:s_selfflow}(b)]. In the shape sweep, it rises from 0.40 to 0.79 (aspect 1.4) and from 0.25 to 0.70 (aspect 2.5) over the same 40\,t.u.,
 from $-40$\,t.u.\ on at every aspect, while the controls stay flat (0.26--0.43 at aspect $\ge1.4$) [Fig.~\ref{fig:s_etsg}(a)]; the
-validated run-up (above) reaches the same value at departure (0.72), but separates from the residents only in the last $\approx20$\,t.u. The inward flow at the defect (within 2 cells)
+validated run-up (above) reaches a similar value at departure (0.72), but separates from the residents only in the last $\approx20$\,t.u. The inward flow at the defect (within 2 cells)
 rises only from $\approx-20$\,t.u., to 0.23 cells/t.u.\ at departure (Fig.~\ref{fig:s_selfflow}). In a ring 4--8 cells around it, the flow stays flat or slightly \emph{outward}
-($-0.01$ to $-0.03$; fluid cells inside the cavity only); the burst is local to the defect. Indeed, the excess flow at the core over the ring is the defect's own active jet. For free bulk $+\half$ defects, this excess,
-projected on the head, is $v_\mathrm{jet}=0.32$\,cells/t.u. For the escaper, $v_\mathrm{jet}\cos\tau$ predicts the measured excess at departure (0.23 vs 0.24); near the wall the
-measured excess is $\approx0.05$ lower (see below). The defect's own inward velocity follows the flow at its core (0.08 at $-10$\,t.u., 0.34 at departure). Untilting and the inward
+($-0.01$ to $-0.04$; fluid cells inside the cavity only); the burst is local to the defect. Indeed, the excess flow at the core over the ring is the defect's own active jet. For free bulk $+\half$ defects, this excess,
+projected on the head, is $v_\mathrm{jet}=0.32$\,cells/t.u. For the escaper, $v_\mathrm{jet}\cos\tau$ predicts the measured excess at departure (0.24 vs 0.24); near the wall the
+measured excess is $\approx0.05$--0.07 lower (see below). The defect's own inward velocity follows the flow at its core (0.06 at $-10$\,t.u., 0.37 at departure). Untilting and the inward
 flow are thus one mechanism: the untilting turns the defect's own jet into the bulk, and the jet carries it out.
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\textwidth]{fig_selfflow_ff12}
-\caption{\textbf{The escaper is carried out by its own jet.} Depleting escapes in the 12 fine-flow runs. (a) Inward flow (toward the cavity center, away from the wall) at the escaper
+\caption{\textbf{The escaper is carried out by its own jet.} Depleting escapes in the 12 fine-flow runs (validated tracker, 102 escapes). (a) Inward flow (toward the cavity center, away from the wall) at the escaper
 (within 2 cells), in the 4--8 cell ring, their difference, the escaper's own inward velocity, and the own-jet estimate $v_\mathrm{jet}\cos\tau$ calibrated on free bulk $+\half$
 defects. (b) Depth and $\cos\tau$.}\label{fig:s_selfflow}
 \end{figure}
@@ -851,7 +851,7 @@ defects. (b) Depth and $\cos\tau$.}\label{fig:s_selfflow}
 the head is \emph{not} reduced near the wall: it is 0.36--0.40\,cells/t.u.\ at depth 0--3 against 0.32 in the bulk. However, its component along the wall normal is. The fraction
 transmitted, $g(d)$ (inward jet over $v_\mathrm{jet}\cos\tau$), is 0.30--0.33 within 2 cells of the wall, 0.58 at 2--3, 0.86 at 3--4 and $\approx1$ beyond 4 cells (0.43--0.47
 within 2 cells in Cassini ovals). This is the no-penetration condition: near the wall, the jet is turned along it. The resulting closed law, inward jet $=0.40\,\cos\tau\,g(d)$,
-predicts the inward jet of the controls exactly (0.056 vs 0.055 at depth 2.1, $\cos\tau=0.34$).
+predicts the inward jet of the controls (0.058 vs 0.055 at depth 2.1, $\cos\tau=0.35$).
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=\textwidth]{fig_jetmap_ff12}
@@ -861,20 +861,24 @@ predicts the inward jet of the controls exactly (0.056 vs 0.055 at depth 2.1, $\
 
 \runin{The wall erases one vortex lobe.} A free $+\half$ defect carries two counter-rotating vortex lobes on either side of its head (lobe vorticity 0.12/t.u.); its
 jet is the flow between them. Near the wall, the lobe on the wall side is absent ($-0.13$ of the free value at depth 1--2, 0.10 at 2--3, 0.35 at 3--4), on the same depth scale as
-$g(d)$. In escapers, the wall-side lobe recovers \emph{before} the defect moves (0.19 at $-10$\,t.u., while still 2.2 cells deep, and 0.46 at departure; controls 0.07--0.14).
+$g(d)$. In escapers, the wall-side lobe recovers \emph{before} the defect moves (0.18 at $-10$\,t.u., while still 2.1 cells deep, and 0.44 at departure; controls 0.07--0.11).
 Untilting swings the lobes such that the wall-side lobe leaves the wall and recovers; the dipole becomes symmetric again and the jet straightens inward.
 
 
 
 \runin{Force balance.} Per frame, we fit the escaper's inward velocity as $v_\mathrm{in}=b_\mathrm{jet}v_\mathrm{jet,in}+b_\mathrm{ring}v_\mathrm{ring}+\mu_n F_0+b_0$
 (own jet $v_\mathrm{jet,in}$, background flow $v_\mathrm{ring}$ in the 4--8 cell ring and elastic force $F_0$, all along the inward normal; normal mobility $\mu_n$; fit
-coefficients $b_\mathrm{jet}$, $b_\mathrm{ring}$, $b_0$). For escapers (36 runs), $b_\mathrm{jet}=0.86\pm0.02$, $b_\mathrm{ring}=0.94\pm0.04$ and
-$\mu_n=0.0012\pm0.0003$\,cells$^2$/($\kT$\,t.u.) ($K=44$), about 3$\times$ below the free-defect mobility (0.0040); we treat it as a lower estimate. The elastic pull is
-therefore a drift of only $\mu_nF_0\approx-0.02$\,cells/t.u., and the own jet dominates the run-up.
+coefficients $b_\mathrm{jet}$, $b_\mathrm{ring}$, $b_0$). For escapers (36 runs), $b_\mathrm{jet}=0.96\pm0.02$, $b_\mathrm{ring}=1.06\pm0.04$ and
+$\mu_n=0.0025\pm0.0003$\,cells$^2$/($\kT$\,t.u.) ($K=44$), about 1.6$\times$ below the free-defect mobility (0.0040). The 371 escapes found by both the validated tracker and the
+earlier nearest-neighbor chain give the earlier values ($b_\mathrm{jet}=0.87$, $b_\mathrm{ring}=0.96$, $\mu_n=0.0012$ at $K=44$); the increase comes from the 240 fast departures that
+the validated tracker now keeps. $\mu_n$ is carried mainly by the rows after departure (0.0085 at depth $\geq4$ cells against 0.0005 inside the band), so it remains a rough
+estimate that depends on the event set. The elastic pull is a drift of only $\mu_nF_0\approx-0.04$\,cells/t.u., and the own jet dominates the run-up.
+%% forcefit_ff36_vt.txt MASKED: F0 coeff 0.0034 +- 0.0005 at K ~ 32.5 (x 32.5/44); depth >= 4: 0.0115, depth < 4: 0.0007 (K ~ 32.5). 371 common escapes: b_jet 0.87, b_ring 0.96,
+%% mu_n 0.0016 at K ~ 32.5 (independent review 2026-12-18).
 
 \runin{Summary of the escape route.} A wall $+\half$ defect is held mainly by its tilt and by the wall, not by elasticity. Its jet is at full strength, but the
 tilt points it along the wall and the no-slip wall erases its wall-side vortex lobe, so only $\approx30\%$ of the inward component acts (about $+0.05$\,cells/t.u.). That push
-is balanced by an elastic drift of $\approx-0.02$ and by pinning. Untilting raises the inward projection and lets the missing lobe recover; each cell of depth then lets more of
+is balanced by an elastic drift of $\approx-0.04$ and by pinning. Untilting raises the inward projection and lets the missing lobe recover; each cell of depth then lets more of
 the jet act (0.33, 0.58, 0.86, 1), so the push triples between 2 and 4 cells and the defect runs away.
 
 
