@@ -159,7 +159,7 @@ else:
         m = [np.nanmean(ct[sel & (lag == l)]) for l in ls_]; e = [np.nanstd(ct[sel & (lag == l)]) / np.sqrt(np.isfinite(ct[sel & (lag == l)]).sum()) for l in ls_]
         ax.errorbar(2 * np.array(ls_), m, e, color=col, marker=mk, ms=2.8, capsize=1.5, lw=1.0, ls="-" if kd == "esc" else "--", label=lab)
 ax.axvline(0, color="0.7", lw=0.6, ls=":")
-ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$", labelpad=-3)
+ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$", labelpad=1)
 if os.environ.get("PRL_F4E_BANDS", "1") == "1": ax.legend(loc="upper left", fontsize=5.5, ncol=1, handlelength=1.2, handletextpad=0.3, borderaxespad=0.15, labelspacing=0.25, framealpha=0.0)
 else: ax.legend(loc="upper left", fontsize=6)
 label(ax, "e")
@@ -169,7 +169,7 @@ Mc, Me = maps("circle_meas"), maps("ellipse_meas")
 ic, rc = median_layer(Mc, lambda x, y: np.hypot(x, y) / R1); ie, re_ = median_layer(Me, lambda x, y: np.hypot(x / A2, y / B2))
 th = np.linspace(0, 2 * np.pi, 400); VM = 400; norm = PowerNorm(0.5, vmin=0, vmax=VM)
 sub = gb[0, 2].subgridspec(2, 1, height_ratios=[1.08 * R1, 1.12 * B2], hspace=0.45); axf = []   # stacked (user 2026-12-18), same scale for both maps
-for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1, "Circle"), (Me, ie, J["ellipse_meas"], A2, B2, "Ellipse 2"))):
+for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1, "Circle"), (Me, ie, J["ellipse_meas"], A2, B2, "Ellipse, aspect 2"))):
     ax = fig.add_subplot(sub[i, 0]); axf.append(ax); x, y, v, _ = Mm[k]; xs, ys, Gr = grid(x, y, v - np.nanmin(v))
     im = ax.pcolormesh(xs, ys, np.minimum(Gr, VM).T, cmap="magma_r", shading="nearest", norm=norm, rasterized=True)
     ax.contour(xs, ys, Gr.T, levels=np.arange(25, VM, 25), colors="w", linewidths=0.3, alpha=0.7)
@@ -177,11 +177,14 @@ for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1
     ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-A2 * 1.05, A2 * 1.05); ax.set_ylim(-1.12 * B2, 1.12 * B2) if i else ax.set_ylim(-1.08 * R1, 1.08 * R1)
     ax.set_title(f"{ttl}\n{len(lay[k])} wall $+1/2$", fontsize=6, pad=1, linespacing=1.1)
 cax = fig.add_axes([0, 0, 1, 1])
-def place_f():   # called at the end, after all positions are final: horizontal colour bar under the ellipse; (f) label level with (d), (e), (g)
-    fig.canvas.draw(); q0 = axf[0].get_position(); q1 = axf[1].get_position(); x1 = max(q0.x1, q1.x1)
-    cax.set_position([q1.x0 + 0.01, q1.y0 - 0.035, q1.width - 0.02, 0.012])
-    cb = fig.colorbar(im, cax=cax, orientation="horizontal", ticks=[0, 25, 100, 225, 400]); cb.ax.tick_params(labelsize=6, length=2)
-    cb.set_label("Layer potential on a bulk $+1/2$ ($k_BT$)", fontsize=6.5, labelpad=1)
+def place_f():   # called at the end, after all positions are final: vertical colour bar right of the stacked maps; (f) label level with (d), (e), (g)
+    fig.canvas.draw(); DXF = 0.03
+    for a_ in axf: q = a_.get_position(); a_.set_position([q.x0 - DXF, q.y0, q.width, q.height])   # (f) moved left (user 2026-12-18)
+    fig.canvas.draw(); q0 = axf[0].get_position(); q1 = axf[1].get_position(); bb = [a_.get_window_extent().transformed(fig.transFigure.inverted()) for a_ in axf]
+    xr = max(b.x1 for b in bb); yb = min(b.y0 for b in bb); yt = max(b.y1 for b in bb)
+    cax.set_position([xr + 0.008, yb + 0.1 * (yt - yb), 0.009, 0.8 * (yt - yb)])
+    cb = fig.colorbar(im, cax=cax, orientation="vertical", ticks=[0, 25, 100, 225, 400]); cb.ax.tick_params(labelsize=6, length=2)
+    cb.set_label("Layer potential on a bulk $+1/2$ ($k_BT$)", fontsize=6.5, labelpad=2)
     pdd = axd.get_position(); fig.text(min(q0.x0, q1.x0) - 0.005, pdd.y1 + 0.02 * pdd.height, "(f)", fontsize=9, fontweight="bold", va="bottom", ha="right")
 
 # (g) mirror control
@@ -201,7 +204,7 @@ ax.legend(handles=[Line2D([], [], color=DARK, ls="-", marker="o", ms=2.4, label=
 label(ax, "g")
 # user 2026-12-18: widen (d) and move (e) right
 pd, pe = axd.get_position(), axe.get_position(); DX = 0.025
-axd.set_position([pd.x0, pd.y0, pd.width + DX, pd.height]); axe.set_position([pe.x0 + 2 * DX, pe.y0, pe.width - DX, pe.height]); axe.set_xticks([-40, -20, 0])   # (e) moves right; right edge moves only DX, clear of (f)
+axd.set_position([pd.x0, pd.y0, pd.width + DX, pd.height]); axe.set_position([pe.x0 + 1.2 * DX, pe.y0, pe.width - 0.2 * DX, pe.height]); axe.set_xticks([-40, -20, 0])   # (e) moves right; right edge moves only DX, clear of (f)
 place_f()
 save(fig, os.environ.get("PRL_F4_OUT", "fig4_shapes"))
 print(f"shielding: circle layer {ic} range0.6 {rc:.1f} kBT (n wall {len(J['circle_meas'][ic])}); ellipse layer {ie} range0.6 {re_:.1f} kBT (n wall {len(J['ellipse_meas'][ie])})")
