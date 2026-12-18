@@ -135,8 +135,8 @@ label(ax, "c")
 ax = fig.add_subplot(gb[0, 0])
 for tag, col, lab in (("ff12", RED, "Circle + ellipses"), ("oval", BLUE, "Ovals")):
     g = gline(tag); ax.plot(g[:, 0], g[:, 1], "-o", ms=2.8, color=col, label=lab)
-ax.axhline(1, color="0.8", lw=0.6); ax.axvspan(0, 4, color="0.93", lw=0, zorder=0); ax.axvspan(0, 2, color="0.83", lw=0, zorder=0)   # wall band (4 cells, as N_wall) and the 2 cells where wall defects sit (user 2026-12-18)
-ax.text(2, 1.1, "Wall band", ha="center", va="center", fontsize=6, color="0.35")
+ax.axhline(1, color="0.8", lw=0.6); ax.axvspan(0, 4, ymax=0.9, color="0.93", lw=0, zorder=0); ax.axvspan(0, 2, ymax=0.9, color="0.83", lw=0, zorder=0)   # wall band (4 cells, as N_wall) and the 2 cells where wall defects sit (user 2026-12-18)
+ax.text(2, 0.95, "Wall band", ha="center", va="center", fontsize=6, color="0.35", transform=ax.get_xaxis_transform())   # in the clear strip above the shading (shading stops at 0.9 of the height)
 ax.set_xlabel("Depth $d$ (cells)"); ax.set_ylabel("Inward jet transmitted $g(d)$"); ax.set_ylim(0, 1.15); ax.set_xlim(0, 12.5)
 ax.legend(loc="lower right", fontsize=6, handlelength=1.2, borderaxespad=0.2); label(ax, "d")
 
