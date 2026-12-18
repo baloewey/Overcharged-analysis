@@ -12,7 +12,7 @@ c removes it. LOCAL SITE SPACING a(s) = pi / (2 pi k/P - kappa(s)) (kappa = wall
 nearest wall neighbour.
 Per frame (every 2 t.u., second half), wall +1/2 (within 4 cells): c_j; local coherence of each defect with its two wall neighbours
 |<exp(i c)>|_{j-1,j,j+1}; LOCALLY COHERENT triplets (> 0.9) give |arg<exp(i c)>| = the local tilt. Also the whole-layer coherence |<exp(i c)>| (lock check).
-Runs: runs/shapes_server (675: circle, ellipse eps 1.2-2.5, Cassini ovals b/a 1.1-2.5; R_eq 1/1.5/2 l_a; 3 seeds).  -> shape_tilt.npz, shape_tilt.txt"""
+Runs: runs/shapes_server (2250: circle, ellipse eps 1.2-2.5, Cassini ovals b/a 1.1-2.5; R_eq 1/1.5/2 l_a; 10 seeds).  -> shape_tilt_10s.npz, shape_tilt_10s.txt"""
 import os, sys, glob, json, numpy as np
 from multiprocessing import Pool
 from scipy.spatial import cKDTree
