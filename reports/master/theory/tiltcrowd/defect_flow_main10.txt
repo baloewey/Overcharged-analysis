@@ -1,4 +1,4 @@
-DEFECT-CENTRED WALL FLOW (shape-sweep circles, 3 seeds; local frame of each wall +1/2, x along the wall in the circulation sense, y into the cavity;
+DEFECT-CENTRED WALL FLOW (main circle sweep, 10 seeds; local frame of each wall +1/2, x along the wall in the circulation sense, y into the cavity;
 averaged over wall defects and flow frames of the second half; gradients at the defect (centred, +-1 cell)). tau_pred = arccos(W/(lambda|E|)) - phi.
 run | k | spacing a | depth | at the defect: u_x, e_xy, e_xx, W, r = |E|/W, phi (deg), tau_pred | 2 cells deeper: r, phi, tau_pred | measured tilt
 rho0.16/k10/s01 | 10 |   6.9 | 1.17 | +0.034 +0.0316 -0.0219 +0.0397  0.97  -34.8   93.7 |  1.07  +13.5   48.5 |  45.9

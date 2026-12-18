@@ -65,7 +65,7 @@ if __name__ == "__main__":
     TAG = os.environ.get("TAG", "")
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 6) as pool: res = [x for x in pool.map(one, runs) if x]
     res.sort(key=lambda x: x["a"])
-    L = ["DEFECT-CENTRED WALL FLOW (shape-sweep circles, 3 seeds; local frame of each wall +1/2, x along the wall in the circulation sense, y into the cavity;",
+    L = ["DEFECT-CENTRED WALL FLOW (" + ("main circle sweep, 10 seeds" if os.environ.get("MAIN10") else "shape-sweep circles, 3 seeds") + "; local frame of each wall +1/2, x along the wall in the circulation sense, y into the cavity;",
          "averaged over wall defects and flow frames of the second half; gradients at the defect (centred, +-1 cell)). tau_pred = arccos(W/(lambda|E|)) - phi.",
          "run | k | spacing a | depth | at the defect: u_x, e_xy, e_xx, W, r = |E|/W, phi (deg), tau_pred | 2 cells deeper: r, phi, tau_pred | measured tilt"]
     for x in res:

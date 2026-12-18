@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""PRL Fig. 4 (beyond circles), full page width, redrawn from cached data (2026-10-15). Run: figs/run.sh fig4_shapes.py
-(a) tilt coherence vs aspect: seed and k medians per (family, aspect, R_eq) from shapes/shape_runs.csv (as phase_diagram.py).
-(b) vacant fraction (2k-2-N_wall)/(2k-2) vs aspect, split by the target wall density rho = 2k/P (five levels 0.04-0.14): medians over R_eq and seeds (9 runs per point)
-    (2026-10-22; was vacancies per (family, aspect, R_eq) pooled over rho).
-(c) wall law: bulk charge per unit wall length vs winding density q (energetics/perlength.npy, as fig_perlength c), channel point (runs/channel, q 0.031).
-(d) wall blocks the inward jet: transmitted fraction g(d) of the inward component of a +1/2's own jet vs depth (energetics/jetmap_ff12.txt circle,
-    jetmap_oval.txt ovals; parsed from the text output).
-(e) untilting run-up: cos tau of escapers vs resident controls against time relative to departure (energetics/etsg_shapes.npy), elongated cavities (aspect >= 1.4) pooled.
-(f) shielding: potential felt by one bulk +1/2 from the measured wall layer (one-constant, K = 32.5 kBT; bulkdyn/shield_wl/maps_*_meas.csv, layer with the
+"""PRL Fig. 4 (beyond circles), full page width. Run: figs/run.sh fig4_shapes.py (defaults = panels as published in main_v3*.tex, docstring updated 2026-12-18).
+(a) tilt coherence vs aspect: seed and k medians per (family, aspect, R_eq) from shapes/shape_runs.csv (10 seeds).
+(b) [PRL_F4B=D, default] escape probability of a wall +1/2 per 20 t.u. vs aspect, per wall density rho = 2k/P (five levels 0.04-0.14), validated tracker
+    (crowd_protect/exchange/shape_esc2.csv), medians over R_eq and seeds (30 runs per point). Older options: vacant fraction.
+(c) [PRL_F4C=rho, default] wall law: bulk charge per unit wall length vs rho (energetics/perlength.npy, 10 seeds) with the channel series (channel/channel_bulk_series.npy;
+    s.e. over 2-4 runs per m).
+(d) transmitted fraction g(d) of the inward component of a +1/2's own jet vs depth (energetics/jetmap_ff12.txt circle + ellipses, jetmap_oval.txt ovals; parsed).
+(e) [PRL_F4E_BANDS=1, PRL_F4E_FILE=runup_matched.npz, defaults] run-up: <cos tau> of escapers vs resident controls against time to departure, elongated cavities
+    (aspect >= 1.4); escapers and controls both resident in the wall band over the whole window (crowd_protect/runup/summarize_runup_matched.py); error bars:
+    bootstrap over runs; bands: 25-75% of single events.
+(f) shielding: potential felt by one bulk +1/2 from the measured wall layer (one constant, K = 44 kBT; bulkdyn/shield_wl/maps_*_meas.csv, layer with the
     median leftover range), circle vs aspect-2 ellipse, shared square-root colour scale.
-(g) mirror control: wall defects lost relative to the circle (= vacancies minus the circle's) vs aspect, +k (wall +1/2; shapes/shape_runs.csv) and -k
-    (wall -1/2; shapes/shape_runs_mirror.csv, server mirror sweep 2026-10-19), medians over k, rho, seeds; ellipses (ovals alike, SI), per R_eq."""
+(g) mirror control: wall defects lost relative to the circle vs aspect, +k (wall +1/2; shapes/shape_runs.csv) and -k (wall -1/2; shapes/shape_runs_mirror.csv),
+    medians over k, rho, seeds; ellipses only, per R_eq."""
 import os, re, json, csv, numpy as np
 from collections import defaultdict
 from prlstyle import plt, PAGE, RED, BLUE, GREY, DARK, label, save, ROOT
@@ -93,7 +95,7 @@ if os.environ.get("PRL_F4B", "D") == "D":     # option D (user decision 2026-12-
         for i in range(len(RHO)):
             ks = sorted(k for k in GE if k[0] == fam and k[2] == i)
             ys = [np.median(GE[("circle", 1.0, i)])] + [np.median(GE[k]) for k in ks]
-            ax.plot([1.0] + [k[1] for k in ks], np.maximum(ys, 3e-4), ls=ls, marker=mk, ms=2.8, color=rcol[i], lw=1.0)
+            ax.plot([1.0] + [k[1] for k in ks], np.maximum(ys, 5e-4), ls=ls, marker=mk, ms=2.8, color=rcol[i], lw=1.0)
     ax.set_yscale("log"); ax.set_ylim(5e-4, 0.5); ax.set_ylabel(r"Escape probability $p_\mathrm{esc}$")
     ax.set_xlabel("Aspect ratio"); ax.set_xticks([1.0, 1.5, 2.0, 2.5])
     ax.legend(handles=[Line2D([], [], color=rcol[i], lw=1.4, label=f"{r:.2f}") for i, r in enumerate(RHO)], title=r"$\rho=2k/P$", title_fontsize=6,

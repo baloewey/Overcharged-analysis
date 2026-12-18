@@ -49,7 +49,7 @@ if __name__ == "__main__":
     TAG = os.environ.get("TAG", "")
     with Pool(int(sys.argv[1]) if len(sys.argv) > 1 else 6) as pool: res = pool.map(one, runs)
     res.sort(key=lambda x: x["a"])
-    L = ["WALL-BAND SHEAR vs SPACING (shape-sweep circles, 3 seeds, second half; band 1-4 cells from the wall; lambda 2)",
+    L = ["WALL-BAND SHEAR vs SPACING (" + ("main circle sweep, 10 seeds" if os.environ.get("MAIN10") else "shape-sweep circles, 3 seeds") + ", second half; band 1-4 cells from the wall; lambda 2)",
          "run | k | R | spacing a | |v_theta| | band strain e | band rotation w/2 | r_e band | r_e bulk | tau_pred = arccos(1/(lambda r_e)) | measured tilt (C > 0.9)"]
     for x in res:
         L.append(f"{'/'.join(x['run'].split('/')[-3:]):20s} | {x['k']:2d} | {x['R']:5.1f} | {x['a']:5.1f} | {x['vth']:.3f} | {x['e_band']:.4f} | {x['w_band']:.4f} | "

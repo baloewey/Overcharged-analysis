@@ -3,10 +3,10 @@
 (a) Elastic energy (k = 6) above the 2k ring with its natural, winding tilts, when every wall defect is forced to a common tilt tau: the 2k ring itself
     ("ring frustration") and the ejected structure (2k-2 ring + bulk pair; = frustration + E_B - E_A). Source master/theory/ejection/ejection_K44.txt
     (one constant K = 44 kBT; audit 2026-12-16, the anisotropic K1/K3 = 1.82 version is withdrawn); line = core 1.5, band = cores 1.5/2.5. At tau = 0 the ejected value is the ejection cost without flow.
-(c) Passive MPCD cavity (k = 6) under an imposed vortex of amplitude A: wall +1/2 count and tilt coherence C vs time (runs/swirl_threshold, swirl_tumble;
-    same reduction as theory_report/make_figs.py: wall = within 4 cells, every 5th frame, 10-point running mean).
 (b) Active continuum Q-tensor model with backflow (no imposed flow; zeta 0.3, lambda 2, k 6), final state from the passive 12-ring
-    (master/theory/shear_tilt/state2_active_lam2.0_z0.3_A0.0.npz): order S, director, flow, defects (shear_tilt.defects)."""
+    (master/theory/shear_tilt/state2_active_lam2.0_z0.3_A0.0.npz): order S, director, flow, defects (shear_tilt.defects).
+(c) Passive MPCD cavity (k = 6) under an imposed vortex of amplitude A: wall +1/2 count and tilt coherence C vs time (runs/swirl_threshold, swirl_tumble;
+    same reduction as theory_report/make_figs.py: wall = within 4 cells, every 5th frame, 10-point running mean)."""
 import os, sys, json, re
 import numpy as np
 from scipy.spatial import cKDTree

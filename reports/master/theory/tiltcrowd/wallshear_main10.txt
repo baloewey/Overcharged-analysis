@@ -1,4 +1,4 @@
-WALL-BAND SHEAR vs SPACING (shape-sweep circles, 3 seeds, second half; band 1-4 cells from the wall; lambda 2)
+WALL-BAND SHEAR vs SPACING (main circle sweep, 10 seeds, second half; band 1-4 cells from the wall; lambda 2)
 run | k | R | spacing a | |v_theta| | band strain e | band rotation w/2 | r_e band | r_e bulk | tau_pred = arccos(1/(lambda r_e)) | measured tilt (C > 0.9)
 rho0.20/k20/s01      | 20 |  31.8 |   5.3 | 0.629 | 0.0741 | 0.0644 | 1.15 | 0.54 |  64.2 |  49.6
 rho0.20/k20/s02      | 20 |  31.8 |   5.3 | 0.746 | 0.0976 | 0.0847 | 1.15 | 0.41 |  64.3 |  48.8

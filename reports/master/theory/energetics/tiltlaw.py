@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tilt law across lambda in active circles (outline plan A; runs/lambda_circle). Per run (second half): wall +1/2 count, bulk charge, wall-defect tilt tau (tail - outward normal,
-wrapped to (-90, 90] deg for the nematic tail), median |tau|, tilt coherence |<exp(i tau)>| per frame (mean resultant of the wall-defect tilts; 1 = all wall +1/2 share one tilt), also
+wrapped to (-180, 180] deg: the +1/2 tail is polar), median |tau|, tilt coherence |<exp(i tau)>| per frame (mean resultant of the wall-defect tilts; 1 = all wall +1/2 share one tilt), also
 |<sign tau>| (fraction tilted the same way, used before 2026-10-13), wall circulation and v_rms, single-vortex check via the sign of the wall circulation.
 Grouped by (k, lambda); compared with arccos(1/lambda). Usage: tiltlaw.py RUNDIR [...] -> tiltlaw.txt, fig_tiltlaw.png"""
 import os, sys, json, numpy as np, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -14,8 +14,8 @@ def one(run):
     J = json.load(open(run + "/input.json")); bc = J["BC"][0]; Q = bc["Q"]; k = bc["customAnch"]; lam = J["species"][0].get("tumble", 2.0); sg = 1 if k > 0 else -1
     W, s, P = En.wall_polyline(bc); tree = cKDTree(W); Wc = W[:, 0] + 1j * W[:, 1]; Tn = np.roll(Wc, -1) - np.roll(Wc, 1); Tn /= np.abs(Tn); Nn = -1j * Tn
     if np.mean((Nn * np.conj(Wc)).real) < 0: Nn = -Nn; Tn = -Tn
-    t, fr = En.read_with_angle(run, np.array(Q[:2], float), 0.5); h = len(fr) // 2; nw, qb, taus, coh, cohs = [], [], [], [], []
-    for f in fr[h:]:
+    t, fr = En.read_with_angle(run, np.array(Q[:2], float), 0.5); nw, qb, taus, coh, cohs = [], [], [], [], []   # read_with_angle(..., 0.5) already returns the second half (17 Dec fix: was halved twice -> last quarter)
+    for f in fr:
         if not len(f): continue
         d, j = tree.query(f[:, :2]); w = (np.sign(f[:, 2]) == sg) & (d < 4); nw.append(w.sum()); qb.append(0.5 * np.sign(f[d >= 4, 2]).sum())
         tau = np.angle(np.exp(1j * (f[w, 3] - np.angle(Nn[j[w]])))); taus += list(tau); coh.append(abs(np.mean(np.exp(1j * tau))) if w.any() else np.nan); cohs.append(abs(np.mean(np.sign(tau))) if w.any() else np.nan)

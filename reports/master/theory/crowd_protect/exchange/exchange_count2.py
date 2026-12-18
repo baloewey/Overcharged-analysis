@@ -9,7 +9,7 @@ import csv, glob, os, sys, numpy as np
 from multiprocessing import Pool
 from scipy.optimize import linear_sum_assignment
 import exchange_count as X
-ROOT = X.ROOT; H = os.path.dirname(os.path.abspath(__file__)); NW = 10; GAP = 2; GATE = float(sys.argv[1]) if len(sys.argv) > 1 else 9.0
+ROOT = X.ROOT; H = os.path.dirname(os.path.abspath(__file__)); NW = 10; GAP = 2; GATE = 9.0   # set from argv only when run as a script (17 Dec review: importing modules with their own argv silently changed it)
 def tracks(fr, gate):
     T = []; act = {+1: [], -1: []}
     for n, f in enumerate(fr):
@@ -57,6 +57,7 @@ def one(run):
     except Exception as ex:
         return dict(run=os.path.relpath(run, ROOT), err=str(ex))
 if __name__ == "__main__":
+    GATE = float(sys.argv[1]) if len(sys.argv) > 1 else 9.0
     runs = sorted(os.path.dirname(f) for f in glob.glob(ROOT + "/shapes_server/*/*/*/*/s*/DONE"))
     runs += sorted(os.path.dirname(f) for f in glob.glob(ROOT + "/channel_qscan/W40_*/DONE") + glob.glob(ROOT + "/channel/W40_m6_L192_s*/DONE") + glob.glob(ROOT + "/channel_fix/crowd_W40_*_sym_s*/DONE"))
     with Pool(int(os.environ.get("NPROC", 8))) as p: res = p.map(one, runs, chunksize=2)
