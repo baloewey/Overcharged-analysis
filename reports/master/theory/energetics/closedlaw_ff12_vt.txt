@@ -1,0 +1,9 @@
+OLD chain, unmasked (as quoted)    residents (controls) n 211: measured inward jet 0.055 vs closed law 0.056 (mean depth 2.12, cos tau 0.34)
+OLD chain, unmasked (as quoted)      65 escapes, n  1697, jet = measured: R2 0.30  alpha +0.84±0.04  beta +0.91±0.08  mu_n +0.0016±0.0008 (K=44: +0.0012±0.0006)  c +0.010±0.011
+OLD chain, unmasked (as quoted)      65 escapes, n  1697, jet = closed law: R2 0.22  alpha +0.79±0.07  beta +0.60±0.09  mu_n +0.0027±0.0010 (K=44: +0.0020±0.0007)  c +0.030±0.016
+VALIDATED, unmasked                residents (controls) n 334: measured inward jet 0.053 vs closed law 0.058 (mean depth 2.07, cos tau 0.35)
+VALIDATED, unmasked                 102 escapes, n  2664, jet = measured: R2 0.35  alpha +0.93±0.04  beta +1.07±0.10  mu_n +0.0025±0.0008 (K=44: +0.0018±0.0006)  c +0.017±0.011
+VALIDATED, unmasked                 102 escapes, n  2664, jet = closed law: R2 0.26  alpha +0.88±0.07  beta +0.73±0.10  mu_n +0.0027±0.0011 (K=44: +0.0020±0.0008)  c +0.023±0.016
+VALIDATED, masked                  residents (controls) n 334: measured inward jet 0.055 vs closed law 0.058 (mean depth 2.07, cos tau 0.35)
+VALIDATED, masked                   102 escapes, n  2664, jet = measured: R2 0.34  alpha +0.93±0.04  beta +1.01±0.07  mu_n +0.0025±0.0008 (K=44: +0.0019±0.0006)  c +0.018±0.011
+VALIDATED, masked                   102 escapes, n  2664, jet = closed law: R2 0.25  alpha +0.88±0.07  beta +0.50±0.07  mu_n +0.0028±0.0011 (K=44: +0.0021±0.0008)  c +0.026±0.016

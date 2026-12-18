@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """forcefit.py (jet-vs-ring force model, v_in = alpha*(u_core - u_ring) + beta*u_ring + mu_n*F0 + c) with the escapes re-selected by the VALIDATED tracker (2026-12-17).
 Events: energetics_general_vt.events_vt (exchange_count2 tracks, gate 9; runup_v2 escape definition + the depleting filters of energetics.events), up to 50 per run as the
-original; escaper positions at lags -21..+4 from the track (old: nearest-neighbour chain, 2.5 cells per 2 t.u.), so the escaper velocity v_in = track displacement (m-1 -> m+1)/4 t.u.
+original; escaper positions at lags -20..+4 from the track (2026-12-18: lo -21 -> -20 so the escaper rows cover lags -19..+3 exactly as the old chain) (old: nearest-neighbour chain, 2.5 cells per 2 t.u.), so the escaper velocity v_in = track displacement (m-1 -> m+1)/4 t.u.
 Controls and bulk +1/2 exactly as forcefit.py (nearest neighbour at m +- 1). Same flow, same Frank energy (F0, 0.5-cell displacement; K from FRANK_K1/K3 as the original run).
 Usage: forcefit_vt.py TAG RUNDIR [...] -> forcefit_<TAG>.npy / .txt"""
 
@@ -14,11 +14,11 @@ import energetics_general_vt as EV  # noqa  (sets En.DELTAS; reset below)
 from selfflow import load_flow  # noqa
 En.DELTAS = (0, 0.5)
 def one(run):
-    En.DELTAS = (0, 0.5); J, bc, k, t, fr, ev, cnt = EV.events_vt(run, lo=-21, hi=4, cap=50); Q = bc["Q"]; sg = 1 if k > 0 else -1
+    En.DELTAS = (0, 0.5); J, bc, k, t, fr, ev, cnt = EV.events_vt(run, lo=-20, hi=4, cap=50)   # lo -20 as the old chain (n-20..n): escaper rows at lags -19..+3; Q = bc["Q"]; sg = 1 if k > 0 else -1
     eps = bc["aInv"][0] if "aInv" in bc else 1.0; E = En.bd.Ellipse(float(eps))
     W, s, P = En.wall_polyline(bc); tree = cKDTree(W); Wc = W[:, 0] + 1j * W[:, 1]; Tn = np.roll(Wc, -1) - np.roll(Wc, 1); Nn = -1j * Tn / np.abs(Tn)
     if np.mean((Nn * np.conj(Wc)).real) < 0: Nn = -Nn
-    A = np.abs(W[:, 0]).max(); rows, ft, idx = load_flow(run); X = rows[:, 1] + 0.5 - Q[0]; Y = rows[:, 2] + 0.5 - Q[1]; rng = np.random.default_rng(5); out = []
+    Q = bc["Q"]; sg = 1 if k > 0 else -1; A = np.abs(W[:, 0]).max(); rows, ft, idx = load_flow(run); X = rows[:, 1] + 0.5 - Q[0]; Y = rows[:, 2] + 0.5 - Q[1]; rng = np.random.default_rng(5); out = []
     from matplotlib.path import Path as MPath
     INS = MPath(W).contains_points(np.c_[X, Y])                         # fluid cells inside the cavity (review 2026-12-17: forcefit.py had no mask; jetmap.py masks)
     def flows(tt, p, d, masked=False):
@@ -38,7 +38,7 @@ def one(run):
         ucm, urm = flows(t[m], p, nin, True)
         out.append((os.path.basename(os.path.dirname(run)) + "/" + os.path.basename(run), kind, q, lag, d, ct, uc, ur, L["F0"], v, ucm, urm))
     for q, e in enumerate(ev):
-        n = e["n"]; ch = dict(e["chain"])                                  # validated track positions n-21 .. n+4 (gaps left out)
+        n = e["n"]; ch = dict(e["chain"])                                  # validated track positions n-20 .. n+4 (gaps left out)
         for lag in range(-20, 4):
             m = n + lag
             if all(x in ch for x in (m - 1, m, m + 1)): row("esc", q, lag, m, ch[m], ch[m - 1], ch[m + 1])
@@ -58,7 +58,7 @@ def one(run):
             hd = -np.exp(1j * f[i, 3]); uc, ur = flows(t[m], p, hd)
             ucm, urm = flows(t[m], p, hd, True)
             if np.isfinite(uc): out.append((os.path.basename(run), "bulk", -1, 0, dd[i], 1.0, uc, ur, 0.0, ((pp[0] - pm[0]) * hd.real + (pp[1] - pm[1]) * hd.imag) / 4.0, ucm, urm))
-    return out
+    return out, cnt + (len(ev),)
 def fit(R, cols, nb=300):
     y = R["v"].astype(float); Xm = np.c_[[R[c].astype(float) for c in cols]].T if cols else np.zeros((len(y), 0)); Xm = np.c_[Xm, np.ones(len(y))]
     ok = np.all(np.isfinite(Xm), 1) & np.isfinite(y); Xm, y, g = Xm[ok], y[ok], R["ev"][ok]
@@ -69,7 +69,9 @@ def fit(R, cols, nb=300):
     return b, np.std(B, 0), r2, ok.sum()
 if __name__ == "__main__":
     tag = sys.argv[1]; runs = [os.path.abspath(r) for r in sys.argv[2:]]
-    with Pool(min(12, len(runs))) as pool: res = pool.map(one, runs, chunksize=1)
+    with Pool(min(int(os.environ.get("NPROC", 12)), len(runs))) as pool: res = pool.map(one, runs, chunksize=1)
+    cnts = [r[1] for r in res]; res = [r[0] for r in res]; np.save(os.path.join(H, f"forcefit_{tag}_counts.npy"), np.array([(r,) + c for r, c in zip(runs, cnts)], dtype=object), allow_pickle=True)
+    print("VALIDATED events (all / depleting / used):", np.array(cnts).sum(0), flush=True)
     rows = sum(res, []); np.save(os.path.join(H, f"forcefit_{tag}.npy"), np.array(rows, dtype=object), allow_pickle=True)
     L = [f"VALIDATED-tracker escapes: {len(set(x[0] + '|' + str(x[2]) for x in rows if x[1] == 'esc'))} events with escaper rows, {len(set(x[0] for x in rows))} runs"]
     for CU, CR, mname in ((6, 7, "UNMASKED flows (as forcefit.py)"), (10, 11, "MASKED flows (core and ring cells inside the cavity only)")):
