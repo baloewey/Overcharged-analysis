@@ -132,16 +132,16 @@ ax.legend(loc="upper right", fontsize=6, handletextpad=0.2, borderaxespad=0.1); 
 label(ax, "c")
 
 # (d) jet transmission
-ax = fig.add_subplot(gb[0, 0])
+ax = fig.add_subplot(gb[0, 0]); axd = ax
 for tag, col, lab in (("ff12", RED, "Circle + ellipses"), ("oval", BLUE, "Ovals")):
     g = gline(tag); ax.plot(g[:, 0], g[:, 1], "-o", ms=2.8, color=col, label=lab)
 ax.axhline(1, color="0.8", lw=0.6); ax.axvspan(0, 4, ymax=0.9, color="0.93", lw=0, zorder=0); ax.axvspan(0, 2, ymax=0.9, color="0.83", lw=0, zorder=0)   # wall band (4 cells, as N_wall) and the 2 cells where wall defects sit (user 2026-12-18)
 ax.text(0.4, 0.95, "Wall band", ha="left", va="center", fontsize=6, color="0.35", transform=ax.get_xaxis_transform())   # in the clear strip above the shading (shading stops at 0.9 of the height)
 ax.set_xlabel("Depth $d$ (cells)"); ax.set_ylabel("Inward jet transmitted $g(d)$"); ax.set_ylim(0, 1.15); ax.set_xlim(0, 12.5)
-ax.legend(loc="lower right", bbox_to_anchor=(1.12, 0.0), fontsize=5.3, handlelength=0.7, handletextpad=0.25, borderaxespad=0.1, frameon=False); label(ax, "d")   # legend shifted right, clear of the wall-band shading
+ax.legend(loc="lower right", bbox_to_anchor=(1.05, 0.0), fontsize=5.3, handlelength=0.7, handletextpad=0.25, borderaxespad=0.1, frameon=False); label(ax, "d")   # legend shifted right, clear of the wall-band shading
 
 # (e) run-up
-ax = fig.add_subplot(gb[0, 1])
+ax = fig.add_subplot(gb[0, 1]); axe = ax
 if os.environ.get("PRL_F4E_BANDS", "1") == "1":   # candidate (user 2026-12-16): run-bootstrap error bars, 25-75% bands over events, faint single escapes
     B = np.load(T + "/crowd_protect/runup/" + os.environ.get("PRL_F4E_FILE", "runup_matched.npz")); tl = B["lag_tu"]   # runup_matched.npz: escapers resident n0-20..n0 (review 2026-12-17)
     for kd, col, mk, lab, ls_ in (("ctl", GREY, "s", "Resident", "--"), ("esc", RED, "o", "Escaper", "-")):
@@ -159,7 +159,7 @@ else:
         m = [np.nanmean(ct[sel & (lag == l)]) for l in ls_]; e = [np.nanstd(ct[sel & (lag == l)]) / np.sqrt(np.isfinite(ct[sel & (lag == l)]).sum()) for l in ls_]
         ax.errorbar(2 * np.array(ls_), m, e, color=col, marker=mk, ms=2.8, capsize=1.5, lw=1.0, ls="-" if kd == "esc" else "--", label=lab)
 ax.axvline(0, color="0.7", lw=0.6, ls=":")
-ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$", labelpad=-1)
+ax.set_xlabel("Time to departure (t.u.)"); ax.set_ylabel(r"Tilt projection $\cos\tau$", labelpad=-3)
 if os.environ.get("PRL_F4E_BANDS", "1") == "1": ax.legend(loc="upper left", fontsize=5.5, ncol=1, handlelength=1.2, handletextpad=0.3, borderaxespad=0.15, labelspacing=0.25, framealpha=0.0)
 else: ax.legend(loc="upper left", fontsize=6)
 label(ax, "e")
@@ -198,5 +198,8 @@ ax.set_xlabel("Aspect ratio"); ax.set_ylabel(r"Wall defects lost, $-\Delta N_\ma
 ax.legend(handles=[Line2D([], [], color=DARK, ls="-", marker="o", ms=2.4, label=r"$+k$ (wall $+1/2$)"), Line2D([], [], color=DARK, ls=":", marker="o", ms=2.4, mfc="w", label=r"$-k$ (wall $-1/2$)")],
           loc="upper left", fontsize=5.5, borderaxespad=0.1, handlelength=1.6)
 label(ax, "g")
+# user 2026-12-18: widen (d) and move (e) right
+pd, pe = axd.get_position(), axe.get_position(); DX = 0.025
+axd.set_position([pd.x0, pd.y0, pd.width + DX, pd.height]); axe.set_position([pe.x0 + 2 * DX, pe.y0, pe.width - DX, pe.height]); axe.set_xticks([-40, -20, 0])   # (e) moves right; right edge moves only DX, clear of (f)
 save(fig, os.environ.get("PRL_F4_OUT", "fig4_shapes"))
 print(f"shielding: circle layer {ic} range0.6 {rc:.1f} kBT (n wall {len(J['circle_meas'][ic])}); ellipse layer {ie} range0.6 {re_:.1f} kBT (n wall {len(J['ellipse_meas'][ie])})")
