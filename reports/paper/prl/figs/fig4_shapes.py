@@ -178,13 +178,14 @@ for i, (Mm, k, lay, A_, B_, ttl) in enumerate(((Mc, ic, J["circle_meas"], R1, R1
     ax.set_title(f"{ttl}\n{len(lay[k])} wall $+1/2$", fontsize=6, pad=1, linespacing=1.1)
 cax = fig.add_axes([0, 0, 1, 1])
 def place_f():   # called at the end, after all positions are final: vertical colour bar right of the stacked maps; (f) label level with (d), (e), (g)
-    fig.canvas.draw(); DXF = 0.03
+    fig.canvas.draw(); DXF = 0.015
     for a_ in axf: q = a_.get_position(); a_.set_position([q.x0 - DXF, q.y0, q.width, q.height])   # (f) moved left (user 2026-12-18)
     fig.canvas.draw(); q0 = axf[0].get_position(); q1 = axf[1].get_position(); bb = [a_.get_window_extent().transformed(fig.transFigure.inverted()) for a_ in axf]
     xr = max(b.x1 for b in bb); yb = min(b.y0 for b in bb); yt = max(b.y1 for b in bb)
     cax.set_position([xr + 0.008, yb + 0.1 * (yt - yb), 0.009, 0.8 * (yt - yb)])
     cb = fig.colorbar(im, cax=cax, orientation="vertical", ticks=[0, 25, 100, 225, 400]); cb.ax.tick_params(labelsize=6, length=2)
-    xc = 0.5 * (min(b.x0 for b in bb) + xr + 0.017); fig.text(xc, yb - 0.012, "Color: layer potential on\na bulk $+1/2$ ($k_BT$)", ha="center", va="top", fontsize=7.5, linespacing=1.1)   # label below the panel (user 2026-12-18)
+    xc = 0.5 * (min(b.x0 for b in bb) + xr + 0.017); yl = axd.xaxis.label.get_window_extent().transformed(fig.transFigure.inverted()).y0   # bottom of the other panels' x-axis labels
+    fig.text(xc, yl, "Color: layer potential on\na bulk $+1/2$ ($k_BT$)", ha="center", va="bottom", fontsize=7.5, linespacing=1.1)   # second line level with the x-axis labels   # label below the panel (user 2026-12-18)
     pdd = axd.get_position(); fig.text(min(q0.x0, q1.x0) - 0.005, pdd.y1 + 0.02 * pdd.height, "(f)", fontsize=9, fontweight="bold", va="bottom", ha="right")
 
 # (g) mirror control
