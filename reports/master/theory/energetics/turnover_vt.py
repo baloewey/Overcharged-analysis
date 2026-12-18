@@ -93,8 +93,9 @@ def one(run):
                 swap = any(len(fr[m]) and ((np.sign(fr[m][:, 2]) == sg) & (D[m] < 4) & (np.hypot(*(fr[m][:, :2] - p).T) < 4) & (np.hypot(*(fr[m][:, :2] - cur).T) > 4)).any() for m in range(n + 1, n + 11))
                 if nws[n - 5] <= N0 + 0.25 and not swap and nws[n + 5:n + 26].max() < nws[n - 5] - 0.25: ndep += 1
         nm = nw[h:].mean(); vac = max(N0 - nm, 1e-9)
-        return dict(run=run, lam=lam, eps=eps, nm=nm, nex=nex, nen=nen, nan=nan_, ndep=ndep, kex=1000 * nex / (nm * T), kan=1000 * nan_ / (nm * T), ken=1000 * nen / (vac * T),
-                    kdep=1000 * ndep / (nm * T), N0=N0)
+        T1 = t[nf - 23] - t[h]; T2 = t[nf - 27] - t[max(21, h)]   # review 2026-12-18: rates over the frames the loops actually scan (was t[-1] - t[h])
+        return dict(run=run, lam=lam, eps=eps, nm=nm, nex=nex, nen=nen, nan=nan_, ndep=ndep, kex=1000 * nex / (nm * T1), kan=1000 * nan_ / (nm * T1), ken=1000 * nen / (vac * T1),
+                    kdep=1000 * ndep / (nm * T2), N0=N0)
     except Exception as ex:
         return dict(run=run, err=repr(ex))
 

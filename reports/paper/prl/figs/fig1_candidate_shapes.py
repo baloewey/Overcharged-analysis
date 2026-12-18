@@ -3,7 +3,7 @@
 Top row (a-d): snapshots at equal area (R_eq = 1.5 l_a) and similar wall defect density rho = 2k/P ~ 0.06, flow vorticity (flow smoothed over 2 cells),
   flow arrows, +1/2 comets (red, dot = head), -1/2 tripods (blue):
   (a) passive circle, k = 6, R = 1.43 l_a (runs/cavity/server_main/main_passive/rho0.06/k06/s01; no flow output: defects only)
-  (b) active circle, k = 6 (runs/shapes_server/circle/circle/Req1.5/k06)
+  (b) active circle, k = 6 (main sweep runs/cavity/server_main/main_act0.07/rho0.06/k06/s07, R = 1.43 l_a)
   (c) active ellipse, aspect 2, k = 7 (runs/shapes_server/ellipse/eps2.00/Req1.5/k07)
   (d) active Cassini oval, b/a = 1.10 (aspect 2.46, with a neck), k = 7 (runs/shapes_server/oval/ba1.10/Req1.5/k07)
   Wall +1/2 = within 4 cells of the wall; counts printed under each panel.
@@ -27,7 +27,7 @@ GREEN = "#1b7837"; ALPHA = 0.5
 import matplotlib.patheffects as pe
 HALO = [pe.Stroke(linewidth=2.4, foreground="w"), pe.Normal()]
 PANELS = [("Passive circle", ROOT + "/runs/cavity/server_main/main_passive/rho0.06/k06/s01", 2238),
-          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s07", 5500),
+          ("Active circle", ROOT + "/runs/cavity/server_main/main_act0.07/rho0.06/k06/s07", 5500),   # main sweep, R = 31.83 = 1.43 l_a
           ("Active ellipse", f"{SH}/ellipse/eps2.00/Req1.5/k07/s03", 7700),
           ("Active Cassini oval", f"{SH}/oval/ba1.10/Req1.5/k07/s03", 7900)]
 
@@ -66,7 +66,7 @@ def snap(ax, run, vm=None, TT=0):
             if dw < 4: nwall += 1
             else: nb[0] += 1
         else:
-            nb[1] += 1
+            if dw >= 4: nb[1] += 1      # -1/2 counted as bulk only beyond the 4-cell wall band (review 2026-12-18)
             for j in range(3):
                 b = a + 2 * np.pi * j / 3; ax.plot([x, x + 2.0 * np.cos(b)], [y, y + 2.0 * np.sin(b)], color=BLUE, lw=1.2, zorder=7, path_effects=HALO)
     ax.plot(np.r_[W[:, 0], W[0, 0]], np.r_[W[:, 1], W[0, 1]], "k-", lw=1.0)

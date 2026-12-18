@@ -48,7 +48,7 @@ act = {}
 for r in rows(f"{T}/tiltcrowd/bulk_spiral.txt", " ") + rows(f"{T}/tiltcrowd/bulk_spiral.txt", "1") + rows(f"{T}/tiltcrowd/bulk_spiral.txt", "2"):
     try: act[int(r[0])] = (float(r[2]), float(r[3]))
     except Exception: pass
-ka = sorted(act); ax[2].plot([act[k][0] for k in ka], [act[k][1] for k in ka], "o-", color=RED, ms=4, label="active, same R (10 seeds)")
+ka = sorted(act); ax[2].plot([act[k][0] for k in ka], [act[k][1] for k in ka], "o-", color=RED, ms=4, label="active, same R (10 seeds; k = 16, 20: 3)")
 ax[2].axhline(60, color="k", ls="--", lw=0.8); logx(ax[2]); ax[2].set_xlabel("wall-defect spacing (cells)"); ax[2].set_ylabel("tilt of the coherent wall layer (deg)")
 ax[2].set_title("(c) Passive layers drop too (R = 1.43 $\\ell_a$)", fontsize=10); ax[2].legend(fontsize=8, frameon=False)
 for a_ in ax: clean(a_)

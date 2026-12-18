@@ -1,0 +1,4 @@
+R_eq 1.0         settled n  1401 | within 1.5 sites 0.44 vs uniform 0.32 | median delay 36 vs matched null 50 (1.4x)
+R_eq 1.5         settled n   683 | within 1.5 sites 0.35 vs uniform 0.20 | median delay 32 vs matched null 80 (2.5x)
+R_eq 2.0         settled n   293 | within 1.5 sites 0.34 vs uniform 0.19 | median delay 58 vs matched null 172 (3.0x)
+R_eq 1-2 pooled  settled n  2377 | within 1.5 sites 0.40 vs uniform 0.27 | median delay 36 vs matched null 64 (1.8x)
