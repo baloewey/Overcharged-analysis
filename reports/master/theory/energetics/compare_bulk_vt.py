@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """[VALIDATED-TRACKER version, 2026-12-18: reads selfflow{tag}_mask_vt.txt and shear_trigger{tag}_vt.txt]
 MASKED copy of compare_bulk.py (2026-12-17, review B1): reads selfflow{tag}_mask.txt (selfflow_mask.py, inside-cavity mask) instead of selfflow{tag}.txt;
-shear_trigger tables unchanged. -> fig_compare_bulk_mask.png
+shear_trigger tables unchanged. -> fig_compare_bulk_vt.png and figs/v3/si/fig_compare_bulk
 Depleting escapes: activity everywhere (fineflow + fineflow2, tag _ff12) vs bulk-only activity (wallActOff 4, runs/bulkfine, tag _bulk), from selfflow{tag}.txt and
 shear_trigger{tag}.txt. Panels: (a) cos tau and depth; (b) inward flow at the defect and in the ring; (c) defect inward velocity and own-jet estimate; (d) local wall flow
 (signed by the cavity circulation), escaper vs control. -> fig_compare_bulk.png"""

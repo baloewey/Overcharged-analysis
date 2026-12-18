@@ -5,6 +5,7 @@ At the escaper's wall point j (nearest wall point at the departure frame, fixed)
 instantaneous cavity-wide wall circulation (mean v_t over the whole wall band; avoids regression-to-mean from self-signing); also |sin tau| and cos tau of the escaper; control = same, at random wall +1/2 at the same frames."""
 import os, sys, numpy as np
 from scipy.spatial import cKDTree
+from matplotlib.path import Path
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import energetics as En  # noqa
 import energetics_general_vt as EV  # noqa  (validated-tracker depleting escapes, 2026-12-18)
@@ -14,7 +15,7 @@ for run in sys.argv[1:]:
     J, bc, k, t, fr, ev, _cnt = EV.events_vt(run, lo=-30, hi=2, cap=50); Q = bc["Q"]; sg = 1 if k > 0 else -1
     W, s, P = En.wall_polyline(bc); tree = cKDTree(W); Wc = W[:, 0] + 1j * W[:, 1]; Tn = np.roll(Wc, -1) - np.roll(Wc, 1); Tn /= np.abs(Tn); Nn = -1j * Tn
     if np.mean((Nn * np.conj(Wc)).real) < 0: Nn = -Nn
-    rows, ft, idx = load_flow(run); X = rows[:, 1] + 0.5 - Q[0]; Y = rows[:, 2] + 0.5 - Q[1]; D, JJ = tree.query(np.c_[X, Y])
+    rows, ft, idx = load_flow(run); X = rows[:, 1] + 0.5 - Q[0]; Y = rows[:, 2] + 0.5 - Q[1]; D, JJ = tree.query(np.c_[X, Y]); D[~Path(W).contains_points(np.c_[X, Y])] = 99.0   # inside-cavity mask (review 2026-12-18; the original averaged zero-flow cells outside the wall)
     def vt_at(tt, j):
         ii = idx[ft[np.argmin(np.abs(ft - tt))]]; wp = W[j]; rel = (X[ii] - wp[0]) * Tn[j].real + (Y[ii] - wp[1]) * Tn[j].imag
         m = (D[ii] > 1) & (D[ii] < 5) & (np.abs(rel) < 4); loc = np.mean(rows[ii, 4][m] * Tn[j].real + rows[ii, 5][m] * Tn[j].imag) if m.any() else np.nan
@@ -27,7 +28,7 @@ for run in sys.argv[1:]:
         n = e["n"]; ch = e["chain"]; _, j = tree.query(ch[n])
         rec = {lag: (vt_at(t[n + lag], j), tilt(ch[n + lag], n + lag) if (n + lag) in ch else np.nan) for lag in LAGS if n + lag >= 0}
         R += [(l, np.sign(v[1]) * v[0], c, abs(v[1])) for l, (v, c) in rec.items()]
-        f = fr[n - 20]; cand = np.flatnonzero((np.sign(f[:, 2]) == sg) & (tree.query(f[:, :2])[0] < 4))
+        f = fr[n - 20]; pe = ch.get(n - 20); cand = np.flatnonzero((np.sign(f[:, 2]) == sg) & (tree.query(f[:, :2])[0] < 4) & ((np.hypot(*(f[:, :2] - pe).T) > 3) if pe is not None else True))   # control is never the escaper (review)
         if len(cand):
             jc = tree.query(f[rng.choice(cand), :2])[1]; vv = {l: vt_at(t[n + l], jc) for l in LAGS if n + l >= 0}
             C += [(l, np.sign(v[1]) * v[0]) for l, v in vv.items()]
